@@ -37,6 +37,11 @@
 
 Toutes les cases sont validées dès la première itération. Le seul point
 d'ambiguïté matériel (ordre strict ou non des transitions de statut) a été
-résolu avec l'utilisateur avant rédaction (décision DM-01KY7DBYYX5WBDXTHB0P94Z4E4,
-résolue : n'importe quel statut intermédiaire peut aller directement vers un
-statut terminal) — aucun marqueur [NEEDS CLARIFICATION] n'a donc été nécessaire.
+résolu avec l'utilisateur avant rédaction (n'importe quel statut intermédiaire
+peut aller directement vers un statut terminal) — aucun marqueur
+[NEEDS CLARIFICATION] n'a donc été nécessaire.
+
+Note technique : cette mission a été recréée une fois (slug initial
+candidatures-01KY7DBK abandonné) suite à une restructuration du dépôt git de
+test-jobtrack (passage d'un sous-dossier non suivi à son propre dépôt git
+indépendant) — voir le commit initial du dépôt pour le contexte.
