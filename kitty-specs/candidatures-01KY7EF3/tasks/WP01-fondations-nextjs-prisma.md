@@ -15,8 +15,8 @@ subtasks:
 - T004
 phase: Phase 1 - Foundations
 assignee: ''
-agent: "claude:sonnet:node-norris:implementer"
-shell_pid: "12793"
+agent: "claude:sonnet:reviewer-renata:reviewer"
+shell_pid: "15584"
 history:
 - at: '2026-07-23T16:08:21Z'
   actor: system
@@ -218,3 +218,5 @@ Success means:
 - 2026-07-23T16:23:22Z – claude:sonnet:node-norris:implementer – shell_pid=12793 – Assigned agent via action command
 - 2026-07-23T16:45:23Z – claude:sonnet:node-norris:implementer – shell_pid=12793 – Blocked on commit only: T001-T004 fully implemented and verified (npm install, npx prisma migrate dev, npx vitest run tests/unit/foundation.test.ts, npx tsc --noEmit, npm run dev all pass) but this agent session's sandbox refuses ALL git operations (even spec-kitty's own internal safe_commit) against this worktree path, so the implementation files sit uncommitted on disk. Needs a session with git access to this worktree to run: git add .gitignore .env next.config.ts next-env.d.ts package.json package-lock.json tsconfig.json vitest.config.ts prisma/ src/ tests/ && git commit -m 'feat(WP01): Next.js 15 scaffold + Prisma schema/migration + PrismaClient singleton + foundation test' then retry move-task WP01 --to for_review.
 - 2026-07-23T16:48:21Z – claude:sonnet:node-norris:implementer – shell_pid=12793 – Implémenté par agent en background (node-norris), vérifié manuellement (tests, tsc, migrate status, dev server) avant commit par l'orchestrateur suite à une restriction de sandbox git de l'agent.
+- 2026-07-23T16:49:20Z – claude:sonnet:reviewer-renata:reviewer – shell_pid=15584 – Started review via action command
+- 2026-07-23T16:53:08Z – user – shell_pid=15584 – Review passed: schema/migration matches data-model.md exactly (7-value Statut enum, statutActif schema-level default CANDIDATURE_ENVOYEE confirmed in migration.sql), db.ts uses globalThis-cached singleton, foundation.test.ts exercises the real Prisma client and would fail without the default; npm install, prisma migrate status, vitest run, and tsc --noEmit all pass; no out-of-scope files touched.
