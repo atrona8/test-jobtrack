@@ -1,0 +1,12 @@
+project:
+  uuid: b6fd175c-03be-4ce1-9303-d05c7d951c66
+  slug: test-jobtrack
+  node_id: 403e795ae510
+  build_id: cb9a0785-87e1-5816-b0ee-0332214f8d89
+vcs:
+  type: git
+agents:
+  available:
+  - claude
+  auto_commit: true
+  lint_on_edit: false

@@ -1,0 +1,29 @@
+{
+  "entries": [
+    {
+      "created_at": "2026-07-23T11:56:56.157283Z",
+      "decision_id": "01KY7DBYYX5WBDXTHB0P94Z4E4",
+      "final_answer": "Nimporte quel statut intermediaire vers un statut terminal",
+      "input_key": "statut_transitions_strictes",
+      "mission_id": "01KY7DBKFQ2QJQFP42AP85XZKY",
+      "mission_slug": "candidatures-01KY7DBK",
+      "opened_by": "cli",
+      "options": [
+        "Nimporte quel statut intermediaire vers un statut terminal",
+        "Ordre strict impose"
+      ],
+      "origin_flow": "specify",
+      "other_answer": false,
+      "question": "Nimporte quel statut intermediaire peut-il aller directement vers un statut terminal (Offre/Refuse/Sans reponse), ou lordre doit-il etre strict ?",
+      "rationale": null,
+      "resolved_at": "2026-07-23T11:57:04.963788Z",
+      "resolved_by": null,
+      "slot_key": "specify.statuts.transitions-autorisees",
+      "status": "resolved",
+      "step_id": null,
+      "summary_json": null
+    }
+  ],
+  "mission_id": "01KY7DBKFQ2QJQFP42AP85XZKY",
+  "version": 1
+}

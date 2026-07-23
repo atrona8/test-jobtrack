@@ -1,0 +1,46 @@
+# Diagramme de cas d'utilisation — synthèse globale
+
+> Statut de complétude : voir `06-docs-status.md`. Mermaid n'a pas de notation UML
+> "cas d'utilisation" native — on la simule avec un flowchart : acteurs en
+> rectangles arrondis (stadium), cas d'usage en ellipses, relations "include" en
+> pointillés.
+
+## Vue d'ensemble (tous domaines confondus)
+
+```mermaid
+flowchart LR
+    Chercheur([Chercheur d'emploi])
+
+    UC1((Ajouter une candidature))
+    UC2((Faire évoluer le statut d'une candidature))
+    UC3((Consulter l'historique des statuts))
+    UC4((Voir les candidatures à relancer))
+    UC5((Consulter les entretiens à venir))
+    UC6((Consulter le tableau de bord))
+    UC7((Archiver une candidature))
+    UC8((Rechercher / filtrer les candidatures))
+
+    Chercheur --> UC1
+    Chercheur --> UC2
+    Chercheur --> UC3
+    Chercheur --> UC4
+    Chercheur --> UC5
+    Chercheur --> UC6
+    Chercheur --> UC7
+    Chercheur --> UC8
+
+    UC2 -.include.-> UC3
+    UC6 -.include.-> UC4
+    UC6 -.include.-> UC5
+```
+
+## Détail par mission
+
+| Mission | Cas d'usage propres | Lien vers détail local |
+|---|---|---|
+| (à définir) | (à définir) | `kitty-specs/NNN-slug/docs/use-case.md` |
+
+## Questions de nécessité/complétude posées lors de la dernière révision
+- Nécessaire pour ce projet ? Oui — confirmé malgré un seul acteur en v1.
+- Complet au vu des missions mergées à ce jour ? Partiel — aucune mission découpée/mergée à date, tableau de détail vide.
+- Validé par : atrona8@gmail.com le 2026-07-23
