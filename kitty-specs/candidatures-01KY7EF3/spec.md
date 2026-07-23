@@ -113,7 +113,7 @@ entrée d'historique antérieure n'est modifiée ou supprimée.
 | ID | Description | Status |
 |---|---|---|
 | NFR-001 | Le parcours de création d'une candidature (ouverture du formulaire → candidature visible dans la liste) DOIT être réalisable en moins de 30 secondes en ne renseignant qu'entreprise et poste. | Proposed |
-| NFR-002 | L'interface DOIT s'afficher et rester utilisable correctement à la fois sur mobile et sur desktop (responsive). | Proposed |
+| NFR-002 | L'interface DOIT s'afficher et rester utilisable correctement à la fois sur mobile et sur desktop (responsive) — vérifié à 375px de large (référence mobile) et 1440px de large (référence desktop), sans chevauchement d'éléments ni scroll horizontal. | Proposed |
 | NFR-003 | Le changement de statut d'une candidature DOIT être réalisable en 2 interactions maximum depuis la liste des candidatures (ex: ouvrir la candidature + choisir le nouveau statut). | Proposed |
 
 ### Constraints

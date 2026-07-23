@@ -80,9 +80,11 @@ end-to-end, on both a mobile-width and a desktop-width viewport.
     scenarios this WP must satisfy).
   - `kitty-specs/candidatures-01KY7EF3/contracts/candidatures-api.yaml` (the
     API shapes to call).
-- **NFR-002**: every page must render and remain usable on both mobile and
-  desktop viewport widths — test with the browser's responsive/device mode,
-  not just a desktop window.
+- **NFR-002**: every page must render and remain usable at both **375px**
+  (mobile reference width) and **1440px** (desktop reference width) — test
+  with the browser's responsive/device mode at these two widths specifically,
+  not just an arbitrary desktop window. No overlapping elements, no
+  horizontal scroll at either width.
 - **NFR-003**: changing a candidature's status from the list must take no
   more than 2 interactions (e.g., open the candidature detail + pick the new
   status). Do not design a flow that requires more steps (e.g., a separate
@@ -172,13 +174,18 @@ end-to-end, on both a mobile-width and a desktop-width viewport.
 - **Steps**:
   1. Run the app locally (`npm run dev`).
   2. Walk through all 5 scenarios in
-     `kitty-specs/candidatures-01KY7EF3/quickstart.md`, once at a desktop
-     viewport width and once at a mobile viewport width (browser responsive
-     mode is sufficient).
-  3. Record the outcome of each scenario (pass/fail) in this WP's Activity
-     Log before marking the work package done. If any scenario fails, fix
-     the underlying page/route before proceeding — do not report this WP as
-     complete with a failing quickstart scenario.
+     `kitty-specs/candidatures-01KY7EF3/quickstart.md`, once at **1440px**
+     (desktop reference) and once at **375px** (mobile reference) — browser
+     responsive/device mode set to these exact widths.
+  3. For Scenario 1 specifically, actually time the creation flow with a
+     stopwatch (open the form → candidature visible in the list) and record
+     the measured duration — it must be under 30 seconds (NFR-001). A
+     qualitative "it worked" is not sufficient for this scenario.
+  4. Record the outcome of each scenario (pass/fail, plus the timed duration
+     for Scenario 1) in this WP's Activity Log before marking the work
+     package done. If any scenario fails, fix the underlying page/route
+     before proceeding — do not report this WP as complete with a failing
+     quickstart scenario.
 - **Files**: none (manual verification of T011–T013's output)
 - **Parallel?**: No — final verification step, must run after T011–T013.
 - **Notes**: This subtask is what actually proves NFR-001/NFR-002/NFR-003
