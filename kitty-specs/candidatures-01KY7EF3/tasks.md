@@ -44,12 +44,12 @@
 - **Priority**: P1 (couvre le flux critique n°1 du PRD)
 - **Independent test**: un client HTTP peut créer une candidature avec seulement entreprise+poste, la faire évoluer vers n'importe quel statut (y compris un saut direct intermédiaire→terminal), et relire un historique complet et jamais tronqué.
 - **Included subtasks**:
-  - [ ] T005 `creerCandidature` (FR-001, FR-002, FR-003)
-  - [ ] T006 `mettreAJourCandidature` + `changerStatut` transactionnel (FR-006 à FR-009, FR-011)
-  - [ ] T007 Routes de création/lecture (`POST /api/candidatures`, `GET /api/candidatures`, `GET /api/candidatures/[id]`)
-  - [ ] T008 Routes de mise à jour (`PATCH /api/candidatures/[id]`, `POST /api/candidatures/[id]/statut`)
-  - [ ] T009 [P] Tests unitaires de la machine à états
-  - [ ] T010 [P] Tests d'intégration boîte noire sur toutes les routes
+  - [x] T005 `creerCandidature` (FR-001, FR-002, FR-003)
+  - [x] T006 `mettreAJourCandidature` + `changerStatut` transactionnel (FR-006 à FR-009, FR-011)
+  - [x] T007 Routes de création/lecture (`POST /api/candidatures`, `GET /api/candidatures`, `GET /api/candidatures/[id]`)
+  - [x] T008 Routes de mise à jour (`PATCH /api/candidatures/[id]`, `POST /api/candidatures/[id]/statut`)
+  - [x] T009 [P] Tests unitaires de la machine à états
+  - [x] T010 [P] Tests d'intégration boîte noire sur toutes les routes
 - **Dependencies**: WP01
 - **Estimated prompt size**: ~480 lines
 
