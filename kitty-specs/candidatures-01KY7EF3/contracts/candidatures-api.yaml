@@ -1,0 +1,214 @@
+openapi: 3.0.3
+info:
+  title: JobTrack — API Candidatures
+  version: "0.1.0"
+  description: >
+    Contrat de l'API pour la mission Candidatures (candidatures-01KY7EF3) :
+    création rapide, consultation, mise à jour des champs optionnels, et
+    changement de statut avec historique.
+paths:
+  /api/candidatures:
+    get:
+      summary: Lister les candidatures
+      responses:
+        "200":
+          description: Liste des candidatures avec leur statut actif
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Candidature"
+    post:
+      summary: Créer une candidature (FR-001, FR-002, FR-003)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CandidatureCreation"
+      responses:
+        "201":
+          description: Candidature créée avec le statut initial CANDIDATURE_ENVOYEE
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Candidature"
+        "400":
+          description: entreprise ou poste manquant (FR-001)
+
+  /api/candidatures/{id}:
+    get:
+      summary: Consulter une candidature (FR-010 — inclut l'historique)
+      parameters:
+        - $ref: "#/components/parameters/CandidatureId"
+      responses:
+        "200":
+          description: Détail de la candidature avec son historique de statuts
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CandidatureDetail"
+        "404":
+          description: Candidature introuvable
+    patch:
+      summary: Modifier les champs optionnels (FR-011)
+      parameters:
+        - $ref: "#/components/parameters/CandidatureId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CandidatureMiseAJour"
+      responses:
+        "200":
+          description: Candidature mise à jour
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Candidature"
+        "404":
+          description: Candidature introuvable
+
+  /api/candidatures/{id}/statut:
+    post:
+      summary: >
+        Changer le statut actif d'une candidature (FR-006, FR-007) — écrit
+        atomiquement une nouvelle entrée d'historique (FR-008, FR-009).
+      parameters:
+        - $ref: "#/components/parameters/CandidatureId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [statut]
+              properties:
+                statut:
+                  $ref: "#/components/schemas/Statut"
+      responses:
+        "200":
+          description: Nouveau statut actif appliqué, historique mis à jour
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CandidatureDetail"
+        "400":
+          description: Statut invalide (hors énumération)
+        "404":
+          description: Candidature introuvable
+
+components:
+  parameters:
+    CandidatureId:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: string
+
+  schemas:
+    Statut:
+      type: string
+      enum:
+        - CANDIDATURE_ENVOYEE
+        - REPONSE_RECUE
+        - ENTRETIEN_PLANIFIE
+        - ENTRETIEN_PASSE
+        - OFFRE_RECUE
+        - REFUSE
+        - SANS_REPONSE
+
+    CandidatureCreation:
+      type: object
+      required: [entreprise, poste]
+      properties:
+        entreprise:
+          type: string
+        poste:
+          type: string
+        dateCandidature:
+          type: string
+          format: date
+          nullable: true
+        lienOffre:
+          type: string
+          nullable: true
+        salaireVise:
+          type: string
+          nullable: true
+        notes:
+          type: string
+          nullable: true
+
+    CandidatureMiseAJour:
+      type: object
+      description: Tous les champs sont optionnels — mise à jour partielle
+      properties:
+        entreprise:
+          type: string
+        poste:
+          type: string
+        dateCandidature:
+          type: string
+          format: date
+          nullable: true
+        lienOffre:
+          type: string
+          nullable: true
+        salaireVise:
+          type: string
+          nullable: true
+        notes:
+          type: string
+          nullable: true
+
+    Candidature:
+      type: object
+      properties:
+        id:
+          type: string
+        entreprise:
+          type: string
+        poste:
+          type: string
+        dateCandidature:
+          type: string
+          format: date
+          nullable: true
+        lienOffre:
+          type: string
+          nullable: true
+        salaireVise:
+          type: string
+          nullable: true
+        notes:
+          type: string
+          nullable: true
+        statutActif:
+          $ref: "#/components/schemas/Statut"
+        creeLe:
+          type: string
+          format: date-time
+
+    StatutHistoriqueEntree:
+      type: object
+      properties:
+        statut:
+          $ref: "#/components/schemas/Statut"
+        changeLe:
+          type: string
+          format: date-time
+
+    CandidatureDetail:
+      allOf:
+        - $ref: "#/components/schemas/Candidature"
+        - type: object
+          properties:
+            historique:
+              type: array
+              description: Ordre chronologique, jamais purgé (FR-009, FR-010)
+              items:
+                $ref: "#/components/schemas/StatutHistoriqueEntree"

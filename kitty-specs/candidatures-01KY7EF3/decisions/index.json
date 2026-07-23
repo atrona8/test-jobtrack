@@ -1,0 +1,31 @@
+{
+  "entries": [
+    {
+      "created_at": "2026-07-23T12:18:57.546901Z",
+      "decision_id": "01KY7EM9CA229NSKYG5KSNFT0V",
+      "final_answer": "Next.js (React) + SQLite",
+      "input_key": "stack_choice",
+      "mission_id": "01KY7EF3WEC0KESQTWX2DYNFYX",
+      "mission_slug": "candidatures-01KY7EF3",
+      "opened_by": "cli",
+      "options": [
+        "Next.js (React) + SQLite, deploiement simple type Vercel/VPS",
+        "Node.js/Express + EJS ou HTMX + SQLite, deploiement simple sur un VPS",
+        "Python/FastAPI + SQLite + frontend HTMX",
+        "Other"
+      ],
+      "origin_flow": "plan",
+      "other_answer": false,
+      "question": "Aucune stack nest imposee par le PRD (libre choix). Pour ce projet perso deployable simplement (mono-utilisateur, responsive mobile/desktop, pas de hors-ligne), quelle stack veux-tu utiliser ?",
+      "rationale": null,
+      "resolved_at": "2026-07-23T13:13:01.160731Z",
+      "resolved_by": null,
+      "slot_key": "plan.architecture.stack-choice",
+      "status": "resolved",
+      "step_id": null,
+      "summary_json": null
+    }
+  ],
+  "mission_id": "01KY7EF3WEC0KESQTWX2DYNFYX",
+  "version": 1
+}
