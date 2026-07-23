@@ -11,5 +11,7 @@
   "purpose_tldr": "Ajouter une candidature en moins de 30 secondes et suivre son statut sans perdre l'historique.",
   "slug": "candidatures-01KY7EF3",
   "target_branch": "feat/jobtrack-candidatures",
-  "topology": "coord"
+  "topology": "coord",
+  "vcs": "git",
+  "vcs_locked_at": "2026-07-23T16:23:17.180806+00:00"
 }
