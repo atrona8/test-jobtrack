@@ -27,8 +27,8 @@ subtasks:
 - T010
 phase: Phase 2 - Business logic and API
 assignee: ''
-agent: "claude:sonnet:node-norris:implementer"
-shell_pid: "16653"
+agent: "claude:sonnet:reviewer-renata:reviewer"
+shell_pid: "31117"
 history:
 - at: '2026-07-23T16:08:21Z'
   actor: system
@@ -279,3 +279,5 @@ from WP01.
 - 2026-07-23T16:08:21Z – system – Prompt created.
 - 2026-07-23T16:54:25Z – claude:sonnet:node-norris:implementer – shell_pid=16653 – Assigned agent via action command
 - 2026-07-23T17:00:54Z – claude:sonnet:node-norris:implementer – shell_pid=16653 – Ready for review
+- 2026-07-23T17:02:16Z – claude:sonnet:reviewer-renata:reviewer – shell_pid=31117 – Started review via action command
+- 2026-07-23T17:04:48Z – user – shell_pid=31117 – Review passed: atomic $transaction([...]) confirmed for both creerCandidature and changerStatut (statutActif + StatutHistorique written together, no separate writes), no transition-restriction code found (grep clean), API matches contracts/candidatures-api.yaml exactly (201/200/400/404, CandidatureDetail incl. historique), 14/14 vitest tests pass, tsc --noEmit clean, no dead code, no scope creep outside owned_files.
