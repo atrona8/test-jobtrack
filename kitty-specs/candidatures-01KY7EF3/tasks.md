@@ -31,10 +31,10 @@
 - **Priority**: P1 (bloquant pour WP02 et WP03)
 - **Independent test**: `npx prisma migrate dev` s'exécute sans erreur et crée les tables `Candidature`/`StatutHistorique` ; une candidature créée directement via Prisma Client a bien `statutActif = CANDIDATURE_ENVOYEE` par défaut.
 - **Included subtasks**:
-  - [ ] T001 Initialiser le projet Next.js (App Router, TypeScript)
-  - [ ] T002 Schéma Prisma : Candidature + StatutHistorique + enum Statut
-  - [ ] T003 Migration initiale + client Prisma (`src/lib/db.ts`)
-  - [ ] T004 Test unitaire : statut par défaut à la création
+  - [x] T001 Initialiser le projet Next.js (App Router, TypeScript)
+  - [x] T002 Schéma Prisma : Candidature + StatutHistorique + enum Statut
+  - [x] T003 Migration initiale + client Prisma (`src/lib/db.ts`)
+  - [x] T004 Test unitaire : statut par défaut à la création
 - **Dependencies**: none
 - **Estimated prompt size**: ~250 lines
 
