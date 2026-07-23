@@ -27,7 +27,8 @@ subtasks:
 - T010
 phase: Phase 2 - Business logic and API
 assignee: ''
-agent: claude
+agent: "claude:sonnet:node-norris:implementer"
+shell_pid: "16653"
 history:
 - at: '2026-07-23T16:08:21Z'
   actor: system
@@ -276,3 +277,5 @@ from WP01.
 > **CRITICAL**: Activity log entries MUST be in chronological order (oldest first, newest last).
 
 - 2026-07-23T16:08:21Z – system – Prompt created.
+- 2026-07-23T16:54:25Z – claude:sonnet:node-norris:implementer – shell_pid=16653 – Assigned agent via action command
+- 2026-07-23T17:00:54Z – claude:sonnet:node-norris:implementer – shell_pid=16653 – Ready for review
