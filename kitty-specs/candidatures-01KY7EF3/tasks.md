@@ -59,10 +59,10 @@
 - **Priority**: P1
 - **Independent test**: en suivant `quickstart.md`, un utilisateur peut créer une candidature (entreprise+poste), la retrouver dans la liste, et changer son statut en 2 clics/taps, sur un viewport mobile et desktop.
 - **Included subtasks**:
-  - [ ] T011 Page `/candidatures/nouvelle`
-  - [ ] T012 Page `/candidatures` (liste)
-  - [ ] T013 Page `/candidatures/[id]` (détail + historique + changement de statut)
-  - [ ] T014 Vérification manuelle des scénarios `quickstart.md`
+  - [x] T011 Page `/candidatures/nouvelle`
+  - [x] T012 Page `/candidatures` (liste)
+  - [x] T013 Page `/candidatures/[id]` (détail + historique + changement de statut)
+  - [x] T014 Vérification manuelle des scénarios `quickstart.md`
 - **Dependencies**: WP02
 - **Estimated prompt size**: ~320 lines
 
