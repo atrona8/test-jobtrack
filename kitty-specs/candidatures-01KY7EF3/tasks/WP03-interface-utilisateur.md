@@ -10,7 +10,7 @@ requirement_refs:
 tracker_refs: []
 planning_base_branch: feat/jobtrack-candidatures
 merge_target_branch: feat/jobtrack-candidatures
-branch_strategy: Planning branch and merge target are both feat/jobtrack-candidatures. Execution worktree/lane is resolved by /spec-kitty.implement — trust the path it prints, do not create your own worktree.
+branch_strategy: Planning artifacts for this mission were generated on feat/jobtrack-candidatures. During /spec-kitty.implement this WP may branch from a dependency-specific base, but completed changes must merge back into feat/jobtrack-candidatures unless the human explicitly redirects the landing branch.
 subtasks:
 - T011
 - T012

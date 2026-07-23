@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "mission_slug": "candidatures-01KY7EF3",
+  "mission_id": "01KY7EF3WEC0KESQTWX2DYNFYX",
+  "mission_branch": "kitty/mission-candidatures-01KY7EF3",
+  "target_branch": "feat/jobtrack-candidatures",
+  "lanes": [
+    {
+      "lane_id": "lane-a",
+      "wp_ids": [
+        "WP01"
+      ],
+      "write_scope": [
+        "next.config.*",
+        "package.json",
+        "prisma/**",
+        "src/lib/db.ts",
+        "tests/unit/foundation.test.ts",
+        "tsconfig.json"
+      ],
+      "predicted_surfaces": [
+        "api",
+        "app-shell",
+        "legacy-cleanup",
+        "workspace"
+      ],
+      "depends_on_lanes": [],
+      "parallel_group": 0
+    },
+    {
+      "lane_id": "lane-b",
+      "wp_ids": [
+        "WP02"
+      ],
+      "write_scope": [
+        "src/app/api/candidatures/**",
+        "src/lib/candidature-service.ts",
+        "tests/integration/candidatures-api.test.ts",
+        "tests/unit/candidature-service.test.ts"
+      ],
+      "predicted_surfaces": [
+        "api",
+        "tests",
+        "tracker-integration",
+        "workspace"
+      ],
+      "depends_on_lanes": [
+        "lane-a"
+      ],
+      "parallel_group": 1
+    },
+    {
+      "lane_id": "lane-c",
+      "wp_ids": [
+        "WP03"
+      ],
+      "write_scope": [
+        "src/app/candidatures/**"
+      ],
+      "predicted_surfaces": [
+        "api",
+        "app-shell",
+        "artifact-rendering",
+        "legacy-cleanup",
+        "workspace"
+      ],
+      "depends_on_lanes": [
+        "lane-b"
+      ],
+      "parallel_group": 2
+    }
+  ],
+  "computed_at": "2026-07-23T16:13:25.029497+00:00",
+  "computed_from": "dependency_graph+ownership",
+  "planning_artifact_wps": []
+}
