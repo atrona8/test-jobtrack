@@ -54,3 +54,6 @@ yarn-error.log*
 # Prisma / SQLite data (schema and migrations are tracked, the db files are not)
 data/*.db
 data/*.db-journal
+
+# Spec Kitty lane/coordination worktrees (working copies, not versioned)
+.worktrees/
