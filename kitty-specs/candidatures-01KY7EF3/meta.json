@@ -1,4 +1,16 @@
 {
+  "acceptance_history": [
+    {
+      "acceptance_mode": "local",
+      "accepted_at": "2026-07-24T13:17:45.751632+00:00",
+      "accepted_by": "xaamga",
+      "accepted_from_commit": "7476f775e59172de8555045d5485a3dca11d9f75"
+    }
+  ],
+  "acceptance_mode": "local",
+  "accepted_at": "2026-07-24T13:17:45.751632+00:00",
+  "accepted_by": "xaamga",
+  "accepted_from_commit": "7476f775e59172de8555045d5485a3dca11d9f75",
   "coordination_branch": "kitty/mission-candidatures-01KY7EF3",
   "created_at": "2026-07-23T12:16:08.080547+00:00",
   "flattened": false,
