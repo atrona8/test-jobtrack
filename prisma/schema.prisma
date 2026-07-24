@@ -1,0 +1,42 @@
+// Prisma schema for JobTrack — Candidatures
+// Learn more about this file: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum Statut {
+  CANDIDATURE_ENVOYEE
+  REPONSE_RECUE
+  ENTRETIEN_PLANIFIE
+  ENTRETIEN_PASSE
+  OFFRE_RECUE
+  REFUSE
+  SANS_REPONSE
+}
+
+model Candidature {
+  id              Int                @id @default(autoincrement())
+  entreprise      String
+  poste           String
+  dateCandidature DateTime?
+  lienOffre       String?
+  salaireVise     String?
+  notes           String?
+  statutActif     Statut             @default(CANDIDATURE_ENVOYEE)
+  creeLe          DateTime           @default(now())
+  historique      StatutHistorique[]
+}
+
+model StatutHistorique {
+  id            Int         @id @default(autoincrement())
+  candidatureId Int
+  candidature   Candidature @relation(fields: [candidatureId], references: [id])
+  statut        Statut
+  changeLe      DateTime    @default(now())
+}

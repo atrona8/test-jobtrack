@@ -2,147 +2,117 @@
   "mission_slug": "candidatures-01KY7EF3",
   "mission_number": "",
   "mission_type": "software-dev",
-  "overall_verdict": "pass",
+  "overall_verdict": "pending",
   "criteria": [
     {
       "criterion_id": "FR-001",
-      "description": "Les utilisateurs DOIVENT pouvoir créer une candidature en ne renseignant que l'entreprise et le poste.",
+      "description": "Verify FR-001 is satisfied",
       "proof_type": "automated_test",
-      "evidence": "tests/unit/candidature-service.test.ts::creerCandidature (\"defaults to CANDIDATURE_ENVOYEE with exactly one history entry\"); tests/integration/candidatures-api.test.ts::POST /api/candidatures (\"creates a candidature with only entreprise and poste (201)\"); manual: quickstart.md Scenario 1 via src/app/candidatures/nouvelle/page.tsx (only entreprise/poste required)",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata:reviewer",
-      "verified_at": "2026-07-23T17:19:32Z",
-      "notes": "Verified in WP02 review (commit d9958f3) and WP03 review (commit a4812c8d)."
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "TODO: replace with a real acceptance criterion"
     },
     {
       "criterion_id": "FR-002",
-      "description": "Le système DOIT permettre de renseigner, à la création ou plus tard, les champs optionnels : date de candidature, lien vers l'offre, salaire visé, notes libres.",
+      "description": "Verify FR-002 is satisfied",
       "proof_type": "automated_test",
-      "evidence": "prisma/schema.prisma (dateCandidature, lienOffre, salaireVise, notes as optional fields); src/app/candidatures/nouvelle/page.tsx (optional fields under <details> disclosure); quickstart.md Scenario 2 (PATCH after creation)",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata:reviewer",
-      "verified_at": "2026-07-23T17:19:32Z",
-      "notes": "Schema-level (WP01) plus UI (WP03) verification."
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "TODO: replace with a real acceptance criterion"
     },
     {
       "criterion_id": "FR-003",
-      "description": "Le système DOIT assigner automatiquement le statut \"Candidature envoyée\" à toute nouvelle candidature.",
+      "description": "Verify FR-003 is satisfied",
       "proof_type": "automated_test",
-      "evidence": "tests/unit/foundation.test.ts (schema-level default assertion); tests/unit/candidature-service.test.ts::creerCandidature (\"defaults to CANDIDATURE_ENVOYEE...\")",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata:reviewer",
-      "verified_at": "2026-07-23T16:53:08Z",
-      "notes": "Guaranteed at schema level (statutActif default in prisma/schema.prisma), confirmed in WP01 review."
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "TODO: replace with a real acceptance criterion"
     },
     {
       "criterion_id": "FR-004",
-      "description": "Le système DOIT supporter exactement ces 7 statuts : Candidature envoyée, Réponse reçue, Entretien planifié, Entretien passé, Offre reçue, Refusé, Sans réponse.",
+      "description": "Verify FR-004 is satisfied",
       "proof_type": "automated_test",
-      "evidence": "prisma/schema.prisma enum Statut (7 values); prisma/migrations/20260723164036_init/",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata:reviewer",
-      "verified_at": "2026-07-23T16:53:08Z",
-      "notes": "WP01 review confirmed enum matches data-model.md exactly."
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "TODO: replace with a real acceptance criterion"
     },
     {
       "criterion_id": "FR-005",
-      "description": "Une candidature DOIT avoir exactement un statut actif à tout instant.",
+      "description": "Verify FR-005 is satisfied",
       "proof_type": "automated_test",
-      "evidence": "prisma/schema.prisma (statutActif: single non-nullable Statut field, not a collection); src/lib/candidature-service.ts::changerStatut (updates statutActif and appends history atomically via prisma.$transaction)",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata:reviewer",
-      "verified_at": "2026-07-23T17:00:29Z",
-      "notes": "Structural guarantee (single field) plus transactional update reviewed in WP02."
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "TODO: replace with a real acceptance criterion"
     },
     {
       "criterion_id": "FR-006",
-      "description": "Les utilisateurs DOIVENT pouvoir changer manuellement le statut actif d'une candidature.",
+      "description": "Verify FR-006 is satisfied",
       "proof_type": "automated_test",
-      "evidence": "tests/integration/candidatures-api.test.ts::POST /api/candidatures/{id}/statut; src/app/candidatures/[id]/page.tsx status selector calling POST /api/candidatures/[id]/statut",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata:reviewer",
-      "verified_at": "2026-07-23T17:19:32Z",
-      "notes": "API (WP02) and UI (WP03) both reviewed."
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "TODO: replace with a real acceptance criterion"
     },
     {
       "criterion_id": "FR-007",
-      "description": "Depuis n'importe lequel des 4 statuts non terminaux, les utilisateurs DOIVENT pouvoir passer directement à n'importe lequel des 3 statuts terminaux, sans obligation de transiter par les statuts intermédiaires.",
+      "description": "Verify FR-007 is satisfied",
       "proof_type": "automated_test",
-      "evidence": "tests/unit/candidature-service.test.ts::changerStatut (\"allows a direct non-terminal -> terminal transition (FR-007)\"); src/app/candidatures/_lib/statut.ts (flat unordered STATUTS array, all 7 selectable regardless of current status); quickstart.md Scenario 4",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata:reviewer",
-      "verified_at": "2026-07-23T17:19:32Z",
-      "notes": "No sequential restriction found in service layer or UI selector."
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "TODO: replace with a real acceptance criterion"
     },
     {
       "criterion_id": "FR-008",
-      "description": "Le système DOIT enregistrer la date et l'heure de chaque changement de statut dans un historique persistant associé à la candidature.",
+      "description": "Verify FR-008 is satisfied",
       "proof_type": "automated_test",
-      "evidence": "prisma/schema.prisma model StatutHistorique (changeLe datetime, default now); tests/unit/candidature-service.test.ts::changerStatut history-length assertions",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata:reviewer",
-      "verified_at": "2026-07-23T17:00:29Z",
-      "notes": "Verified in WP02 review."
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "TODO: replace with a real acceptance criterion"
     },
     {
       "criterion_id": "FR-009",
-      "description": "Le système NE DOIT JAMAIS supprimer ni modifier une entrée d'historique existante lors d'un changement de statut ultérieur.",
+      "description": "Verify FR-009 is satisfied",
       "proof_type": "automated_test",
-      "evidence": "tests/unit/candidature-service.test.ts::changerStatut (\"keeps every prior history entry, in order, across sequential status changes (FR-009)\"; \"records two same-day status changes as two distinct history entries (no dedup)\"); UI history list has no edit/delete affordance (grep confirmed no delete/edit/remove handlers in src/app/candidatures/[id]/page.tsx)",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata:reviewer",
-      "verified_at": "2026-07-23T17:19:32Z",
-      "notes": "Append-only guarantee verified at both service layer (WP02) and UI layer (WP03, no destructive affordance)."
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "TODO: replace with a real acceptance criterion"
     },
     {
       "criterion_id": "FR-010",
-      "description": "Les utilisateurs DOIVENT pouvoir consulter l'historique complet et chronologique des statuts d'une candidature.",
+      "description": "Verify FR-010 is satisfied",
       "proof_type": "automated_test",
-      "evidence": "src/lib/candidature-service.ts::obtenirCandidatureDetail (returns historique ordered chronologically); src/app/candidatures/[id]/page.tsx (renders historique array in order); quickstart.md Scenario 5",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata:reviewer",
-      "verified_at": "2026-07-23T17:19:32Z",
-      "notes": "Verified end-to-end from API to UI rendering."
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "TODO: replace with a real acceptance criterion"
     },
     {
       "criterion_id": "FR-011",
-      "description": "Les utilisateurs DOIVENT pouvoir modifier les champs optionnels (lien, salaire, notes, date de candidature) d'une candidature existante après sa création.",
+      "description": "Verify FR-011 is satisfied",
       "proof_type": "automated_test",
-      "evidence": "PATCH /api/candidatures/[id] route (src/app/api/candidatures/[id]/route.ts); src/app/candidatures/[id]/page.tsx editable optional-fields form; quickstart.md Scenario 2 (PATCH, no data loss)",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata:reviewer",
-      "verified_at": "2026-07-23T17:19:32Z",
-      "notes": "Verified in WP03 review."
-    },
-    {
-      "criterion_id": "NFR-001",
-      "description": "Le parcours de création d'une candidature (ouverture du formulaire → candidature visible dans la liste) DOIT être réalisable en moins de 30 secondes en ne renseignant qu'entreprise et poste.",
-      "proof_type": "manual_qa",
-      "evidence": "WP03 Activity Log, T014: quickstart.md Scenario 1 timed via real Chromium/Playwright session — 308ms at 375px, 232ms at 1440px, both far under the 30s budget.",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:frontend-freddy:implementer",
-      "verified_at": "2026-07-23T17:18:55Z",
-      "notes": "Timed measurement recorded per WP03 task requirement (qualitative pass alone was explicitly insufficient)."
-    },
-    {
-      "criterion_id": "NFR-002",
-      "description": "L'interface DOIT s'afficher et rester utilisable correctement à la fois sur mobile et sur desktop — vérifié à 375px et 1440px, sans chevauchement d'éléments ni scroll horizontal.",
-      "proof_type": "manual_qa",
-      "evidence": "WP03 Activity Log, T014: all 5 quickstart.md scenarios executed at 375px and 1440px; document.documentElement.scrollWidth <= clientWidth checked on all 3 pages at both widths; full-page screenshots reviewed for overlap. WP03 review: candidatures.module.css confirmed mobile-first with a single 640px breakpoint, no fixed-width tables.",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata:reviewer",
-      "verified_at": "2026-07-23T17:19:32Z",
-      "notes": "Both the implementer's manual pass and the reviewer's code-level CSS check concur."
-    },
-    {
-      "criterion_id": "NFR-003",
-      "description": "Le changement de statut d'une candidature DOIT être réalisable en 2 interactions maximum depuis la liste des candidatures.",
-      "proof_type": "manual_qa",
-      "evidence": "WP03 review: status selector onChange in src/app/candidatures/[id]/page.tsx fires POST /statut directly (1 interaction on detail page, no confirm step) + 1 interaction to open the candidature from the list = 2 total. quickstart.md Scenario 3 confirms in practice.",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata:reviewer",
-      "verified_at": "2026-07-23T17:19:32Z",
-      "notes": "No confirmation dialog was added, preserving the 2-interaction budget."
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "TODO: replace with a real acceptance criterion"
     }
   ],
   "negative_invariants": []

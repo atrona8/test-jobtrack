@@ -1,20 +1,42 @@
 {
-  "event_count": 0,
-  "last_event_id": null,
-  "materialized_at": "",
-  "mission_number": "",
-  "mission_slug": "",
+  "event_count": 21,
+  "last_event_id": "01KYA4G5AQAYEVXZP3B2M5AQW3",
+  "materialized_at": "2026-07-24T13:19:39.863720+00:00",
+  "mission_number": "1",
+  "mission_slug": "candidatures-01KY7EF3",
   "mission_type": "software-dev",
   "summary": {
     "approved": 0,
     "blocked": 0,
     "canceled": 0,
     "claimed": 0,
-    "done": 0,
+    "done": 3,
     "for_review": 0,
     "in_progress": 0,
     "in_review": 0,
     "planned": 0
   },
-  "work_packages": {}
+  "work_packages": {
+    "WP01": {
+      "actor": "merge",
+      "force_count": 0,
+      "lane": "done",
+      "last_event_id": "01KYA4G0F19RF549QTJEWA94KF",
+      "last_transition_at": "2026-07-24T13:19:34.881509+00:00"
+    },
+    "WP02": {
+      "actor": "merge",
+      "force_count": 0,
+      "lane": "done",
+      "last_event_id": "01KYA4G32R39J5X7K2TZ2W0M31",
+      "last_transition_at": "2026-07-24T13:19:37.561009+00:00"
+    },
+    "WP03": {
+      "actor": "merge",
+      "force_count": 0,
+      "lane": "done",
+      "last_event_id": "01KYA4G5AQAYEVXZP3B2M5AQW3",
+      "last_transition_at": "2026-07-24T13:19:39.863720+00:00"
+    }
+  }
 }

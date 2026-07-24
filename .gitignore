@@ -35,4 +35,22 @@
 .kittify/sync-state.json
 .kittify/workspaces/
 kitty-ops/ops-index.jsonl
-.worktrees/
+
+# Node.js / Next.js (added for the JobTrack app scaffold)
+node_modules/
+.next/
+out/
+build/
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+*.pem
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.vercel
+
+# Prisma / SQLite data (schema and migrations are tracked, the db files are not)
+data/*.db
+data/*.db-journal
