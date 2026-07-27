@@ -38,9 +38,10 @@ flowchart LR
 
 | Mission | Cas d'usage propres | Lien vers détail local |
 |---|---|---|
-| (à définir) | (à définir) | `kitty-specs/NNN-slug/docs/use-case.md` |
+| candidatures-01KY7EF3 (mergée) | UC1 Ajouter une candidature, UC2 Faire évoluer le statut, UC3 Consulter l'historique | `kitty-specs/candidatures-01KY7EF3/docs/use-case.md` |
+| relances-candidatures-01KYHV1Q (plan) | UC4 Voir les candidatures à relancer | `kitty-specs/relances-candidatures-01KYHV1Q/docs/use-case.md` |
 
 ## Questions de nécessité/complétude posées lors de la dernière révision
 - Nécessaire pour ce projet ? Oui — confirmé malgré un seul acteur en v1.
-- Complet au vu des missions mergées à ce jour ? Partiel — aucune mission découpée/mergée à date, tableau de détail vide.
-- Validé par : atrona8@gmail.com le 2026-07-23
+- Complet au vu des missions mergées à ce jour ? Partiel — mission candidatures-01KY7EF3 mergée et couverte (UC1-UC3) ; mission relances-candidatures-01KYHV1Q encore au stade plan (UC4 anticipé, à confirmer après review) ; UC5-UC8 restent à venir.
+- Validé par : atrona8@gmail.com le 2026-07-27

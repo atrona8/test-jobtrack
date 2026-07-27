@@ -3,40 +3,39 @@
 > Statut de complétude : voir `06-docs-status.md`. Notation C4 "Conteneur"
 > (niveau 2), supportée nativement par Mermaid (`C4Container`).
 >
-> Aucune mission n'a encore été planifiée/implémentée à date d'initialisation.
-> Aucune stack n'est imposée par le PRD (« rien d'imposé côté stack, c'est un
-> projet perso donc libre choix »). Le schéma ci-dessous est donc un
-> **placeholder générique**, pas une décision d'architecture — à remplacer par
-> le skill de maintenance dès que la première mission sera planifiée
-> (`/spec-kitty.plan`).
+> Stack choisie et implémentée par la mission candidatures-01KY7EF3 (mergée) :
+> application Next.js unique (App Router, TypeScript) servant à la fois l'IHM
+> et l'API applicative, Prisma + SQLite pour la persistance. Un seul
+> déployable — cohérent avec la contrainte de déploiement simple du PRD.
 
 ## Vue d'ensemble (synthèse de toutes les missions mergées)
 
 ```mermaid
 C4Container
-    title Architecture globale — JobTrack (placeholder, aucune mission mergée à date)
+    title Architecture globale — JobTrack
 
     Person(chercheur, "Chercheur d'emploi")
 
-    Container_Boundary(systeme, "JobTrack") {
-        Container(ihm, "IHM Web", "[stack non décidé]", "Interface responsive mobile + desktop")
-        Container(api, "API applicative", "[stack non décidé]", "Candidatures, statuts, relances, entretiens, tableau de bord")
-        ContainerDb(db, "Base de données", "[stack non décidé]", "Candidatures, historique des statuts, entretiens")
+    Container_Boundary(systeme, "JobTrack (application Next.js unique)") {
+        Container(ihm, "IHM Web", "Next.js App Router (React Server Components)", "Interface responsive mobile + desktop")
+        Container(api, "Routes API", "Next.js Route Handlers (TypeScript)", "Candidatures, statuts ; futur: relances agrégées, entretiens, tableau de bord")
+        ContainerDb(db, "Base de données", "SQLite (fichier) via Prisma", "Candidatures, historique des statuts")
     }
 
     Rel(chercheur, ihm, "Utilise", "HTTPS")
-    Rel(ihm, api, "Appelle", "HTTPS/REST ou équivalent")
-    Rel(api, db, "Lit/écrit")
+    Rel(ihm, api, "Appelle", "HTTP/REST (fetch interne Next.js)")
+    Rel(api, db, "Lit/écrit", "Prisma Client")
 ```
 
-Contrainte connue à respecter quel que soit le choix de stack : déploiement
-simple (pas d'infrastructure compliquée) — voir `PRD.md` section 5.
+Contrainte respectée : déploiement simple, un seul processus Node.js à
+héberger (pas d'infrastructure compliquée) — voir `PRD.md` section 5.
 
 ## Détail par mission
 
 | Mission | Conteneur(s) concerné(s) | Lien vers détail local |
 |---|---|---|
-| (à définir) | (à définir) | `kitty-specs/NNN-slug/docs/architecture-notes.md` |
+| candidatures-01KY7EF3 (mergée) | IHM, Routes API, Base de données — introduit toute la stack | `kitty-specs/candidatures-01KY7EF3/docs/architecture-notes.md` |
+| relances-candidatures-01KYHV1Q (plan) | IHM uniquement (utilitaire de calcul dérivé, aucun nouveau conteneur) | `kitty-specs/relances-candidatures-01KYHV1Q/docs/architecture-notes.md` |
 
 ## Décisions d'architecture notables
 (Une ligne par décision structurante, avec la mission qui l'a motivée — évite de
@@ -44,9 +43,12 @@ devoir relire tout l'historique Git pour comprendre un choix)
 
 | Décision | Justification | Mission source |
 |---|---|---|
-| (aucune décision prise à date) | | |
+| Application Next.js unique (IHM + API confondues), pas de containers séparés | Déploiement simple (C-004), usage mono-utilisateur | candidatures-01KY7EF3 |
+| Prisma + SQLite (fichier) plutôt qu'une base serveur | Mono-utilisateur, pas de contrainte de scalabilité, facilite le déploiement/backup | candidatures-01KY7EF3 |
+| Historique de statut en table séparée (`StatutHistorique`), jamais purgée | Garantit qu'aucune entrée n'est perdue (FR-009 candidatures) | candidatures-01KY7EF3 |
+| Statut "à relancer" calculé à l'affichage (Server Component), sans colonne persistée ni job planifié | Toujours à jour sans infrastructure supplémentaire (NFR-002 relances) | relances-candidatures-01KYHV1Q |
 
 ## Questions de nécessité/complétude posées lors de la dernière révision
-- Nécessaire pour ce projet ? Oui — confirmé même en placeholder tant qu'aucune stack n'est choisie.
-- Complet au vu de tous les conteneurs réellement déployés à ce jour ? Non — placeholder générique, à affiner dès la première mission planifiée.
-- Validé par : atrona8@gmail.com le 2026-07-23
+- Nécessaire pour ce projet ? Oui — confirmé, la stack réelle est maintenant tracée.
+- Complet au vu de tous les conteneurs réellement déployés à ce jour ? Oui pour candidatures-01KY7EF3 (mergée, vérifiée : tests/build passants) ; Partiel pour relances-candidatures-01KYHV1Q (au stade plan, pas encore implémentée).
+- Validé par : atrona8@gmail.com le 2026-07-27

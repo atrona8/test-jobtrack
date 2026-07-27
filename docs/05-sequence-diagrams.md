@@ -64,10 +64,10 @@ sequenceDiagram
 
 | Flux | Domaines traversés | Mission(s) source |
 |---|---|---|
-| Ajouter et faire évoluer une candidature | IHM, API, DB | (à définir) |
-| Consulter "qu'est-ce que je dois faire aujourd'hui" | IHM, API, DB | (à définir) |
+| Ajouter et faire évoluer une candidature | IHM, API, DB | candidatures-01KY7EF3 (mergée — voir `kitty-specs/candidatures-01KY7EF3/docs/sequence.md` pour la version alignée sur le code réel) |
+| Consulter "qu'est-ce que je dois faire aujourd'hui" | IHM, API, DB | (à définir — dépend des missions Relances, Entretiens, Tableau de bord) |
 
 ## Questions de nécessité/complétude posées lors de la dernière révision
 - Nécessaire pour ce projet ? Oui — confirmé pour les 2 flux critiques identifiés dans le PRD.
-- Complet au vu des flux transverses réellement implémentés à ce jour ? Non — diagrammes basés sur l'intention du PRD, rien n'est encore implémenté.
-- Validé par : atrona8@gmail.com le 2026-07-23
+- Complet au vu des flux transverses réellement implémentés à ce jour ? Partiel — le premier flux est mergé et vérifié (détail réel dans le doc local de candidatures-01KY7EF3) ; le second reste une intention PRD, aucune de ses missions dépendantes n'est encore mergée. La mission relances-candidatures-01KYHV1Q (en cours) alimentera ce flux mais n'introduit pas de nouvel échange inter-composant elle-même (voir son doc local : séquence jugée non nécessaire).
+- Validé par : atrona8@gmail.com le 2026-07-27

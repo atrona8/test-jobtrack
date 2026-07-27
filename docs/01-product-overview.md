@@ -25,23 +25,23 @@ chaque mission mergée, pas en avance sur l'implémentation)
   date de candidature, lien de l'offre, salaire visé, notes libres en
   optionnel/complétable après coup) et faire évoluer son statut au fil du
   temps.
-- Statut : 📋 planifié
-- Mission(s) associée(s) : à définir (voir `PROMPTS-A-ENVOYER.md`)
+- Statut : ✅ implémenté (mergé sur `feat/jobtrack-candidatures`)
+- Mission(s) associée(s) : candidatures-01KY7EF3
 
 ### Machine à états des statuts + historique
 - Description : une candidature suit un statut unique parmi Candidature
   envoyée → Réponse reçue → Entretien planifié → Entretien passé → (Offre
   reçue / Refusé / Sans réponse), avec conservation de l'historique complet
   des changements de statut et leur date.
-- Statut : 📋 planifié
-- Mission(s) associée(s) : à définir
+- Statut : ✅ implémenté (mergé sur `feat/jobtrack-candidatures`)
+- Mission(s) associée(s) : candidatures-01KY7EF3
 
 ### Rappels de relance
 - Description : une candidature au statut "Candidature envoyée" depuis plus
   de 10 jours sans changement remonte comme "à relancer" (badge visuel a
   minima, notification push non requise).
-- Statut : 📋 planifié
-- Mission(s) associée(s) : à définir
+- Statut : 🚧 en cours (plan complété, implémentation à venir)
+- Mission(s) associée(s) : relances-candidatures-01KYHV1Q
 
 ### Entretiens à venir
 - Description : liste des entretiens à venir (date/heure), visio (lien) ou
@@ -86,5 +86,5 @@ nouveaux termes apparaissent)
 
 ## Questions de nécessité/complétude posées lors de la dernière révision
 - Nécessaire pour ce projet ? Oui — confirmé par l'utilisateur.
-- Complet au vu de l'état actuel du système ? Partiel — tous les domaines sont à 📋 planifié, aucune mission mergée à date.
-- Validé par : atrona8@gmail.com le 2026-07-23
+- Complet au vu de l'état actuel du système ? Partiel — 2 domaines sur 7 sont ✅ implémentés (candidatures-01KY7EF3, mergée et vérifiée), 1 domaine 🚧 en cours de plan (relances-candidatures-01KYHV1Q), 4 domaines restent 📋 planifiés.
+- Validé par : atrona8@gmail.com le 2026-07-27
