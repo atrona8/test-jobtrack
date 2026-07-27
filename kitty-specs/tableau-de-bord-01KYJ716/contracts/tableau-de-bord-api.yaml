@@ -1,0 +1,98 @@
+openapi: 3.0.3
+info:
+  title: JobTrack — API Tableau de bord
+  version: "0.1.0"
+  description: >
+    Contrat de l'API pour la mission Tableau de bord
+    (tableau-de-bord-01KYJ716) : un unique endpoint en lecture seule
+    agrégeant les données des missions Candidatures, Relances et
+    Entretiens. Aucune écriture, aucune nouvelle donnée persistée.
+paths:
+  /api/tableau-de-bord:
+    get:
+      summary: Obtenir le tableau de bord agrégé (FR-001 à FR-007)
+      parameters:
+        - name: periode
+          in: query
+          required: false
+          description: >
+            Période en jours pour le calcul du taux de réponse (FR-004,
+            FR-005). Valeurs acceptées : 7, 30, 90. Défaut : 30.
+          schema:
+            type: integer
+            enum: [7, 30, 90]
+            default: 30
+      responses:
+        "200":
+          description: Tableau de bord agrégé pour la période demandée
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TableauDeBord"
+        "400":
+          description: Valeur de `periode` non reconnue (FR-005 — seules 7/30/90 sont acceptées)
+
+components:
+  schemas:
+    TauxReponse:
+      type: object
+      properties:
+        periodeJours:
+          type: integer
+          enum: [7, 30, 90]
+        numerateur:
+          type: integer
+        denominateur:
+          type: integer
+        valeur:
+          type: number
+          nullable: true
+          description: numerateur/denominateur, ou null si denominateur = 0 (FR-002, edge case)
+    CandidatureResume:
+      type: object
+      properties:
+        id:
+          type: integer
+        entreprise:
+          type: string
+        poste:
+          type: string
+    EntretienDuJour:
+      type: object
+      properties:
+        id:
+          type: integer
+        candidatureId:
+          type: integer
+        entreprise:
+          type: string
+        poste:
+          type: string
+        dateHeure:
+          type: string
+          format: date-time
+        mode:
+          type: string
+          enum: [VISIO, PRESENTIEL]
+    Aujourdhui:
+      type: object
+      properties:
+        candidaturesARelancer:
+          type: array
+          items:
+            $ref: "#/components/schemas/CandidatureResume"
+        entretiensDuJour:
+          type: array
+          items:
+            $ref: "#/components/schemas/EntretienDuJour"
+    TableauDeBord:
+      type: object
+      properties:
+        candidaturesActives:
+          type: integer
+        tauxReponse:
+          $ref: "#/components/schemas/TauxReponse"
+        entretiensCetteSemaine:
+          type: integer
+        aujourdhui:
+          $ref: "#/components/schemas/Aujourdhui"
