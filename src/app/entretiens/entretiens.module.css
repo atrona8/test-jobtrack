@@ -1,0 +1,207 @@
+/*
+ * Styles for the dedicated /entretiens page (T012, NFR-001).
+ *
+ * Mobile-first, matching the visual language and breakpoint already used by
+ * `src/app/candidatures/candidatures.module.css`: base rules target the
+ * 375px reference width with no fixed pixel widths, a single breakpoint at
+ * 640px widens the list into a multi-column grid for the 1440px desktop
+ * reference, and long free-text values (lien/adresse) always wrap instead of
+ * forcing horizontal scroll.
+ */
+
+.page {
+  width: 100%;
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 1rem;
+  box-sizing: border-box;
+  color: #1a1a1a;
+}
+
+@media (prefers-color-scheme: dark) {
+  .page {
+    color: #f0f0f0;
+  }
+}
+
+.topBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.title {
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.backLink {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: 0.5rem;
+  border: 1px solid #2a6df4;
+  background: #2a6df4;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .button {
+    border-color: #5b8dff;
+    background: #5b8dff;
+    color: #0b1220;
+  }
+}
+
+.errorBanner {
+  border: 1px solid #f3b4b4;
+  background: #fdecec;
+  color: #a01313;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  .errorBanner {
+    border-color: #7a2323;
+    background: #2a1414;
+    color: #ff9d9d;
+  }
+}
+
+.emptyState {
+  border: 1px dashed #bbb;
+  border-radius: 0.75rem;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  color: #555;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  .emptyState {
+    color: #aaa;
+  }
+}
+
+/* -- List / cards ----------------------------------------------------- */
+
+.list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media (min-width: 640px) {
+  .list {
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  }
+}
+
+.card {
+  border: 1px solid #d7d7d7;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  background: #ffffff;
+  min-width: 0;
+}
+
+@media (prefers-color-scheme: dark) {
+  .card {
+    border-color: #333;
+    background: #171717;
+  }
+}
+
+.cardTitle {
+  font-weight: 600;
+  font-size: 1.05rem;
+  margin: 0 0 0.15rem 0;
+  overflow-wrap: anywhere;
+}
+
+.cardSubtitle {
+  margin: 0 0 0.6rem 0;
+  color: #555;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-color-scheme: dark) {
+  .cardSubtitle {
+    color: #aaa;
+  }
+}
+
+.dateHeure {
+  margin: 0 0 0.5rem 0;
+  font-weight: 600;
+}
+
+.modeRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.modeBadge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  background: #f1e8ff;
+  color: #6d28d9;
+}
+
+@media (prefers-color-scheme: dark) {
+  .modeBadge {
+    background: #33204f;
+    color: #d3b6ff;
+  }
+}
+
+.lien {
+  color: #2a6df4;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-color-scheme: dark) {
+  .lien {
+    color: #8fb3ff;
+  }
+}
+
+.adresse {
+  color: #555;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-color-scheme: dark) {
+  .adresse {
+    color: #aaa;
+  }
+}

@@ -6,6 +6,15 @@ import { useEffect, useState, type FormEvent } from "react";
 import styles from "../candidatures.module.css";
 import { STATUTS, formatDateHeure, labelStatut } from "../_lib/statut";
 import { estARelancer } from "../_lib/relance";
+import {
+  MODES_ENTRETIEN,
+  formatDateHeureEntretien,
+  fromDatetimeLocalValue,
+  labelMode,
+  toDatetimeLocalValue,
+  type EntretienDTO,
+  type ModeEntretien,
+} from "../_lib/entretien";
 
 interface HistoriqueEntree {
   statut: string;
@@ -45,6 +54,44 @@ export default function CandidatureDetailPage() {
   const [changingStatut, setChangingStatut] = useState(false);
   const [statutError, setStatutError] = useState<string | null>(null);
 
+  // Entretiens section state (FR-001, FR-003, FR-007, FR-009).
+  const [entretiens, setEntretiens] = useState<EntretienDTO[] | null>(null);
+  const [entretiensError, setEntretiensError] = useState<string | null>(null);
+
+  const [newDateHeure, setNewDateHeure] = useState("");
+  const [newMode, setNewMode] = useState<ModeEntretien>("VISIO");
+  const [newLien, setNewLien] = useState("");
+  const [newAdresse, setNewAdresse] = useState("");
+  const [adding, setAdding] = useState(false);
+  const [addError, setAddError] = useState<string | null>(null);
+
+  const [editingId, setEditingId] = useState<number | null>(null);
+  const [editDateHeure, setEditDateHeure] = useState("");
+  const [editMode, setEditMode] = useState<ModeEntretien>("VISIO");
+  const [editLien, setEditLien] = useState("");
+  const [editAdresse, setEditAdresse] = useState("");
+  const [editSaving, setEditSaving] = useState(false);
+  const [editError, setEditError] = useState<string | null>(null);
+
+  const [deletingId, setDeletingId] = useState<number | null>(null);
+
+  async function loadEntretiens() {
+    try {
+      const res = await fetch(`/api/entretiens?candidatureId=${id}`, {
+        cache: "no-store",
+      });
+      if (!res.ok) {
+        setEntretiensError("Impossible de charger les entretiens.");
+        return;
+      }
+      const data = (await res.json()) as EntretienDTO[];
+      setEntretiens(data);
+      setEntretiensError(null);
+    } catch {
+      setEntretiensError("Impossible de charger les entretiens. Vérifiez votre connexion.");
+    }
+  }
+
   async function load() {
     try {
       const res = await fetch(`/api/candidatures/${id}`, { cache: "no-store" });
@@ -69,6 +116,7 @@ export default function CandidatureDetailPage() {
 
   useEffect(() => {
     load();
+    loadEntretiens();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
@@ -138,6 +186,125 @@ export default function CandidatureDetailPage() {
       setStatutError("Le changement de statut a échoué. Vérifiez votre connexion.");
     } finally {
       setChangingStatut(false);
+    }
+  }
+
+  // Adding an entretien from this page is 1 interaction once the form's
+  // fields are filled in: the form is always visible (no "open form" step),
+  // so the only discrete click is the submit itself (NFR-002 budget is 2;
+  // this design uses 1).
+  async function handleAddEntretien(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setAdding(true);
+    setAddError(null);
+
+    try {
+      const res = await fetch("/api/entretiens", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          candidatureId: Number(id),
+          dateHeure: fromDatetimeLocalValue(newDateHeure),
+          mode: newMode,
+          lien: newMode === "VISIO" ? newLien : undefined,
+          adresse: newMode === "PRESENTIEL" ? newAdresse : undefined,
+        }),
+      });
+
+      if (!res.ok) {
+        const payload = (await res.json().catch(() => null)) as
+          | { error?: string }
+          | null;
+        setAddError(payload?.error ?? "L'ajout de l'entretien a échoué.");
+        return;
+      }
+
+      // Reset the form and refresh both the entretiens list and the
+      // candidature itself, so the new entretien and the candidature's
+      // updated statutActif (ENTRETIEN_PLANIFIE, FR-004) both show
+      // immediately without a manual page reload.
+      setNewDateHeure("");
+      setNewMode("VISIO");
+      setNewLien("");
+      setNewAdresse("");
+      await Promise.all([loadEntretiens(), load()]);
+    } catch {
+      setAddError("L'ajout de l'entretien a échoué. Vérifiez votre connexion.");
+    } finally {
+      setAdding(false);
+    }
+  }
+
+  function startEdit(entretien: EntretienDTO) {
+    setEditingId(entretien.id);
+    setEditDateHeure(toDatetimeLocalValue(entretien.dateHeure));
+    setEditMode(entretien.mode);
+    setEditLien(entretien.lien ?? "");
+    setEditAdresse(entretien.adresse ?? "");
+    setEditError(null);
+  }
+
+  function cancelEdit() {
+    setEditingId(null);
+    setEditError(null);
+  }
+
+  async function handleEditSubmit(event: FormEvent<HTMLFormElement>, entretienId: number) {
+    event.preventDefault();
+    setEditSaving(true);
+    setEditError(null);
+
+    try {
+      const res = await fetch(`/api/entretiens/${entretienId}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          dateHeure: fromDatetimeLocalValue(editDateHeure),
+          mode: editMode,
+          lien: editMode === "VISIO" ? editLien : null,
+          adresse: editMode === "PRESENTIEL" ? editAdresse : null,
+        }),
+      });
+
+      if (!res.ok) {
+        const payload = (await res.json().catch(() => null)) as
+          | { error?: string }
+          | null;
+        setEditError(payload?.error ?? "La modification a échoué.");
+        return;
+      }
+
+      setEditingId(null);
+      await loadEntretiens();
+    } catch {
+      setEditError("La modification a échoué. Vérifiez votre connexion.");
+    } finally {
+      setEditSaving(false);
+    }
+  }
+
+  async function handleDeleteEntretien(entretienId: number) {
+    if (!window.confirm("Supprimer cet entretien ?")) {
+      return;
+    }
+    setDeletingId(entretienId);
+    setEntretiensError(null);
+
+    try {
+      const res = await fetch(`/api/entretiens/${entretienId}`, {
+        method: "DELETE",
+      });
+      if (!res.ok && res.status !== 404) {
+        setEntretiensError("La suppression a échoué.");
+        return;
+      }
+      // FR-009: deletion never touches the candidature's status, so only
+      // the entretiens list is refreshed here (no call to load()).
+      await loadEntretiens();
+    } catch {
+      setEntretiensError("La suppression a échoué. Vérifiez votre connexion.");
+    } finally {
+      setDeletingId(null);
     }
   }
 
@@ -328,6 +495,251 @@ export default function CandidatureDetailPage() {
             ))}
           </ul>
         )}
+      </section>
+
+      <section className={styles.section}>
+        <h2 className={styles.sectionTitle}>Entretiens</h2>
+
+        {entretiensError && (
+          <p className={styles.errorBanner} role="alert">
+            {entretiensError}
+          </p>
+        )}
+
+        {entretiens === null && !entretiensError && <p>Chargement…</p>}
+
+        {entretiens !== null && entretiens.length === 0 && (
+          <p>Aucun entretien pour l&apos;instant.</p>
+        )}
+
+        {entretiens !== null && entretiens.length > 0 && (
+          <ul className={styles.entretienList}>
+            {entretiens.map((entretien) =>
+              editingId === entretien.id ? (
+                <li key={entretien.id} className={styles.entretienItem}>
+                  <form
+                    className={styles.form}
+                    onSubmit={(event) => handleEditSubmit(event, entretien.id)}
+                  >
+                    {editError && (
+                      <div className={styles.errorBanner} role="alert">
+                        {editError}
+                      </div>
+                    )}
+                    <div className={styles.field}>
+                      <label
+                        className={styles.label}
+                        htmlFor={`edit-dateHeure-${entretien.id}`}
+                      >
+                        Date et heure
+                      </label>
+                      <input
+                        id={`edit-dateHeure-${entretien.id}`}
+                        type="datetime-local"
+                        className={styles.input}
+                        value={editDateHeure}
+                        onChange={(e) => setEditDateHeure(e.target.value)}
+                        required
+                      />
+                    </div>
+
+                    <div className={styles.modeToggle} role="radiogroup" aria-label="Mode de l'entretien">
+                      {MODES_ENTRETIEN.map((m) => (
+                        <label key={m.value} className={styles.modeToggleOption}>
+                          <input
+                            type="radio"
+                            name={`edit-mode-${entretien.id}`}
+                            value={m.value}
+                            checked={editMode === m.value}
+                            onChange={() => setEditMode(m.value)}
+                          />
+                          {m.label}
+                        </label>
+                      ))}
+                    </div>
+
+                    {editMode === "VISIO" ? (
+                      <div className={styles.field}>
+                        <label
+                          className={styles.label}
+                          htmlFor={`edit-lien-${entretien.id}`}
+                        >
+                          Lien de visio
+                        </label>
+                        <input
+                          id={`edit-lien-${entretien.id}`}
+                          type="text"
+                          className={styles.input}
+                          value={editLien}
+                          onChange={(e) => setEditLien(e.target.value)}
+                          placeholder="https://…"
+                          required
+                        />
+                      </div>
+                    ) : (
+                      <div className={styles.field}>
+                        <label
+                          className={styles.label}
+                          htmlFor={`edit-adresse-${entretien.id}`}
+                        >
+                          Adresse
+                        </label>
+                        <input
+                          id={`edit-adresse-${entretien.id}`}
+                          type="text"
+                          className={styles.input}
+                          value={editAdresse}
+                          onChange={(e) => setEditAdresse(e.target.value)}
+                          required
+                        />
+                      </div>
+                    )}
+
+                    <div className={styles.entretienActions}>
+                      <button
+                        type="submit"
+                        className={styles.button}
+                        disabled={editSaving}
+                      >
+                        {editSaving ? "Enregistrement…" : "Enregistrer"}
+                      </button>
+                      <button
+                        type="button"
+                        className={styles.buttonSecondary}
+                        onClick={cancelEdit}
+                        disabled={editSaving}
+                      >
+                        Annuler
+                      </button>
+                    </div>
+                  </form>
+                </li>
+              ) : (
+                <li key={entretien.id} className={styles.entretienItem}>
+                  <div className={styles.entretienMeta}>
+                    <span className={styles.entretienDate}>
+                      {formatDateHeureEntretien(entretien.dateHeure)}
+                    </span>
+                    <span className={styles.modeBadge}>
+                      {labelMode(entretien.mode)}
+                    </span>
+                    {entretien.mode === "VISIO" && entretien.lien && (
+                      <a
+                        href={entretien.lien}
+                        target="_blank"
+                        rel="noreferrer"
+                        className={styles.entretienLien}
+                      >
+                        Rejoindre la visio
+                      </a>
+                    )}
+                    {entretien.mode === "PRESENTIEL" && entretien.adresse && (
+                      <span className={styles.entretienAdresse}>
+                        {entretien.adresse}
+                      </span>
+                    )}
+                  </div>
+                  <div className={styles.entretienActions}>
+                    <button
+                      type="button"
+                      className={styles.buttonSecondary}
+                      onClick={() => startEdit(entretien)}
+                    >
+                      Modifier
+                    </button>
+                    <button
+                      type="button"
+                      className={styles.buttonSecondary}
+                      onClick={() => handleDeleteEntretien(entretien.id)}
+                      disabled={deletingId === entretien.id}
+                    >
+                      {deletingId === entretien.id ? "Suppression…" : "Supprimer"}
+                    </button>
+                  </div>
+                </li>
+              )
+            )}
+          </ul>
+        )}
+
+        <h3 className={styles.sectionSubtitle}>Ajouter un entretien</h3>
+        {/*
+          The form is always visible (no "open form" step) so adding an
+          entretien is a single discrete interaction — clicking "Ajouter"
+          once the fields are filled — comfortably within the NFR-002
+          budget of 2 interactions.
+        */}
+        <form className={styles.form} onSubmit={handleAddEntretien}>
+          {addError && (
+            <div className={styles.errorBanner} role="alert">
+              {addError}
+            </div>
+          )}
+
+          <div className={styles.field}>
+            <label className={styles.label} htmlFor="new-dateHeure">
+              Date et heure
+            </label>
+            <input
+              id="new-dateHeure"
+              type="datetime-local"
+              className={styles.input}
+              value={newDateHeure}
+              onChange={(e) => setNewDateHeure(e.target.value)}
+              required
+            />
+          </div>
+
+          <div className={styles.modeToggle} role="radiogroup" aria-label="Mode de l'entretien">
+            {MODES_ENTRETIEN.map((m) => (
+              <label key={m.value} className={styles.modeToggleOption}>
+                <input
+                  type="radio"
+                  name="new-mode"
+                  value={m.value}
+                  checked={newMode === m.value}
+                  onChange={() => setNewMode(m.value)}
+                />
+                {m.label}
+              </label>
+            ))}
+          </div>
+
+          {newMode === "VISIO" ? (
+            <div className={styles.field}>
+              <label className={styles.label} htmlFor="new-lien">
+                Lien de visio
+              </label>
+              <input
+                id="new-lien"
+                type="text"
+                className={styles.input}
+                value={newLien}
+                onChange={(e) => setNewLien(e.target.value)}
+                placeholder="https://…"
+                required
+              />
+            </div>
+          ) : (
+            <div className={styles.field}>
+              <label className={styles.label} htmlFor="new-adresse">
+                Adresse
+              </label>
+              <input
+                id="new-adresse"
+                type="text"
+                className={styles.input}
+                value={newAdresse}
+                onChange={(e) => setNewAdresse(e.target.value)}
+                required
+              />
+            </div>
+          )}
+
+          <button type="submit" className={styles.button} disabled={adding}>
+            {adding ? "Ajout…" : "Ajouter l'entretien"}
+          </button>
+        </form>
       </section>
     </main>
   );

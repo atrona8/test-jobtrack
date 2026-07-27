@@ -31,6 +31,7 @@ model Candidature {
   statutActif     Statut             @default(CANDIDATURE_ENVOYEE)
   creeLe          DateTime           @default(now())
   historique      StatutHistorique[]
+  entretiens      Entretien[]
 }
 
 model StatutHistorique {
@@ -39,4 +40,20 @@ model StatutHistorique {
   candidature   Candidature @relation(fields: [candidatureId], references: [id])
   statut        Statut
   changeLe      DateTime    @default(now())
+}
+
+enum ModeEntretien {
+  VISIO
+  PRESENTIEL
+}
+
+model Entretien {
+  id            Int            @id @default(autoincrement())
+  candidatureId Int
+  candidature   Candidature    @relation(fields: [candidatureId], references: [id])
+  dateHeure     DateTime
+  mode          ModeEntretien
+  lien          String?
+  adresse       String?
+  creeLe        DateTime       @default(now())
 }

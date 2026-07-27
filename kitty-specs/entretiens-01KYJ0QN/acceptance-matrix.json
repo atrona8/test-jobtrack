@@ -2,117 +2,97 @@
   "mission_slug": "entretiens-01KYJ0QN",
   "mission_number": "",
   "mission_type": "software-dev",
-  "overall_verdict": "pass",
+  "overall_verdict": "pending",
   "criteria": [
     {
       "criterion_id": "FR-001",
-      "description": "Les utilisateurs DOIVENT pouvoir ajouter un entretien à une candidature existante en renseignant une date et une heure.",
+      "description": "Verify FR-001 is satisfied",
       "proof_type": "automated_test",
-      "evidence": "src/lib/entretien-service.ts::creerEntretien; tests/unit/entretien-service.test.ts (création réussie); tests/integration/entretiens-api.test.ts (POST /api/entretiens 201); src/app/candidatures/[id]/page.tsx (formulaire d'ajout, WP03).",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata:reviewer",
-      "verified_at": "2026-07-27T15:40:33Z",
-      "notes": "Verified in WP02 review; UI wiring verified in WP03 review."
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "TODO: replace with a real acceptance criterion"
     },
     {
       "criterion_id": "FR-002",
-      "description": "Un entretien DOIT être soit en visio (avec un lien obligatoire), soit en présentiel (avec une adresse obligatoire) — exactement un des deux modes à la fois.",
+      "description": "Verify FR-002 is satisfied",
       "proof_type": "automated_test",
-      "evidence": "src/lib/entretien-service.ts (validateModeCoherence, appliqué en création ET modification) ; tests/unit/entretien-service.test.ts (rejets VISIO sans lien / PRESENTIEL sans adresse, et test dédié du changement de mode VISIO->PRESENTIEL confirmant lien:null en base après relecture fraîche) ; src/app/candidatures/[id]/page.tsx (formulaire n'affiche/n'envoie qu'un des deux champs selon le mode).",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata:reviewer",
-      "verified_at": "2026-07-27T15:40:33Z",
-      "notes": "Écart trouvé en analyse (finding I1 de analysis-report.md) et corrigé avant implémentation ; vérifié en review par relecture fraîche de la ligne persistée, pas seulement la valeur de retour."
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "TODO: replace with a real acceptance criterion"
     },
     {
       "criterion_id": "FR-003",
-      "description": "Une candidature DOIT pouvoir avoir plusieurs entretiens associés simultanément (ex: premier tour, deuxième tour, entretien final).",
+      "description": "Verify FR-003 is satisfied",
       "proof_type": "automated_test",
-      "evidence": "prisma/schema.prisma (relation one-to-many Candidature.entretiens Entretien[]) ; tests/unit/entretien-foundation.test.ts (WP01) ; tests/unit/entretien-service.test.ts (listerEntretiensPourCandidature avec plusieurs entretiens).",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata:reviewer",
-      "verified_at": "2026-07-27T15:29:42Z",
-      "notes": "Fondation vérifiée en WP01 review, usage multi-entretiens confirmé en WP02 review."
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "TODO: replace with a real acceptance criterion"
     },
     {
       "criterion_id": "FR-004",
-      "description": "Le système DOIT faire passer automatiquement le statut actif de la candidature à \"Entretien planifié\" dès qu'un entretien lui est ajouté.",
+      "description": "Verify FR-004 is satisfied",
       "proof_type": "automated_test",
-      "evidence": "src/lib/entretien-service.ts::creerEntretien appelle changerStatut(candidatureId, \"ENTRETIEN_PLANIFIE\") de candidature-service.ts (réutilisé, non dupliqué) ; tests/unit/entretien-service.test.ts (transition depuis un statut terminal REFUSE) ; tests/integration/entretiens-api.test.ts (POST puis GET /api/candidatures/:id confirme statutActif).",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata:reviewer",
-      "verified_at": "2026-07-27T15:40:33Z",
-      "notes": "Verified in WP02 review, y compris le cas non-conditionnel depuis un statut terminal."
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "TODO: replace with a real acceptance criterion"
     },
     {
       "criterion_id": "FR-005",
-      "description": "Les utilisateurs DOIVENT pouvoir consulter, sur une page dédiée, la liste de tous les entretiens à venir (tous candidatures confondues), triée par date/heure croissante.",
+      "description": "Verify FR-005 is satisfied",
       "proof_type": "automated_test",
-      "evidence": "src/lib/entretien-service.ts::listerEntretiensAVenir (dateHeure > now, orderBy asc) ; src/app/entretiens/page.tsx ; tests/unit/entretien-service.test.ts + tests/integration/entretiens-api.test.ts (tri et filtre) ; vérification manuelle WP03 (scénarios 1-3 quickstart.md).",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata:reviewer",
-      "verified_at": "2026-07-27T16:08:03Z",
-      "notes": "Verified in WP02 (service) et WP03 (UI) reviews."
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "TODO: replace with a real acceptance criterion"
     },
     {
       "criterion_id": "FR-006",
-      "description": "Chaque entretien affiché dans cette liste DOIT indiquer l'entreprise et le poste de la candidature associée, la date/heure, et le mode (visio avec lien, ou présentiel avec adresse).",
+      "description": "Verify FR-006 is satisfied",
       "proof_type": "automated_test",
-      "evidence": "src/lib/entretien-service.ts::listerEntretiensAVenir (include candidature entreprise/poste) ; src/app/entretiens/page.tsx (rendu entreprise/poste/date/mode, lien cliquable ou adresse) ; src/app/candidatures/_lib/entretien.ts (labels/format partagés).",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata:reviewer",
-      "verified_at": "2026-07-27T16:08:03Z",
-      "notes": "Verified in WP03 review."
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "TODO: replace with a real acceptance criterion"
     },
     {
       "criterion_id": "FR-007",
-      "description": "Les utilisateurs DOIVENT pouvoir consulter, depuis le détail d'une candidature, tous les entretiens qui lui sont associés (passés et à venir).",
+      "description": "Verify FR-007 is satisfied",
       "proof_type": "automated_test",
-      "evidence": "src/lib/entretien-service.ts::listerEntretiensPourCandidature (sans filtre de date) ; src/app/candidatures/[id]/page.tsx (section Entretiens) ; vérification manuelle WP03 scénario 3 (entretien passé visible dans le détail, absent de /entretiens).",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata:reviewer",
-      "verified_at": "2026-07-27T16:08:03Z",
-      "notes": "Verified in WP02 (service) et WP03 (UI) reviews."
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "TODO: replace with a real acceptance criterion"
     },
     {
       "criterion_id": "FR-008",
-      "description": "Le système NE DOIT PAS afficher, dans la page \"entretiens à venir\", un entretien dont la date/heure est déjà passée.",
+      "description": "Verify FR-008 is satisfied",
       "proof_type": "automated_test",
-      "evidence": "src/lib/entretien-service.ts::listerEntretiensAVenir (dateHeure > new Date(), calculé à la requête) ; tests/unit/entretien-service.test.ts + tests/integration/entretiens-api.test.ts (entretien passé exclu) ; vérification manuelle WP03 scénario 3.",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata:reviewer",
-      "verified_at": "2026-07-27T15:40:33Z",
-      "notes": "Verified in WP02 review."
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "TODO: replace with a real acceptance criterion"
     },
     {
       "criterion_id": "FR-009",
-      "description": "Les utilisateurs DOIVENT pouvoir modifier ou supprimer un entretien existant.",
+      "description": "Verify FR-009 is satisfied",
       "proof_type": "automated_test",
-      "evidence": "src/lib/entretien-service.ts::modifierEntretien / supprimerEntretien (suppression sans appel à changerStatut, grep vérifié) ; routes PATCH/DELETE /api/entretiens/[id] ; src/app/candidatures/[id]/page.tsx (édition/suppression inline) ; vérification manuelle WP03 scénario 4.",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata:reviewer",
-      "verified_at": "2026-07-27T16:08:03Z",
-      "notes": "Verified in WP02 (service) et WP03 (UI) reviews."
-    },
-    {
-      "criterion_id": "NFR-001",
-      "description": "L'interface (page des entretiens à venir et formulaire d'ajout/édition) DOIT s'afficher et rester utilisable correctement à la fois sur mobile (référence 375px de large) et sur desktop (référence 1440px de large), sans chevauchement ni scroll horizontal.",
-      "proof_type": "manual_qa",
-      "evidence": "WP03 Activity Log 2026-07-27T16:35:00Z : vérification manuelle via Puppeteer (scrollWidth === clientWidth) à 375px et 1440px sur les 5 scénarios quickstart.md ; CSS spot-check en review (width:100%+box-sizing:border-box, min-width:0, overflow-wrap:anywhere, flex-wrap, grid auto-fill) réutilisant les patterns déjà validés de la page candidatures existante.",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:frontend-freddy:implementer",
-      "verified_at": "2026-07-27T16:35:00Z",
-      "notes": "Manual visual verification; aucune dépendance jsdom/testing-library/Playwright dans ce projet (cohérent avec analysis-report.md de relances-candidatures-01KYHV1Q, finding I1)."
-    },
-    {
-      "criterion_id": "NFR-002",
-      "description": "L'ajout d'un entretien DOIT être réalisable en 2 interactions maximum depuis le détail d'une candidature (ex: ouvrir le formulaire + valider, une fois les champs renseignés).",
-      "proof_type": "manual_qa",
-      "evidence": "WP03 Activity Log 2026-07-27T16:35:00Z : comptage explicite via Puppeteer — exactement 1 interaction (clic sur \"Ajouter l'entretien\"), le formulaire étant toujours visible (aucune étape d'ouverture nécessaire), confirmé par grep de l'état du composant (aucun toggle show/hide).",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:frontend-freddy:implementer",
-      "verified_at": "2026-07-27T16:35:00Z",
-      "notes": "Ajouté explicitement après analysis-report.md finding M1 (comptage d'interactions requis, pas seulement une affirmation générale) ; plausibilité du comptage confirmée en review par lecture du code du formulaire."
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "TODO: replace with a real acceptance criterion"
     }
   ],
   "negative_invariants": []

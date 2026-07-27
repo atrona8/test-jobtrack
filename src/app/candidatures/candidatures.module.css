@@ -403,3 +403,112 @@
     color: #aaa;
   }
 }
+
+/* -- Entretiens section (entretiens-01KYJ0QN, NFR-001) --------------- */
+/*
+ * Scoped additions for the candidature detail page's "Entretiens" section
+ * (T012). Follows the same spacing/type scale as `.section`/`.form`/`.field`
+ * above rather than introducing a new visual language; the mode toggle is a
+ * simple flex-wrap row of native radio labels so it never forces horizontal
+ * scroll at the 375px reference width, and stays a compact inline row at
+ * 1440px instead of stretching.
+ */
+
+.sectionSubtitle {
+  font-size: 1rem;
+  margin: 1.5rem 0 0.75rem 0;
+}
+
+.entretienList {
+  list-style: none;
+  margin: 0 0 1.25rem 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.entretienItem {
+  border: 1px solid #d7d7d7;
+  border-radius: 0.75rem;
+  padding: 0.85rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  .entretienItem {
+    border-color: #333;
+  }
+}
+
+.entretienMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.entretienDate {
+  font-weight: 600;
+}
+
+.entretienActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.entretienLien {
+  color: #2a6df4;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-color-scheme: dark) {
+  .entretienLien {
+    color: #8fb3ff;
+  }
+}
+
+.entretienAdresse {
+  color: #555;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-color-scheme: dark) {
+  .entretienAdresse {
+    color: #aaa;
+  }
+}
+
+.modeBadge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  background: #f1e8ff;
+  color: #6d28d9;
+}
+
+@media (prefers-color-scheme: dark) {
+  .modeBadge {
+    background: #33204f;
+    color: #d3b6ff;
+  }
+}
+
+.modeToggle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.modeToggleOption {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 500;
+}
