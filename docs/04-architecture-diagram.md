@@ -36,7 +36,7 @@ héberger (pas d'infrastructure compliquée) — voir `PRD.md` section 5.
 |---|---|---|
 | candidatures-01KY7EF3 (mergée) | IHM, Routes API, Base de données — introduit toute la stack | `kitty-specs/candidatures-01KY7EF3/docs/architecture-notes.md` |
 | relances-candidatures-01KYHV1Q (mergée) | IHM uniquement (utilitaire de calcul dérivé, aucun nouveau conteneur) | `kitty-specs/relances-candidatures-01KYHV1Q/docs/architecture-notes.md` |
-| entretiens-01KYJ0QN (plan) | Routes API, Base de données (nouvelle table `Entretien`), IHM (nouvelle page + extension détail candidature) — aucun nouveau conteneur | `kitty-specs/entretiens-01KYJ0QN/docs/architecture-notes.md` |
+| entretiens-01KYJ0QN (mergée) | Routes API, Base de données (nouvelle table `Entretien`), IHM (nouvelle page + extension détail candidature) — aucun nouveau conteneur | `kitty-specs/entretiens-01KYJ0QN/docs/architecture-notes.md` |
 
 ## Décisions d'architecture notables
 (Une ligne par décision structurante, avec la mission qui l'a motivée — évite de
@@ -50,8 +50,9 @@ devoir relire tout l'historique Git pour comprendre un choix)
 | Statut "à relancer" calculé à l'affichage (Server Component), sans colonne persistée ni job planifié | Toujours à jour sans infrastructure supplémentaire (NFR-002 relances) | relances-candidatures-01KYHV1Q |
 | `entretien-service.ts` réutilise `changerStatut` existant plutôt que de dupliquer le changement de statut | Réemploie une transaction déjà testée, évite un second chemin de code pour le même invariant | entretiens-01KYJ0QN |
 | Table dédiée `Entretien` (relation one-to-many vers `Candidature`) plutôt qu'un champ JSON | Requête efficace pour la vue transverse "entretiens à venir" (FR-005) | entretiens-01KYJ0QN |
+| `modifierEntretien` réécrit systématiquement `lien`/`adresse` (avec un `null` explicite sur le champ devenu obsolète) lors d'un changement de mode | Évite qu'un changement de mode laisse les deux champs persistés en base malgré une requête valide (trouvé par `/spec-kitty.analyze`) | entretiens-01KYJ0QN |
 
 ## Questions de nécessité/complétude posées lors de la dernière révision
 - Nécessaire pour ce projet ? Oui — confirmé, la stack réelle est maintenant tracée.
-- Complet au vu de tous les conteneurs réellement déployés à ce jour ? Oui pour candidatures-01KY7EF3 et relances-candidatures-01KYHV1Q (mergées, vérifiées : tests/build passants) ; Partiel pour entretiens-01KYJ0QN (au stade plan, pas encore implémentée).
+- Complet au vu de tous les conteneurs réellement déployés à ce jour ? Oui pour candidatures-01KY7EF3, relances-candidatures-01KYHV1Q et entretiens-01KYJ0QN (mergées, vérifiées : 44 tests/tsc/build passants sur `feat/jobtrack-candidatures`).
 - Validé par : atrona8@gmail.com le 2026-07-27

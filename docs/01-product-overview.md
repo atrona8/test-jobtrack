@@ -48,7 +48,7 @@ chaque mission mergée, pas en avance sur l'implémentation)
   présentiel (adresse) ; une candidature peut avoir plusieurs entretiens ;
   l'ajout d'un entretien fait automatiquement passer le statut de la
   candidature à "Entretien planifié".
-- Statut : 🚧 en cours (plan complété, implémentation à venir)
+- Statut : ✅ implémenté (mergé sur `feat/jobtrack-candidatures`)
 - Mission(s) associée(s) : entretiens-01KYJ0QN
 
 ### Tableau de bord
@@ -88,5 +88,5 @@ nouveaux termes apparaissent)
 
 ## Questions de nécessité/complétude posées lors de la dernière révision
 - Nécessaire pour ce projet ? Oui — confirmé par l'utilisateur.
-- Complet au vu de l'état actuel du système ? Partiel — 3 domaines sur 7 sont ✅ implémentés (candidatures-01KY7EF3, relances-candidatures-01KYHV1Q, mergées et vérifiées), 1 domaine 🚧 en cours de plan (entretiens-01KYJ0QN), 3 domaines restent 📋 planifiés.
+- Complet au vu de l'état actuel du système ? Partiel — 4 domaines sur 7 sont ✅ implémentés (candidatures-01KY7EF3, relances-candidatures-01KYHV1Q, entretiens-01KYJ0QN, mergées et vérifiées), 3 domaines restent 📋 planifiés (Tableau de bord, Archivage, Recherche/filtre).
 - Validé par : atrona8@gmail.com le 2026-07-27

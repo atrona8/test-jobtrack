@@ -19,5 +19,5 @@ extension du cas d'usage UC2 existant : l'ajout d'un entretien déclenche
 automatiquement le changement de statut).
 
 ## Nécessaire pour cette mission ? Oui — correspond directement à FR-001 à FR-009 du spec.
-## Complet ? Partiel — mission au stade plan (WPs pas encore implémentées) ; à confirmer après `/spec-kitty.review`.
+## Complet ? Oui — mission mergée, UC5/UC9 implémentés et vérifiés (page `/entretiens`, gestion complète des entretiens depuis le détail candidature, effet de bord sur le statut).
 ## Validé par : atrona8@gmail.com le 2026-07-27
