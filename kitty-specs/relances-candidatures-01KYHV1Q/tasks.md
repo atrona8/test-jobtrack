@@ -13,7 +13,7 @@
 | T003 | Badge "à relancer" sur la page liste `src/app/candidatures/page.tsx` — FR-004, FR-006 | WP02 | |
 | T004 | Badge "à relancer" sur la page détail `src/app/candidatures/[id]/page.tsx` — FR-005, FR-006 | WP02 | |
 | T005 | Style CSS du badge, responsive mobile/desktop — NFR-001 | WP02 | [P] |
-| T006 | Tests d'intégration : badge présent/absent selon statut et ancienneté (liste + détail) | WP02 | |
+| T006 | Tests d'intégration (données réelles Prisma) + vérification manuelle du rendu du badge (liste + détail) | WP02 | |
 
 ## Work Packages
 
@@ -37,7 +37,7 @@
   - [ ] T003 Intégration du badge dans la page liste (FR-004, FR-006)
   - [ ] T004 Intégration du badge dans la page détail (FR-005, FR-006)
   - [ ] T005 [P] Style CSS responsive du badge (NFR-001)
-  - [ ] T006 Tests d'intégration (badge liste + détail, tous les cas de `quickstart.md`)
+  - [ ] T006 Tests d'intégration (données réelles Prisma, tous les cas de `quickstart.md`) + vérification manuelle du rendu
 - **Dependencies**: WP01
 - **Estimated prompt size**: ~380 lines
 
