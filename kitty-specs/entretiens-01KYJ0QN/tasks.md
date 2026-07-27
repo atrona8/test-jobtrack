@@ -57,10 +57,10 @@
 - **Priority**: P1
 - **Independent test**: en suivant `quickstart.md`, un utilisateur peut ajouter un entretien depuis une candidature (2 interactions max), le retrouver sur `/entretiens` trié chronologiquement, et le modifier/supprimer — sur mobile et desktop.
 - **Included subtasks**:
-  - [ ] T010 Page `/entretiens`
-  - [ ] T011 Section entretiens du détail candidature
-  - [ ] T012 Styles CSS responsive
-  - [ ] T013 Vérification manuelle des scénarios `quickstart.md`
+  - [x] T010 Page `/entretiens`
+  - [x] T011 Section entretiens du détail candidature
+  - [x] T012 Styles CSS responsive
+  - [x] T013 Vérification manuelle des scénarios `quickstart.md`
 - **Dependencies**: WP02
 - **Estimated prompt size**: ~360 lines
 
