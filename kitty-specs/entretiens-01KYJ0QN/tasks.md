@@ -30,9 +30,9 @@
 - **Priority**: P1 (bloquant pour WP02 et WP03)
 - **Independent test**: `npx prisma migrate dev` s'exécute sans erreur et crée la table `Entretien` ; un `Entretien` créé directement via Prisma Client est bien relié à sa `Candidature` et consultable via `candidature.entretiens`.
 - **Included subtasks**:
-  - [ ] T001 Schéma Prisma : `model Entretien` + `enum ModeEntretien`
-  - [ ] T002 Migration Prisma
-  - [ ] T003 Test unitaire fondation
+  - [x] T001 Schéma Prisma : `model Entretien` + `enum ModeEntretien`
+  - [x] T002 Migration Prisma
+  - [x] T003 Test unitaire fondation
 - **Dependencies**: none
 - **Estimated prompt size**: ~230 lines
 
