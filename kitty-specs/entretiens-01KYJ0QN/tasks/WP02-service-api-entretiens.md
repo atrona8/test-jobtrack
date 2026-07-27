@@ -22,7 +22,8 @@ subtasks:
 - T009
 phase: Phase 2 - Business logic and API
 assignee: ''
-agent: claude
+agent: "claude:sonnet:reviewer-renata:reviewer"
+shell_pid: "15609"
 history:
 - at: '2026-07-27T15:01:58Z'
   actor: system
@@ -306,3 +307,7 @@ Success means:
 > **CRITICAL**: Activity log entries MUST be in chronological order (oldest first, newest last).
 
 - 2026-07-27T15:01:58Z – system – Prompt created.
+- 2026-07-27T15:32:09Z – claude:sonnet:node-norris:implementer – shell_pid=14583 – Assigned agent via action command
+- 2026-07-27T15:36:52Z – claude:sonnet:node-norris:implementer – shell_pid=14583 – Ready for review
+- 2026-07-27T15:37:32Z – claude:sonnet:reviewer-renata:reviewer – shell_pid=15609 – Started review via action command
+- 2026-07-27T15:40:33Z – user – shell_pid=15609 – Review passed. Anti-pattern checklist: (1) Dead code PASS - only src/app/api/entretiens/route.ts and [id]/route.ts import entretien-service.ts, both production routes. (2) Synthetic-fixture PASS - unit tests call creerEntretien/modifierEntretien/etc. against a real throwaway SQLite DB via Prisma, integration tests invoke the actual route handlers (entretiensCollectionRoute.POST/GET, candidaturesItemRoute.GET), not literal fixtures. (3) Silent empty return PASS - the only 'return null' is parseEntretienId's documented sentinel (mirrors parseCandidatureId), consumed by callers to produce 404, not a swallowed error. (4) FR coverage PASS - FR-001/002/003/004/005/006/007/008/009 each have direct test assertions. (5) Frozen surface PASS - candidature-service.ts untouched by WP02's commit (verified via git show --stat). (6) Locked decision PASS - no reimplementation of status/history logic; changerStatut imported and called, not duplicated. (7) Shared-file ownership N/A - WP02's own commit touches only its 5 owned files. (8) Production fragility PASS - errors are typed (ValidationError/NotFoundError) and mapped to 400/404 in routes, no bare raises on transient races. Mode-switch null-clearing (T006, most critical check): modifierEntretien always explicitly computes lienResultant/adresseResultant and writes them in the Prisma data object keyed off modeResultant, so lien is unconditionally written null when the resulting mode is PRESENTIEL and adresse unconditionally null when VISIO - not merely omitted. The regression test (tests/unit/entretien-service.test.ts:223-246, referencing analysis-report.md I1) asserts both the in-memory return (modifie.lien toBeNull()) AND a fresh, independent prisma.entretien.findUniqueOrThrow read after the update, confirming the persisted row - not just the return value - has lien null and the new adresse. Terminal-status unconditional transition test present (REFUSE -> ENTRETIEN_PLANIFIE). supprimerEntretien greps clean for changerStatut (only occurrence is the doc comment stating it must NOT be called). Routes match contracts/entretiens-api.yaml (201/400 on POST, 200/400/404 on PATCH, 204/404 on DELETE, candidatureId query param switches to per-candidature list). Full suite: npx vitest run - 44/44 passed across 8 files; npx tsc --noEmit - clean, no errors.
