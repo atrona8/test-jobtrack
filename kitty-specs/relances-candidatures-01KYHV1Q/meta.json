@@ -11,5 +11,7 @@
   "purpose_tldr": "Signaler visuellement les candidatures sans réponse depuis plus de 10 jours pour inciter à la relance.",
   "slug": "relances-candidatures-01KYHV1Q",
   "target_branch": "feat/jobtrack-candidatures",
-  "topology": "coord"
+  "topology": "coord",
+  "vcs": "git",
+  "vcs_locked_at": "2026-07-27T13:52:22.750200+00:00"
 }

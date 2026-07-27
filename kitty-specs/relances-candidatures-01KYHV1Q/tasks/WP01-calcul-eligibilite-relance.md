@@ -15,7 +15,8 @@ subtasks:
 - T002
 phase: Phase 1 - Domain logic
 assignee: ''
-agent: claude
+agent: "claude:sonnet:reviewer-renata:reviewer"
+shell_pid: "7524"
 history:
 - at: '2026-07-27T13:25:26Z'
   actor: system
@@ -213,3 +214,7 @@ Success means:
 > **CRITICAL**: Activity log entries MUST be in chronological order (oldest first, newest last).
 
 - 2026-07-27T13:25:26Z – system – Prompt created.
+- 2026-07-27T13:52:27Z – claude:sonnet:node-norris:implementer – shell_pid=6960 – Assigned agent via action command
+- 2026-07-27T13:55:16Z – claude:sonnet:node-norris:implementer – shell_pid=6960 – Ready for review
+- 2026-07-27T13:55:55Z – claude:sonnet:reviewer-renata:reviewer – shell_pid=7524 – Started review via action command
+- 2026-07-27T13:57:36Z – user – shell_pid=7524 – Review passed: calculerRelanceInfo/estARelancer implemented exactly per data-model.md and spec.md FR-001/002/003. Verified: (1) only statutActif/historique read, no dateCandidature/creeLe reference; (2) strict > 10 threshold (day-10 test asserts false); (3) most-recent-entry logic genuinely exercised by a 2-entry (day15/day0) test that would fail if the first entry were used instead; (4) non-CANDIDATURE_ENVOYEE active status returns aRelancer:false regardless of a 30-day-old history entry (FR-003); (5) no notification/side-effect code, pure calculation only; (6) only relance.ts and relance.test.ts touched, prisma/schema.prisma untouched (git log empty). Independently ran npx vitest run tests/unit/relance.test.ts (6/6 pass) and npx tsc --noEmit (clean). Anti-pattern checklist: dead code N/A (WP02, the intended consumer, is next in the dependency chain and not yet implemented — expected per WP prompt); synthetic-fixture N/A (tests exercise real calculation logic, deleting impl would fail assertions); silent-empty-return: one documented case (empty historique -> aRelancer:false with inline comment citing invariant); FR coverage: PASS all three FRs asserted; frozen surface: PASS; locked decision: PASS; shared-file ownership: N/A; production fragility: PASS (no raise/throw).
