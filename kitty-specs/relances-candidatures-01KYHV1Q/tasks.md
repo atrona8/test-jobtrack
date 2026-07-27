@@ -23,8 +23,8 @@
 - **Priority**: P1 (bloquant pour WP02)
 - **Independent test**: des appels directs à la fonction avec des historiques construits à la main (statut envoyé depuis 5/10/11 jours, autre statut actif, retour manuel à "Candidature envoyée") retournent le bon booléen dans chaque cas, sans toucher à l'UI.
 - **Included subtasks**:
-  - [ ] T001 `estARelancer` / `calculerRelanceInfo` (FR-001, FR-002, FR-003)
-  - [ ] T002 Tests unitaires du calcul (seuil pile, retour de statut, autre statut)
+  - [x] T001 `estARelancer` / `calculerRelanceInfo` (FR-001, FR-002, FR-003)
+  - [x] T002 Tests unitaires du calcul (seuil pile, retour de statut, autre statut)
 - **Dependencies**: none
 - **Estimated prompt size**: ~230 lines
 
