@@ -14,7 +14,8 @@ subtasks:
 - T003
 phase: Phase 1 - Foundations
 assignee: ''
-agent: claude
+agent: "claude:sonnet:reviewer-renata:reviewer"
+shell_pid: "13874"
 history:
 - at: '2026-07-27T15:01:58Z'
   actor: system
@@ -197,3 +198,7 @@ Success means:
 > **CRITICAL**: Activity log entries MUST be in chronological order (oldest first, newest last).
 
 - 2026-07-27T15:01:58Z – system – Prompt created.
+- 2026-07-27T15:23:55Z – claude:sonnet:node-norris:implementer – shell_pid=13070 – Assigned agent via action command
+- 2026-07-27T15:26:29Z – claude:sonnet:node-norris:implementer – shell_pid=13070 – Ready for review
+- 2026-07-27T15:27:04Z – claude:sonnet:reviewer-renata:reviewer – shell_pid=13874 – Started review via action command
+- 2026-07-27T15:29:42Z – user – shell_pid=13874 – Review passed: schema matches data-model.md field-for-field (Entretien model + ModeEntretien enum), only additive entretiens[] relation added to Candidature (no other field touched), no XOR validation at schema level, migration 20260727152459_add_entretien applies cleanly alongside prior 20260723164036_init (verified via migrate deploy on fresh DB), full vitest suite passes (6 files / 26 tests incl. new entretien-foundation test which does a real Prisma create+include round-trip, not a synthetic fixture), tsc --noEmit clean, scope limited to the 3 owned files.

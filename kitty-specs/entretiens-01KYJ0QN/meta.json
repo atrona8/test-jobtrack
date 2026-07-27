@@ -11,5 +11,7 @@
   "purpose_tldr": "Lister et planifier les entretiens (visio ou présentiel) liés aux candidatures pour ne jamais en manquer un.",
   "slug": "entretiens-01KYJ0QN",
   "target_branch": "feat/jobtrack-candidatures",
-  "topology": "coord"
+  "topology": "coord",
+  "vcs": "git",
+  "vcs_locked_at": "2026-07-27T15:23:50.609228+00:00"
 }
