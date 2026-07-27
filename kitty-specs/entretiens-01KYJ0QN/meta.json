@@ -1,6 +1,8 @@
 {
+  "accept_commit": "161624c0792b395372bafd4aef57e7fd31640d14",
   "acceptance_history": [
     {
+      "accept_commit": "161624c0792b395372bafd4aef57e7fd31640d14",
       "acceptance_mode": "local",
       "accepted_at": "2026-07-27T16:10:00.695010+00:00",
       "accepted_by": "xaamga",
