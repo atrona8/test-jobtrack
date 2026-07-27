@@ -168,7 +168,17 @@ Success means:
 - **Steps**:
   1. `modifierEntretien(id: number, changes: Partial<{ dateHeure: Date; mode: "VISIO" | "PRESENTIEL"; lien?: string; adresse?: string }>)` —
      re-validate the FR-002 XOR rule against the **resulting** merged state
-     (not just the fields being changed) before writing.
+     (not just the fields being changed) before writing. **Critically**: if
+     `changes.mode` differs from the entretien's current `mode` (a mode
+     switch), the write must **explicitly set the now-irrelevant field to
+     `null`** (`lien: null` when switching to `PRESENTIEL`, `adresse: null`
+     when switching to `VISIO`) — do not just merge in the new field and
+     leave the old one untouched. A `prisma.entretien.update({ data: changes })`
+     that only receives the new field (e.g. `{ mode: "PRESENTIEL", adresse: "..." }`)
+     without an explicit `lien: null` would otherwise leave the stale `lien`
+     value persisted alongside the new `adresse`, silently violating the
+     entity's own XOR invariant in the database even though the incoming
+     request looked valid (see `analysis-report.md` finding I1).
   2. `supprimerEntretien(id: number)` — deletes the `Entretien` row.
      **Must not** call `changerStatut` or otherwise touch the candidature's
      status (per spec.md Assumptions: "la suppression d'un entretien ne
@@ -225,6 +235,11 @@ Success means:
        entretien for the same candidature.
      - `supprimerEntretien` removes the row and leaves the candidature's
        `statutActif` unchanged.
+     - `modifierEntretien` switching an entretien from `mode: VISIO`
+       (with a `lien`) to `mode: PRESENTIEL` (with an `adresse`) results in
+       the stored row having `adresse` set and **`lien` explicitly `null`**
+       (not still holding the old value) — this is the regression test for
+       the I1 finding in `analysis-report.md`.
 - **Files**: `tests/unit/entretien-service.test.ts` (new, ~130-170 lines)
 - **Parallel?**: Yes relative to T007 (routes) — both consume the same
   service functions from T004-T006, which must exist first.

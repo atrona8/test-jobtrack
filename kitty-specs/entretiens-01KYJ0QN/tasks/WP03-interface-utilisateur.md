@@ -206,11 +206,19 @@ Success means:
      multi-entretien case, the "past entretien not in /entretiens but
      visible in candidature detail" case, edit and delete, and the
      mode/lien/adresse validation rejection messages.
-  3. Record concrete findings (what was seen, at which width, pass/fail
-     per scenario) in this file's Activity Log — same level of detail as
-     `candidatures-01KY7EF3`'s WP03 T014 or
-     `relances-candidatures-01KYHV1Q`'s WP02 T006 manual-verification
-     entries.
+  3. **NFR-002 check (explicit, do not skip)**: while adding an entretien
+     from the candidature detail page, count the actual number of discrete
+     user interactions required (e.g. "open form" + "submit" = 2), and
+     record that count — this must be ≤ 2. Mirror the rigor
+     `candidatures-01KY7EF3`'s WP03 T014 applied to its own NFR-001/NFR-003
+     checks (it recorded concrete timings/interaction counts, not just a
+     pass/fail claim) — this is the regression check for the M1 finding in
+     `analysis-report.md`.
+  4. Record concrete findings (what was seen, at which width, pass/fail
+     per scenario, plus the NFR-002 interaction count from step 3) in this
+     file's Activity Log — same level of detail as `candidatures-01KY7EF3`'s
+     WP03 T014 or `relances-candidatures-01KYHV1Q`'s WP02 T006
+     manual-verification entries.
 - **Files**: none (verification only; Activity Log entry in this file)
 - **Parallel?**: No — needs T010/T011/T012 all in place.
 - **Notes**: Do not skip this — it is the only verification of FR-005/006
