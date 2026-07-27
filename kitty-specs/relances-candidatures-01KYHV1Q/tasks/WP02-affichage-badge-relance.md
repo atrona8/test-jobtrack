@@ -8,6 +8,8 @@ requirement_refs:
 - FR-005
 - FR-006
 - FR-007
+- NFR-001
+- NFR-002
 tracker_refs: []
 planning_base_branch: feat/jobtrack-candidatures
 merge_target_branch: feat/jobtrack-candidatures
@@ -182,50 +184,78 @@ Success means:
   — everything else in `candidatures.module.css` uses CSS Modules classes,
   stay consistent.
 
-### Subtask T006 – Tests d'intégration (badge liste + détail)
+### Subtask T006 – Tests d'intégration (données réelles) + vérification manuelle du rendu
 
-- **Purpose**: Prove, at the page-rendering level (not just the WP01 unit
-  tests), that the badge actually shows up and disappears correctly in the
-  real UI — covering the scenarios in `quickstart.md`.
+- **Purpose**: Prove, against **real Prisma-backed data** (not the plain
+  objects WP01's unit tests use), that the badge decision is correct for
+  candidatures fetched exactly the way the list/detail pages fetch them —
+  without requiring a rendering/DOM-testing capability this project does not
+  have. This codebase's only established "integration" pattern
+  (`tests/integration/candidatures-api.test.ts`) drives route handlers, not
+  rendered Server Component markup; Vitest here runs with `environment:
+  "node"` and no `jsdom`/`@testing-library/react`/Playwright dependency is
+  installed. Do **not** attempt to render `page.tsx`/`[id]/page.tsx` and
+  assert on HTML/JSX output — there is no supported way to do that in this
+  stack today (see `analysis-report.md`, finding I1). If genuine DOM-level
+  rendering tests are wanted later, that is a deliberate stack decision
+  (new dependency + `plan.md` update) for a future mission, not something to
+  improvise here.
 - **Steps**:
-  1. Create `tests/integration/candidatures-relance.test.ts`, following the
-     existing pattern from `tests/integration/candidatures-api.test.ts`
-     (same throwaway-SQLite-per-test-run setup via `beforeAll`/`prisma db
-     push --skip-generate`, as established in `candidatures-01KY7EF3`).
-  2. Cover the 4 `quickstart.md` scenarios:
-     - A candidature with `statutActif = "CANDIDATURE_ENVOYEE"` and a
-       `StatutHistorique` entry 11+ days old → badge present in the
-       rendered list and detail output.
-     - A candidature with `statutActif = "CANDIDATURE_ENVOYEE"` and a recent
-       (< 10 days) history entry → badge absent.
-     - A candidature whose status changed away from
-       `"CANDIDATURE_ENVOYEE"` → badge absent even if that prior
-       `CANDIDATURE_ENVOYEE` entry is old (FR-003).
-     - After simulating a status change on a previously-badged candidature
-       (via the existing `changerStatut` service from
-       `candidatures-01KY7EF3`), confirm the badge no longer appears
-       (FR-006).
-  3. If the existing pages are Server Components that are awkward to render
-     directly in a Vitest environment, test at the level already used by
-     `candidatures-api.test.ts` for this project (i.e., assert against the
-     data/markup the page would produce, consistent with how WP03's tests
-     were structured in `candidatures-01KY7EF3` — check that file for the
-     established pattern before inventing a new one).
+  1. Create `tests/integration/candidatures-relance.test.ts` using the same
+     throwaway-SQLite-per-test-run setup as
+     `tests/integration/candidatures-api.test.ts` (`beforeAll`/`prisma db
+     push --skip-generate`, never `data/jobtrack.db`).
+  2. For each of the 4 `quickstart.md` scenarios, create the candidature
+     (and its `StatutHistorique` entries) directly via Prisma Client — the
+     same way `tests/unit/foundation.test.ts` and
+     `candidatures-api.test.ts` seed data — then fetch it back through the
+     existing read path used by the pages (`candidature-service.ts`'s
+     existing query function(s), including the `historique` relation) and
+     assert `estARelancer(...)` / `calculerRelanceInfo(...)` on that
+     **real, DB-round-tripped** record:
+     - `statutActif = "CANDIDATURE_ENVOYEE"`, `StatutHistorique` entry 11+
+       days old → `aRelancer === true`.
+     - `statutActif = "CANDIDATURE_ENVOYEE"`, recent (< 10 days) entry →
+       `aRelancer === false`.
+     - `statutActif` changed away from `"CANDIDATURE_ENVOYEE"`, with an old
+       prior `CANDIDATURE_ENVOYEE` entry → `aRelancer === false` (FR-003).
+     - After calling the existing `changerStatut` service on a
+       previously-eligible candidature, re-fetch and confirm
+       `aRelancer === false` (FR-006).
+  3. This closes the gap between WP01's pure-object unit tests and the real
+     Prisma shape (e.g. date serialization, relation loading) without
+     needing to touch `page.tsx` itself.
+  4. **Separately, manually verify** (not automated — same pattern as
+     `candidatures-01KY7EF3`'s WP03 T014) that the badge actually appears
+     and disappears in the rendered UI for the same 4 scenarios, at both
+     375px and 1440px, and record the check in this file's Activity Log
+     (timings/viewport/what was seen — see that mission's WP03 for the
+     expected level of detail).
 - **Files**: `tests/integration/candidatures-relance.test.ts` (new,
-  ~120-160 lines)
-- **Parallel?**: No — needs T003 and T004 implemented first (nothing to test
-  otherwise).
+  ~100-140 lines)
+- **Parallel?**: No — needs T003 and T004 implemented first (the manual
+  visual check needs the pages wired; the automated part only needs WP01 +
+  the existing service layer, so it could technically start earlier, but
+  keep it after T003/T004 to review everything together).
 - **Notes**: Do not re-test the threshold arithmetic itself here (that is
-  WP01's `relance.test.ts` job) — these tests are about the badge actually
-  appearing/disappearing in the pages, given already-verified calculation
-  logic.
+  WP01's `relance.test.ts` job) — these tests are about real data flowing
+  correctly from Prisma into the calculation, plus a manual confirmation
+  that the pages actually render the badge. Do not skip the manual check —
+  it is the only verification of FR-004/FR-005/NFR-001 actually being
+  visible to a user.
 
 ## Test Strategy
 
-- Vitest for `tests/integration/candidatures-relance.test.ts` (see T006).
-- Manual verification of NFR-001 (see T005) at 375px and 1440px — follow the
-  same manual-check pattern used for `candidatures-01KY7EF3` WP03 (recorded
-  in that mission's Activity Log).
+- Vitest for `tests/integration/candidatures-relance.test.ts` (see T006) —
+  asserts the relance calculation against real Prisma-backed candidatures,
+  not rendered markup (this project has no jsdom/testing-library/Playwright
+  dependency to assert on rendered output — see `analysis-report.md` finding
+  I1).
+- Manual, non-automated verification that the badge is actually visible in
+  the rendered list and detail pages for all 4 `quickstart.md` scenarios, at
+  both 375px and 1440px — follow the same manual-check pattern used for
+  `candidatures-01KY7EF3` WP03 T014 (recorded in that mission's Activity
+  Log), and record the equivalent entry in this file's Activity Log.
 - Command to run: `npx vitest run tests/integration/candidatures-relance.test.ts`
 - Full regression before marking done: `npx vitest run && npx tsc --noEmit`
 
