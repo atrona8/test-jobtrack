@@ -42,12 +42,12 @@
 - **Priority**: P1
 - **Independent test**: un client HTTP peut créer un entretien (visio ou présentiel) pour une candidature existante, voir le statut de cette candidature passer à "Entretien planifié", lister les entretiens à venir triés chronologiquement, et modifier/supprimer un entretien sans effet sur le statut.
 - **Included subtasks**:
-  - [ ] T004 `creerEntretien` (validation + effet de bord `changerStatut`)
-  - [ ] T005 `listerEntretiensAVenir` + `listerEntretiensPourCandidature`
-  - [ ] T006 `modifierEntretien` + `supprimerEntretien`
-  - [ ] T007 Routes API (création/liste, modification/suppression)
-  - [ ] T008 [P] Tests unitaires du service
-  - [ ] T009 [P] Tests d'intégration API
+  - [x] T004 `creerEntretien` (validation + effet de bord `changerStatut`)
+  - [x] T005 `listerEntretiensAVenir` + `listerEntretiensPourCandidature`
+  - [x] T006 `modifierEntretien` + `supprimerEntretien`
+  - [x] T007 Routes API (création/liste, modification/suppression)
+  - [x] T008 [P] Tests unitaires du service
+  - [x] T009 [P] Tests d'intégration API
 - **Dependencies**: WP01
 - **Estimated prompt size**: ~480 lines
 
