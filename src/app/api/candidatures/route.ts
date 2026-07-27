@@ -4,13 +4,18 @@ import {
   creerCandidature,
   listerCandidatures,
   serializeCandidature,
+  serializeCandidatureDetail,
 } from "@/lib/candidature-service";
 
-// GET /api/candidatures — list all candidatures (FR-010 needs the detail
-// route for full history; this list view only carries statutActif).
+// GET /api/candidatures — list all candidatures. Serialized with
+// `serializeCandidatureDetail` (historique included) rather than the
+// lighter `serializeCandidature` so the list page can derive the
+// "à relancer" badge (relances-candidatures-01KYHV1Q, FR-004) from data it
+// already has, instead of an extra per-row request (NFR-002). Same
+// endpoint, same route — no new API surface.
 export async function GET() {
   const candidatures = await listerCandidatures();
-  return NextResponse.json(candidatures.map(serializeCandidature));
+  return NextResponse.json(candidatures.map(serializeCandidatureDetail));
 }
 
 // POST /api/candidatures — create a candidature (FR-001, FR-002, FR-003).

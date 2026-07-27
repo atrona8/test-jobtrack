@@ -5,6 +5,7 @@ import { useParams } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 import styles from "../candidatures.module.css";
 import { STATUTS, formatDateHeure, labelStatut } from "../_lib/statut";
+import { estARelancer } from "../_lib/relance";
 
 interface HistoriqueEntree {
   statut: string;
@@ -159,6 +160,18 @@ export default function CandidatureDetailPage() {
     );
   }
 
+  // Derived at render time from the already-fetched candidature + its
+  // historique — no extra network call, no persisted field (FR-005,
+  // NFR-002). `changeLe` is a JSON date string here; the shared
+  // calculation utility expects real Date instances.
+  const aRelancer = estARelancer({
+    statutActif: candidature.statutActif,
+    historique: candidature.historique.map((entree) => ({
+      statut: entree.statut,
+      changeLe: new Date(entree.changeLe),
+    })),
+  });
+
   return (
     <main className={styles.page}>
       <Link href="/candidatures" className={styles.backLink}>
@@ -182,6 +195,9 @@ export default function CandidatureDetailPage() {
           >
             {labelStatut(candidature.statutActif)}
           </span>
+          {aRelancer && (
+            <span className={styles.badgeRelance}>à relancer</span>
+          )}
           <label htmlFor="statut-select" className={styles.labelOptional}>
             Changer le statut :
           </label>

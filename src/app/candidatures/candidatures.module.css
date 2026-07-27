@@ -178,6 +178,37 @@
   .badge_SANS_REPONSE        { background: #2b2b2b; color: #cfcfcf; }
 }
 
+/* -- Relance badge (relances-candidatures-01KYHV1Q, NFR-001) --------- */
+/*
+ * Derived-at-render "à relancer" signal (FR-004/FR-005). Reuses the same
+ * pill shape as the status badges above (via `composes`) so it reads as
+ * part of the same visual language, with its own distinct amber color to
+ * separate it from the status badge it sits next to. Kept on its own
+ * `.cardStatusRow`/`.statutRow` flex row (wrap-enabled, gap-based) so it
+ * never forces horizontal overflow at the 375px reference width — it
+ * simply wraps onto its own line there instead.
+ */
+
+.badgeRelance {
+  composes: badge;
+  background: #fff1cc;
+  color: #8a5a00;
+}
+
+@media (prefers-color-scheme: dark) {
+  .badgeRelance {
+    background: #4a3300;
+    color: #ffd479;
+  }
+}
+
+.cardStatusRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
 /* -- Forms -------------------------------------------------------- */
 
 .form {

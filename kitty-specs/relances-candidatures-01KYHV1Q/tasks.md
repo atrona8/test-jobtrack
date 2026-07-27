@@ -34,10 +34,10 @@
 - **Priority**: P1
 - **Independent test**: en suivant `quickstart.md`, une candidature au statut "Candidature envoyée" depuis plus de 10 jours affiche le badge à la fois dans la liste et le détail ; il disparaît des deux dès que le statut change ; une candidature à un autre statut, même ancien, n'affiche jamais le badge.
 - **Included subtasks**:
-  - [x] T003 Intégration du badge dans la page liste (FR-004, FR-006)
-  - [x] T004 Intégration du badge dans la page détail (FR-005, FR-006)
-  - [x] T005 [P] Style CSS responsive du badge (NFR-001)
-  - [x] T006 Tests d'intégration (données réelles Prisma, tous les cas de `quickstart.md`) + vérification manuelle du rendu
+  - [ ] T003 Intégration du badge dans la page liste (FR-004, FR-006)
+  - [ ] T004 Intégration du badge dans la page détail (FR-005, FR-006)
+  - [ ] T005 [P] Style CSS responsive du badge (NFR-001)
+  - [ ] T006 Tests d'intégration (données réelles Prisma, tous les cas de `quickstart.md`) + vérification manuelle du rendu
 - **Dependencies**: WP01
 - **Estimated prompt size**: ~380 lines
 

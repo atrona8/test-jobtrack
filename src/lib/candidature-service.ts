@@ -198,8 +198,18 @@ export async function changerStatut(id: number, nouveauStatut: unknown) {
 // T007 — read access backing the API routes
 // ---------------------------------------------------------------------------
 
+// Includes `historique` (existing relation, no new migration) so the list
+// page can derive the "à relancer" badge (relances-candidatures-01KYHV1Q,
+// FR-004) purely at render time, without a per-row follow-up request
+// (NFR-002) — mirrors the same include already used by
+// `obtenirCandidatureDetail` below.
 export async function listerCandidatures() {
-  return prisma.candidature.findMany({ orderBy: { creeLe: "desc" } });
+  return prisma.candidature.findMany({
+    orderBy: { creeLe: "desc" },
+    include: {
+      historique: { orderBy: [{ changeLe: "asc" }, { id: "asc" }] },
+    },
+  });
 }
 
 /** Candidature + full chronological historique (FR-010). */
