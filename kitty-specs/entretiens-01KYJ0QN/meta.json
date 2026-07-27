@@ -1,0 +1,15 @@
+{
+  "coordination_branch": "kitty/mission-entretiens-01KYJ0QN",
+  "created_at": "2026-07-27T14:47:46.871638+00:00",
+  "flattened": false,
+  "friendly_name": "Entretiens à venir",
+  "mission_id": "01KYJ0QNDNQP6VJ4CSJJGX06YP",
+  "mission_number": null,
+  "mission_slug": "entretiens-01KYJ0QN",
+  "mission_type": "software-dev",
+  "purpose_context": "Les utilisateurs oublient parfois des entretiens faute d'un endroit centralisé pour les consulter. Cette mission permet d'ajouter un ou plusieurs entretiens à une candidature (date/heure, visio avec lien ou présentiel avec adresse), les affiche dans une page dédiée listant tous les entretiens à venir tous candidatures confondues, et fait automatiquement évoluer le statut de la candidature vers 'Entretien planifié'.",
+  "purpose_tldr": "Lister et planifier les entretiens (visio ou présentiel) liés aux candidatures pour ne jamais en manquer un.",
+  "slug": "entretiens-01KYJ0QN",
+  "target_branch": "feat/jobtrack-candidatures",
+  "topology": "coord"
+}
