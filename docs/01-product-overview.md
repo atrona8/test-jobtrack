@@ -40,14 +40,16 @@ chaque mission mergée, pas en avance sur l'implémentation)
 - Description : une candidature au statut "Candidature envoyée" depuis plus
   de 10 jours sans changement remonte comme "à relancer" (badge visuel a
   minima, notification push non requise).
-- Statut : 🚧 en cours (plan complété, implémentation à venir)
+- Statut : ✅ implémenté (mergé sur `feat/jobtrack-candidatures`)
 - Mission(s) associée(s) : relances-candidatures-01KYHV1Q
 
 ### Entretiens à venir
 - Description : liste des entretiens à venir (date/heure), visio (lien) ou
-  présentiel (adresse).
-- Statut : 📋 planifié
-- Mission(s) associée(s) : à définir
+  présentiel (adresse) ; une candidature peut avoir plusieurs entretiens ;
+  l'ajout d'un entretien fait automatiquement passer le statut de la
+  candidature à "Entretien planifié".
+- Statut : 🚧 en cours (plan complété, implémentation à venir)
+- Mission(s) associée(s) : entretiens-01KYJ0QN
 
 ### Tableau de bord
 - Description : nombre de candidatures actives, taux de réponse, nombre
@@ -86,5 +88,5 @@ nouveaux termes apparaissent)
 
 ## Questions de nécessité/complétude posées lors de la dernière révision
 - Nécessaire pour ce projet ? Oui — confirmé par l'utilisateur.
-- Complet au vu de l'état actuel du système ? Partiel — 2 domaines sur 7 sont ✅ implémentés (candidatures-01KY7EF3, mergée et vérifiée), 1 domaine 🚧 en cours de plan (relances-candidatures-01KYHV1Q), 4 domaines restent 📋 planifiés.
+- Complet au vu de l'état actuel du système ? Partiel — 3 domaines sur 7 sont ✅ implémentés (candidatures-01KY7EF3, relances-candidatures-01KYHV1Q, mergées et vérifiées), 1 domaine 🚧 en cours de plan (entretiens-01KYJ0QN), 3 domaines restent 📋 planifiés.
 - Validé par : atrona8@gmail.com le 2026-07-27

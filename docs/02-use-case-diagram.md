@@ -19,6 +19,7 @@ flowchart LR
     UC6((Consulter le tableau de bord))
     UC7((Archiver une candidature))
     UC8((Rechercher / filtrer les candidatures))
+    UC9((Ajouter / modifier / supprimer un entretien))
 
     Chercheur --> UC1
     Chercheur --> UC2
@@ -28,10 +29,12 @@ flowchart LR
     Chercheur --> UC6
     Chercheur --> UC7
     Chercheur --> UC8
+    Chercheur --> UC9
 
     UC2 -.include.-> UC3
     UC6 -.include.-> UC4
     UC6 -.include.-> UC5
+    UC9 -.include.-> UC2
 ```
 
 ## Détail par mission
@@ -39,9 +42,10 @@ flowchart LR
 | Mission | Cas d'usage propres | Lien vers détail local |
 |---|---|---|
 | candidatures-01KY7EF3 (mergée) | UC1 Ajouter une candidature, UC2 Faire évoluer le statut, UC3 Consulter l'historique | `kitty-specs/candidatures-01KY7EF3/docs/use-case.md` |
-| relances-candidatures-01KYHV1Q (plan) | UC4 Voir les candidatures à relancer | `kitty-specs/relances-candidatures-01KYHV1Q/docs/use-case.md` |
+| relances-candidatures-01KYHV1Q (mergée) | UC4 Voir les candidatures à relancer | `kitty-specs/relances-candidatures-01KYHV1Q/docs/use-case.md` |
+| entretiens-01KYJ0QN (plan) | UC5 Consulter les entretiens à venir, UC9 Ajouter/modifier/supprimer un entretien | `kitty-specs/entretiens-01KYJ0QN/docs/use-case.md` |
 
 ## Questions de nécessité/complétude posées lors de la dernière révision
 - Nécessaire pour ce projet ? Oui — confirmé malgré un seul acteur en v1.
-- Complet au vu des missions mergées à ce jour ? Partiel — mission candidatures-01KY7EF3 mergée et couverte (UC1-UC3) ; mission relances-candidatures-01KYHV1Q encore au stade plan (UC4 anticipé, à confirmer après review) ; UC5-UC8 restent à venir.
+- Complet au vu des missions mergées à ce jour ? Partiel — candidatures-01KY7EF3 et relances-candidatures-01KYHV1Q mergées et couvertes (UC1-UC4) ; entretiens-01KYJ0QN encore au stade plan (UC5/UC9 anticipés, à confirmer après review) ; UC6-UC8 restent à venir.
 - Validé par : atrona8@gmail.com le 2026-07-27

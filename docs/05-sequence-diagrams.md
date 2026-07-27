@@ -65,9 +65,18 @@ sequenceDiagram
 | Flux | Domaines traversés | Mission(s) source |
 |---|---|---|
 | Ajouter et faire évoluer une candidature | IHM, API, DB | candidatures-01KY7EF3 (mergée — voir `kitty-specs/candidatures-01KY7EF3/docs/sequence.md` pour la version alignée sur le code réel) |
-| Consulter "qu'est-ce que je dois faire aujourd'hui" | IHM, API, DB | (à définir — dépend des missions Relances, Entretiens, Tableau de bord) |
+| Consulter "qu'est-ce que je dois faire aujourd'hui" | IHM, API, DB | (à définir — dépend des missions Relances [mergée], Entretiens [plan], Tableau de bord [à venir]) |
+
+## Flux local notable référencé (pas un flux transverse global)
+
+La mission `entretiens-01KYJ0QN` (plan) documente dans son propre
+`kitty-specs/entretiens-01KYJ0QN/docs/sequence.md` un flux d'intégration
+notable : l'ajout d'un entretien appelle directement le service
+`changerStatut` déjà livré par `candidatures-01KY7EF3` pour mettre à jour le
+statut de la candidature. Ce n'est pas un des 2 flux critiques du PRD, donc
+il ne duplique pas un diagramme ici — seulement référencé pour traçabilité.
 
 ## Questions de nécessité/complétude posées lors de la dernière révision
 - Nécessaire pour ce projet ? Oui — confirmé pour les 2 flux critiques identifiés dans le PRD.
-- Complet au vu des flux transverses réellement implémentés à ce jour ? Partiel — le premier flux est mergé et vérifié (détail réel dans le doc local de candidatures-01KY7EF3) ; le second reste une intention PRD, aucune de ses missions dépendantes n'est encore mergée. La mission relances-candidatures-01KYHV1Q (en cours) alimentera ce flux mais n'introduit pas de nouvel échange inter-composant elle-même (voir son doc local : séquence jugée non nécessaire).
+- Complet au vu des flux transverses réellement implémentés à ce jour ? Partiel — le premier flux est mergé et vérifié (détail réel dans le doc local de candidatures-01KY7EF3) ; le second reste une intention PRD, sa mission de tableau de bord n'est pas encore mergée. Les missions relances-candidatures-01KYHV1Q (mergée) et entretiens-01KYJ0QN (plan) alimentent ce second flux mais n'introduisent pas de nouvel échange inter-composant transverse elles-mêmes (voir leurs docs locaux respectifs).
 - Validé par : atrona8@gmail.com le 2026-07-27
