@@ -1,0 +1,163 @@
+openapi: 3.0.3
+info:
+  title: JobTrack — API Entretiens
+  version: "0.1.0"
+  description: >
+    Contrat de l'API pour la mission Entretiens (entretiens-01KYJ0QN) :
+    création, consultation (liste transverse "à venir" + par candidature),
+    modification et suppression d'entretiens. La création déclenche un
+    effet de bord sur le statut de la candidature associée (FR-004), géré
+    en interne — pas un paramètre de la requête.
+paths:
+  /api/entretiens:
+    get:
+      summary: Lister les entretiens à venir, tous candidatures confondus (FR-005, FR-006, FR-008)
+      description: >
+        Retourne uniquement les entretiens dont dateHeure est future,
+        triés par dateHeure croissante. Chaque entretien inclut l'entreprise
+        et le poste de sa candidature associée.
+      parameters:
+        - name: candidatureId
+          in: query
+          required: false
+          description: >
+            Optionnel — si fourni, retourne tous les entretiens (passés et à
+            venir) de cette seule candidature au lieu du flux "à venir"
+            transverse (utilisé par FR-007 depuis le détail candidature).
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Liste des entretiens (filtrée selon les paramètres)
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/EntretienAvecCandidature"
+    post:
+      summary: Créer un entretien pour une candidature (FR-001, FR-002, FR-003, FR-004)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EntretienCreation"
+      responses:
+        "201":
+          description: >
+            Entretien créé ; le statut actif de la candidature associée est
+            automatiquement passé à ENTRETIEN_PLANIFIE (FR-004).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Entretien"
+        "400":
+          description: >
+            candidatureId invalide, dateHeure manquante, ou mode/lien/adresse
+            incohérent (FR-002 — exactement un des deux selon le mode)
+
+  /api/entretiens/{id}:
+    patch:
+      summary: Modifier un entretien existant (FR-009)
+      parameters:
+        - $ref: "#/components/parameters/EntretienId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EntretienModification"
+      responses:
+        "200":
+          description: Entretien modifié
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Entretien"
+        "400":
+          description: mode/lien/adresse incohérent (FR-002)
+        "404":
+          description: Entretien introuvable
+    delete:
+      summary: Supprimer un entretien (FR-009)
+      description: >
+        Ne modifie jamais automatiquement le statut de la candidature
+        associée (voir Assumptions du spec).
+      parameters:
+        - $ref: "#/components/parameters/EntretienId"
+      responses:
+        "204":
+          description: Entretien supprimé
+        "404":
+          description: Entretien introuvable
+
+components:
+  parameters:
+    EntretienId:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+  schemas:
+    ModeEntretien:
+      type: string
+      enum: [VISIO, PRESENTIEL]
+    Entretien:
+      type: object
+      properties:
+        id:
+          type: integer
+        candidatureId:
+          type: integer
+        dateHeure:
+          type: string
+          format: date-time
+        mode:
+          $ref: "#/components/schemas/ModeEntretien"
+        lien:
+          type: string
+          nullable: true
+        adresse:
+          type: string
+          nullable: true
+    EntretienAvecCandidature:
+      allOf:
+        - $ref: "#/components/schemas/Entretien"
+        - type: object
+          properties:
+            candidature:
+              type: object
+              properties:
+                entreprise:
+                  type: string
+                poste:
+                  type: string
+    EntretienCreation:
+      type: object
+      required: [candidatureId, dateHeure, mode]
+      properties:
+        candidatureId:
+          type: integer
+        dateHeure:
+          type: string
+          format: date-time
+        mode:
+          $ref: "#/components/schemas/ModeEntretien"
+        lien:
+          type: string
+        adresse:
+          type: string
+    EntretienModification:
+      type: object
+      properties:
+        dateHeure:
+          type: string
+          format: date-time
+        mode:
+          $ref: "#/components/schemas/ModeEntretien"
+        lien:
+          type: string
+        adresse:
+          type: string
