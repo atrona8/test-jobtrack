@@ -28,13 +28,13 @@ agent_profile: ''
 authoritative_surface: src/app/candidatures/
 create_intent:
 - src/app/candidatures/page.tsx
-- src/app/candidatures/[id]/page.tsx
+- src/app/candidatures/[[]id[]]/page.tsx
 - src/app/candidatures/candidatures.module.css
 - tests/integration/candidatures-relance.test.ts
 execution_mode: code_change
 owned_files:
 - src/app/candidatures/page.tsx
-- src/app/candidatures/[id]/page.tsx
+- src/app/candidatures/[[]id[]]/page.tsx
 - src/app/candidatures/candidatures.module.css
 - tests/integration/candidatures-relance.test.ts
 role: implementer

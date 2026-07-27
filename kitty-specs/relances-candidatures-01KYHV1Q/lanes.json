@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "mission_slug": "relances-candidatures-01KYHV1Q",
+  "mission_id": "01KYHV1Q94T29V70NMG0G3TQ4D",
+  "mission_branch": "kitty/mission-relances-candidatures-01KYHV1Q",
+  "target_branch": "feat/jobtrack-candidatures",
+  "lanes": [
+    {
+      "lane_id": "lane-a",
+      "wp_ids": [
+        "WP01"
+      ],
+      "write_scope": [
+        "src/app/candidatures/_lib/relance.ts",
+        "tests/unit/relance.test.ts"
+      ],
+      "predicted_surfaces": [
+        "api",
+        "artifact-rendering",
+        "workspace"
+      ],
+      "depends_on_lanes": [],
+      "parallel_group": 0
+    },
+    {
+      "lane_id": "lane-b",
+      "wp_ids": [
+        "WP02"
+      ],
+      "write_scope": [
+        "src/app/candidatures/[[]id[]]/page.tsx",
+        "src/app/candidatures/candidatures.module.css",
+        "src/app/candidatures/page.tsx",
+        "tests/integration/candidatures-relance.test.ts"
+      ],
+      "predicted_surfaces": [
+        "api",
+        "app-shell",
+        "artifact-rendering",
+        "tests",
+        "workspace"
+      ],
+      "depends_on_lanes": [
+        "lane-a"
+      ],
+      "parallel_group": 1
+    }
+  ],
+  "computed_at": "2026-07-27T13:29:44.462999+00:00",
+  "computed_from": "dependency_graph+ownership",
+  "planning_artifact_wps": []
+}
