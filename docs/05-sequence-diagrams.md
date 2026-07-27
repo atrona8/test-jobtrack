@@ -43,21 +43,35 @@ sequenceDiagram
 
 ## Flux : Consulter "qu'est-ce que je dois faire aujourd'hui"
 
+> Mise à jour (plan de tableau-de-bord-01KYJ716) : remplace le placeholder
+> IHM/API/DB générique par l'architecture réelle des missions mergées
+> (Client Component → route API → service). À reconfirmer après
+> `/spec-kitty.review` de cette mission.
+
 ```mermaid
 sequenceDiagram
     actor Chercheur
-    participant IHM
-    participant API
-    participant DB
+    participant Page as page.tsx (Client Component, page d'accueil)
+    participant API as GET /api/tableau-de-bord?periode=N
+    participant DashSvc as dashboard-service.ts
+    participant RelanceLib as relance.ts (mission Relances)
+    participant EntretienSvc as entretien-service.ts (mission Entretiens)
+    participant DB as SQLite (Prisma)
 
-    Chercheur->>IHM: Ouvre la vue "Aujourd'hui"
-    IHM->>API: GET /aujourdhui
-    API->>DB: Candidatures "Candidature envoyée" depuis > 10 jours sans changement
-    DB-->>API: Liste des candidatures à relancer
-    API->>DB: Entretiens planifiés dont la date = aujourd'hui
-    DB-->>API: Liste des entretiens du jour
-    API-->>IHM: { aRelancer: [...], entretiensDuJour: [...] }
-    IHM-->>Chercheur: Badge "à relancer" + liste des entretiens du jour
+    Chercheur->>Page: Ouvre la page d'accueil
+    Page->>API: fetch GET (client-side)
+    API->>DashSvc: obtenirTableauDeBord(periodeJours)
+    DashSvc->>DB: Candidatures actives, taux de réponse (période)
+    DB-->>DashSvc: Données agrégées
+    DashSvc->>RelanceLib: estARelancer(candidature) pour chaque candidature
+    RelanceLib-->>DashSvc: Candidatures à relancer
+    DashSvc->>EntretienSvc: Entretiens du jour + de la semaine
+    EntretienSvc->>DB: Requête Entretien
+    DB-->>EntretienSvc: Entretiens
+    EntretienSvc-->>DashSvc: Entretiens du jour / de la semaine
+    DashSvc-->>API: TableauDeBord agrégé
+    API-->>Page: 200 OK
+    Page-->>Chercheur: Métriques + vue "Aujourd'hui" (relances + entretiens du jour)
 ```
 
 ## Index des flux couverts
@@ -65,11 +79,11 @@ sequenceDiagram
 | Flux | Domaines traversés | Mission(s) source |
 |---|---|---|
 | Ajouter et faire évoluer une candidature | IHM, API, DB | candidatures-01KY7EF3 (mergée — voir `kitty-specs/candidatures-01KY7EF3/docs/sequence.md` pour la version alignée sur le code réel) |
-| Consulter "qu'est-ce que je dois faire aujourd'hui" | IHM, API, DB | (à définir — dépend des missions Relances [mergée], Entretiens [plan], Tableau de bord [à venir]) |
+| Consulter "qu'est-ce que je dois faire aujourd'hui" | IHM, API, service d'agrégation, DB | tableau-de-bord-01KYJ716 (plan — implémente ce flux en réutilisant relances-candidatures-01KYHV1Q et entretiens-01KYJ0QN, toutes deux mergées) |
 
 ## Flux local notable référencé (pas un flux transverse global)
 
-La mission `entretiens-01KYJ0QN` (plan) documente dans son propre
+La mission `entretiens-01KYJ0QN` (mergée) documente dans son propre
 `kitty-specs/entretiens-01KYJ0QN/docs/sequence.md` un flux d'intégration
 notable : l'ajout d'un entretien appelle directement le service
 `changerStatut` déjà livré par `candidatures-01KY7EF3` pour mettre à jour le
@@ -78,5 +92,5 @@ il ne duplique pas un diagramme ici — seulement référencé pour traçabilit�
 
 ## Questions de nécessité/complétude posées lors de la dernière révision
 - Nécessaire pour ce projet ? Oui — confirmé pour les 2 flux critiques identifiés dans le PRD.
-- Complet au vu des flux transverses réellement implémentés à ce jour ? Partiel — le premier flux est mergé et vérifié (détail réel dans le doc local de candidatures-01KY7EF3) ; le second reste une intention PRD, sa mission de tableau de bord n'est pas encore mergée. Les missions relances-candidatures-01KYHV1Q (mergée) et entretiens-01KYJ0QN (plan) alimentent ce second flux mais n'introduisent pas de nouvel échange inter-composant transverse elles-mêmes (voir leurs docs locaux respectifs).
+- Complet au vu des flux transverses réellement implémentés à ce jour ? Partiel — le premier flux est mergé et vérifié (détail réel dans le doc local de candidatures-01KY7EF3) ; le second est désormais planifié en détail (mission tableau-de-bord-01KYJ716) mais pas encore implémenté — le diagramme ci-dessus reflète l'architecture prévue, à reconfirmer après review.
 - Validé par : atrona8@gmail.com le 2026-07-27

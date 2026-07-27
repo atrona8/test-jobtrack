@@ -52,10 +52,11 @@ chaque mission mergée, pas en avance sur l'implémentation)
 - Mission(s) associée(s) : entretiens-01KYJ0QN
 
 ### Tableau de bord
-- Description : nombre de candidatures actives, taux de réponse, nombre
-  d'entretiens cette semaine.
-- Statut : 📋 planifié
-- Mission(s) associée(s) : à définir
+- Description : nombre de candidatures actives, taux de réponse (période
+  sélectionnable 7/30/90 jours), nombre d'entretiens cette semaine, et vue
+  "Aujourd'hui" (relances + entretiens du jour) ; remplace la page d'accueil.
+- Statut : 🚧 en cours (plan complété, implémentation à venir)
+- Mission(s) associée(s) : tableau-de-bord-01KYJ716
 
 ### Archivage
 - Description : archiver une candidature (refusée ou abandonnée) sans la
@@ -88,5 +89,5 @@ nouveaux termes apparaissent)
 
 ## Questions de nécessité/complétude posées lors de la dernière révision
 - Nécessaire pour ce projet ? Oui — confirmé par l'utilisateur.
-- Complet au vu de l'état actuel du système ? Partiel — 4 domaines sur 7 sont ✅ implémentés (candidatures-01KY7EF3, relances-candidatures-01KYHV1Q, entretiens-01KYJ0QN, mergées et vérifiées), 3 domaines restent 📋 planifiés (Tableau de bord, Archivage, Recherche/filtre).
+- Complet au vu de l'état actuel du système ? Partiel — 4 domaines sur 7 sont ✅ implémentés (candidatures-01KY7EF3, relances-candidatures-01KYHV1Q, entretiens-01KYJ0QN, mergées et vérifiées), 1 domaine 🚧 en cours de plan (tableau-de-bord-01KYJ716), 2 domaines restent 📋 planifiés (Archivage, Recherche/filtre).
 - Validé par : atrona8@gmail.com le 2026-07-27

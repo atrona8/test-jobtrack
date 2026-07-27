@@ -8,11 +8,11 @@
 
 | Document | Nécessaire ? | Justification | Complet ? | Ce qui manque | Dernière mission ayant motivé une MAJ | Date | Validé par |
 |---|---|---|---|---|---|---|---|
-| 01-product-overview.md | Oui | Utile même pour un projet solo pour garder la vision et le périmètre à jour | Partiel | candidatures-01KY7EF3, relances-candidatures-01KYHV1Q et entretiens-01KYJ0QN marquées ✅ implémenté ; 3 domaines restent 📋 planifiés (Tableau de bord, Archivage, Recherche/filtre) | entretiens-01KYJ0QN (post-review) | 2026-07-27 | atrona8@gmail.com |
-| 02-use-case-diagram.md | Oui | Confirmé malgré un seul acteur en v1 | Partiel | UC1-UC5 + UC9 couverts (3 missions mergées) ; UC6-UC8 restent à venir | entretiens-01KYJ0QN (post-review) | 2026-07-27 | atrona8@gmail.com |
+| 01-product-overview.md | Oui | Utile même pour un projet solo pour garder la vision et le périmètre à jour | Partiel | 3 domaines ✅ implémentés (candidatures, relances, entretiens) ; tableau-de-bord-01KYJ716 🚧 en cours ; 2 domaines restent 📋 planifiés (Archivage, Recherche/filtre) | tableau-de-bord-01KYJ716 (plan) | 2026-07-27 | atrona8@gmail.com |
+| 02-use-case-diagram.md | Oui | Confirmé malgré un seul acteur en v1 | Partiel | UC1-UC5 + UC9 couverts (3 missions mergées) ; UC6/UC10 anticipés (tableau-de-bord-01KYJ716, plan) ; UC7-UC8 restent à venir | tableau-de-bord-01KYJ716 (plan) | 2026-07-27 | atrona8@gmail.com |
 | 03-context-diagram.md | Oui | Confirmé malgré l'absence de système externe en v1 — utile pour tracer que ça reste vrai | Non | Reflète déjà l'absence de système externe ; à revalider si ça change (aucune mission à date n'introduit d'intégration externe) | Initialisation | 2026-07-23 | atrona8@gmail.com |
-| 04-architecture-diagram.md | Oui | Confirmé, stack maintenant réelle (plus un placeholder) | Oui | Les 3 missions mergées sont documentées et vérifiées ; conteneurs futurs (tableau de bord...) restent à documenter au fil des missions | entretiens-01KYJ0QN (post-review) | 2026-07-27 | atrona8@gmail.com |
-| 05-sequence-diagrams.md | Oui | Confirmé pour les 2 flux critiques du PRD | Partiel | Flux "Ajouter et faire évoluer une candidature" mergé et vérifié (détail réel dans le doc local) ; flux "Aujourd'hui" reste une intention PRD (dépend de la mission Tableau de bord, pas encore mergée) | entretiens-01KYJ0QN | 2026-07-27 | atrona8@gmail.com |
+| 04-architecture-diagram.md | Oui | Confirmé, stack maintenant réelle (plus un placeholder) | Partiel | 3 missions mergées documentées et vérifiées ; décisions de conception tableau-de-bord-01KYJ716 ajoutées (pas de nouveau conteneur) | tableau-de-bord-01KYJ716 (plan) | 2026-07-27 | atrona8@gmail.com |
+| 05-sequence-diagrams.md | Oui | Confirmé pour les 2 flux critiques du PRD | Partiel | Flux "Ajouter et faire évoluer une candidature" mergé et vérifié ; flux "Aujourd'hui" désormais planifié en détail (diagramme mis à jour avec l'architecture réelle), à reconfirmer après review de tableau-de-bord-01KYJ716 | tableau-de-bord-01KYJ716 (plan) | 2026-07-27 | atrona8@gmail.com |
 
 ## Documents locaux par mission
 
@@ -21,6 +21,7 @@
 | candidatures-01KY7EF3 (mergée) | Oui / Complet (backfill) | Oui / Complet (backfill) | Oui / Complet (backfill) |
 | relances-candidatures-01KYHV1Q (mergée) | Oui / Complet (corrigé post-merge — backfill du review post-review manqué) | Oui / Complet (écart d'implémentation documenté : extension de `listerCandidatures`/`GET /api/candidatures`) | Jugé non nécessaire (calcul interne, pas d'interaction inter-composants nouvelle) |
 | entretiens-01KYJ0QN (mergée) | Oui / Complet | Oui / Complet (décision de conception mode-switch null-clearing ajoutée, issue de `/spec-kitty.analyze`) | Oui / Complet (diagramme corrigé : Client Component confirmé, pas Server Component comme supposé au plan) |
+| tableau-de-bord-01KYJ716 (plan) | Oui / Partiel (post-plan, à confirmer après review) | Oui / Partiel (post-plan, à confirmer après review) | Oui / Partiel (post-plan — le diagramme global 05 lui-même a été mis à jour puisque cette mission implémente un des 2 flux critiques du PRD, à confirmer après review) |
 
 ## Légende
 - **Nécessaire ?** : Oui / Non / Non applicable à cette mission
@@ -46,6 +47,7 @@
 | 2026-07-27 | /spec-kitty.review (backfill rétroactif — l'addendum post-review n'a pas été appliqué avant le merge de cette mission) | relances-candidatures-01KYHV1Q | B-review | 01,02,04,05 + docs locaux (use-case, architecture-notes — écart d'implémentation sur `listerCandidatures`/`GET /api/candidatures` documenté) | Mis à jour |
 | 2026-07-27 | /spec-kitty.plan | entretiens-01KYJ0QN | B-plan | 01,02,04,05 + docs locaux (use-case, architecture-notes, sequence) | Mis à jour |
 | 2026-07-27 | /spec-kitty.review (appliqué avant merge, cette fois — pas de backfill nécessaire) | entretiens-01KYJ0QN | B-review | 01,02,04,05 + docs locaux (use-case, architecture-notes, sequence — implémentation conforme au plan, une décision de conception ajoutée suite à `/spec-kitty.analyze`) | Mis à jour |
+| 2026-07-27 | /spec-kitty.plan | tableau-de-bord-01KYJ716 | B-plan | 01,02,04,05 + docs locaux (use-case, architecture-notes, sequence) — le diagramme global 05 a été mis à jour directement (2e flux critique du PRD implémenté par cette mission) | Mis à jour |
 
 ### Statuts possibles en colonne "Résultat"
 - **Mis à jour** : le document a été modifié suite à ce prompt.
@@ -57,5 +59,6 @@
   confirmée.
 
 ### Missions en attente de doc-check (à surveiller)
-(Aucune à ce jour — les 3 missions mergées ont toutes leur addendum post-review
-appliqué avant merge.)
+- tableau-de-bord-01KYJ716 : addendum "après /spec-kitty.review" restera à
+  appliquer une fois la mission implémentée et review passée (avant
+  `/spec-kitty.accept`).
