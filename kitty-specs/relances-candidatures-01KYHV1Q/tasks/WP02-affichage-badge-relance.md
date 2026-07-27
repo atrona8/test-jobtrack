@@ -19,12 +19,12 @@ subtasks:
 - T006
 phase: Phase 2 - UI integration
 assignee: ''
-agent: ''
+agent: claude
 history:
 - at: '2026-07-27T13:25:26Z'
   actor: system
   action: Prompt generated via /spec-kitty.tasks
-agent_profile: ''
+agent_profile: frontend-freddy
 authoritative_surface: src/app/candidatures/
 create_intent:
 - src/app/candidatures/page.tsx
@@ -45,12 +45,10 @@ tags: []
 
 ## ⚡ Do This First: Load Agent Profile
 
-Before reading anything else in this prompt, load your assigned agent profile
-(see `agent_profile` in the frontmatter above; if empty, ask the orchestrator
-which profile applies before starting):
+Before reading anything else in this prompt, load your assigned agent profile:
 
 ```
-/ad-hoc-profile-load <agent_profile>
+/ad-hoc-profile-load frontend-freddy
 ```
 
 This applies the profile's identity, governance scope, and boundaries for

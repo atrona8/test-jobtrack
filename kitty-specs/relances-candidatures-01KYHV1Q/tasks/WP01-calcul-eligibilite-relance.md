@@ -15,12 +15,12 @@ subtasks:
 - T002
 phase: Phase 1 - Domain logic
 assignee: ''
-agent: ''
+agent: claude
 history:
 - at: '2026-07-27T13:25:26Z'
   actor: system
   action: Prompt generated via /spec-kitty.tasks
-agent_profile: ''
+agent_profile: node-norris
 authoritative_surface: src/app/candidatures/_lib/
 create_intent:
 - src/app/candidatures/_lib/relance.ts
@@ -37,12 +37,10 @@ tags: []
 
 ## ⚡ Do This First: Load Agent Profile
 
-Before reading anything else in this prompt, load your assigned agent profile
-(see `agent_profile` in the frontmatter above; if empty, ask the orchestrator
-which profile applies before starting):
+Before reading anything else in this prompt, load your assigned agent profile:
 
 ```
-/ad-hoc-profile-load <agent_profile>
+/ad-hoc-profile-load node-norris
 ```
 
 This applies the profile's identity, governance scope, and boundaries for
