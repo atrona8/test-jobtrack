@@ -1,4 +1,16 @@
 {
+  "acceptance_history": [
+    {
+      "acceptance_mode": "local",
+      "accepted_at": "2026-07-28T10:04:51.458063+00:00",
+      "accepted_by": "xaamga",
+      "accepted_from_commit": "eecb2843ce41ecf58dece1c23eacb244bf15096f"
+    }
+  ],
+  "acceptance_mode": "local",
+  "accepted_at": "2026-07-28T10:04:51.458063+00:00",
+  "accepted_by": "xaamga",
+  "accepted_from_commit": "eecb2843ce41ecf58dece1c23eacb244bf15096f",
   "coordination_branch": "kitty/mission-tableau-de-bord-01KYJ716",
   "created_at": "2026-07-27T16:37:50.416574+00:00",
   "flattened": false,
