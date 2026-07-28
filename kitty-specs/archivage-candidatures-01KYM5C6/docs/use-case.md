@@ -1,0 +1,25 @@
+# Cas d'usage — mission archivage-candidatures-01KYM5C6
+
+## Cas d'usage propres à cette mission
+
+```mermaid
+flowchart LR
+    Chercheur([Chercheur d'emploi])
+    UC7((Archiver une candidature))
+    Chercheur --> UC7
+    UC7 -.include.-> UC2
+    UC2((Faire évoluer le statut d'une candidature))
+```
+
+Bundle sous UC7 (déjà anticipé dans la synthèse globale) : archiver, consulter
+les candidatures archivées, et désarchiver — trois actions sur la même
+dimension "archivage", suivant le même principe de regroupement que UC9
+(Ajouter/modifier/supprimer un entretien).
+
+## Lien avec la synthèse globale
+Contribue à : `docs/02-use-case-diagram.md`, cas d'usage UC7 (déjà anticipé
+dans la vue d'ensemble depuis l'initialisation, jamais encore implémenté).
+
+## Nécessaire pour cette mission ? Oui — correspond directement à FR-001 à FR-008 du spec.
+## Complet ? Partiel — mission au stade plan (WPs pas encore implémentées) ; à confirmer après `/spec-kitty.review`.
+## Validé par : atrona8@gmail.com le 2026-07-28

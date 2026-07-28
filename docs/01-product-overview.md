@@ -59,10 +59,12 @@ chaque mission mergée, pas en avance sur l'implémentation)
 - Mission(s) associée(s) : tableau-de-bord-01KYJ716
 
 ### Archivage
-- Description : archiver une candidature (refusée ou abandonnée) sans la
-  supprimer, pour garder l'historique et analyser plus tard.
-- Statut : 📋 planifié
-- Mission(s) associée(s) : à définir
+- Description : archiver une candidature (refusée ou abandonnée, mais aussi
+  n'importe quel autre statut) sans la supprimer, pour garder l'historique et
+  analyser plus tard ; réversible (désarchivage) ; exclut la candidature du
+  compteur "candidatures actives" du tableau de bord.
+- Statut : 🚧 en cours (plan complété, implémentation à venir)
+- Mission(s) associée(s) : archivage-candidatures-01KYM5C6
 
 ### Recherche / filtre
 - Description : filtrer les candidatures par entreprise, statut, ou plage de
@@ -89,5 +91,5 @@ nouveaux termes apparaissent)
 
 ## Questions de nécessité/complétude posées lors de la dernière révision
 - Nécessaire pour ce projet ? Oui — confirmé par l'utilisateur.
-- Complet au vu de l'état actuel du système ? Partiel — 5 domaines sur 7 sont ✅ implémentés (candidatures-01KY7EF3, relances-candidatures-01KYHV1Q, entretiens-01KYJ0QN, tableau-de-bord-01KYJ716, toutes mergées et vérifiées), 2 domaines restent 📋 planifiés (Archivage, Recherche/filtre).
+- Complet au vu de l'état actuel du système ? Partiel — 4 domaines sur 7 sont ✅ implémentés (candidatures-01KY7EF3, relances-candidatures-01KYHV1Q, entretiens-01KYJ0QN, tableau-de-bord-01KYJ716, toutes mergées et vérifiées), 1 domaine 🚧 en cours de plan (archivage-candidatures-01KYM5C6), 1 domaine reste 📋 planifié (Recherche/filtre).
 - Validé par : atrona8@gmail.com le 2026-07-28
