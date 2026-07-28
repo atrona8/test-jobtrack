@@ -30,11 +30,11 @@
 - **Priority**: P1 (bloquant pour WP02)
 - **Independent test**: en appelant directement `archiverCandidature`/`desarchiverCandidature`/`listerCandidatures({archivee})` sur des données Prisma réelles, le champ `archivee` bascule correctement sans jamais toucher `statutActif`, l'historique, ou les entretiens ; une candidature à n'importe quel statut peut être archivée.
 - **Included subtasks**:
-  - [ ] T001 Schéma Prisma
-  - [ ] T002 Migration
-  - [ ] T003 `archiverCandidature`/`desarchiverCandidature`
-  - [ ] T004 Filtre `listerCandidatures`
-  - [ ] T005 [P] Tests unitaires
+  - [x] T001 Schéma Prisma
+  - [x] T002 Migration
+  - [x] T003 `archiverCandidature`/`desarchiverCandidature`
+  - [x] T004 Filtre `listerCandidatures`
+  - [x] T005 [P] Tests unitaires
 - **Dependencies**: none
 - **Estimated prompt size**: ~330 lines
 
