@@ -111,7 +111,7 @@ explicitly in your completion notes, since it is outside this WP's
 
 ## Subtasks & Detailed Guidance
 
-### Subtask T007 – Route API `GET /api/tableau-de-bord` (FR-005, FR-008)
+### Subtask T007 – Route API `GET /api/tableau-de-bord` (FR-005, FR-008, NFR-002)
 
 - **Purpose**: Thin HTTP layer over `obtenirTableauDeBord` — parses and
   validates the `periode` query param, delegates everything else.
@@ -124,6 +124,13 @@ explicitly in your completion notes, since it is outside this WP's
        obtenirTableauDeBord,
        type PeriodeJours,
      } from "@/lib/dashboard-service";
+
+     // NFR-002 — every metric MUST be recomputed on each request, never
+     // served from a cached/stale response. Next.js Route Handlers can be
+     // statically cached at build time if nothing in the handler is
+     // detected as dynamic; this explicit export removes any ambiguity
+     // regardless of how the handler body evolves later.
+     export const dynamic = "force-dynamic";
 
      const PERIODE_DEFAUT: PeriodeJours = 30;
 
@@ -156,7 +163,8 @@ explicitly in your completion notes, since it is outside this WP's
 - **Files**: `src/app/api/tableau-de-bord/route.ts` (new)
 - **Validation**: `?periode=7`, `?periode=30`, `?periode=90` all return 200
   with the right `tauxReponse.periodeJours`; no `periode` param defaults to
-  30; `?periode=15` (or any other value) returns 400.
+  30; `?periode=15` (or any other value) returns 400; `export const dynamic
+  = "force-dynamic"` is present (NFR-002 — verified explicitly in T010).
 
 ### Subtask T008 – Page d'accueil (FR-005, FR-007, FR-008)
 
@@ -395,9 +403,17 @@ explicitly in your completion notes, since it is outside this WP's
        `aujourdhui.entretiensDuJour` match the seeded data exactly.
      - The response is valid JSON and `dateHeure` fields serialize as ISO
        date-time strings (per the contract's `format: date-time`).
+     - **NFR-002 (no caching)**: call `GET` once, then mutate the seeded
+       data directly via Prisma (e.g., change a candidature's `statutActif`
+       to `REFUSE`, which changes `candidaturesActives`), then call `GET`
+       again with the same parameters — assert the second response reflects
+       the change. A cached/stale response would return the same
+       `candidaturesActives` both times; this test fails loudly if that
+       happens.
 - **Files**: `tests/integration/tableau-de-bord-api.test.ts` (new)
 - **Validation**: `npx vitest run tests/integration/tableau-de-bord-api.test.ts`
-  passes against a throwaway db, never `data/jobtrack.db`.
+  passes against a throwaway db, never `data/jobtrack.db`; the no-caching
+  assertion above passes (proves NFR-002, not just incidentally satisfied).
 
 ### Subtask T011 – Vérification manuelle des scénarios `quickstart.md` (NFR-001)
 
@@ -434,6 +450,9 @@ explicitly in your completion notes, since it is outside this WP's
 - [ ] `dashboard.module.css` responsive at 375px and 1440px (verified in
       T011, no code test can fully cover this).
 - [ ] `npx vitest run`, `npx tsc --noEmit`, `npm run build` all pass.
+- [ ] `export const dynamic = "force-dynamic"` present on the route, and
+      T010's no-caching test (two calls, data mutated in between, second
+      response reflects the change) passes (NFR-002).
 - [ ] No changes to `src/lib/dashboard-service.ts` (WP01's ownership) unless
       a genuine bug was found, recorded with a one-line rationale.
 

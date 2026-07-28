@@ -11,13 +11,13 @@
 | T001 | `dashboard-service.ts` — `candidaturesActives` (FR-001) | WP01 | |
 | T002 | `dashboard-service.ts` — `tauxReponse` paramétrable (FR-002, FR-003, FR-004, edge case division par zéro) | WP01 | |
 | T003 | `dashboard-service.ts` — `entretiensCetteSemaine` (FR-006, semaine ISO) | WP01 | |
-| T004 | `dashboard-service.ts` — `obtenirVueAujourdhui` (FR-007, réutilise `estARelancer`) | WP01 | |
+| T004 | `dashboard-service.ts` — `obtenirVueAujourdhui` exportée (FR-007, réutilise `estARelancer`) | WP01 | |
 | T005 | `dashboard-service.ts` — `obtenirTableauDeBord(periodeJours)` (composition + validation période) | WP01 | |
 | T006 | [P] Tests unitaires `dashboard-service.test.ts` | WP01 | [P] |
-| T007 | Route API `GET /api/tableau-de-bord` (FR-005, FR-008) | WP02 | |
+| T007 | Route API `GET /api/tableau-de-bord` (FR-005, FR-008, NFR-002 : `dynamic = "force-dynamic"`) | WP02 | |
 | T008 | Page d'accueil : remplacement du placeholder par le tableau de bord + sélecteur de période (FR-005, FR-007, FR-008) | WP02 | |
 | T009 | Styles CSS responsive `dashboard.module.css` (NFR-001) | WP02 | |
-| T010 | [P] Tests d'intégration `tableau-de-bord-api.test.ts` | WP02 | [P] |
+| T010 | [P] Tests d'intégration `tableau-de-bord-api.test.ts` (incl. vérification explicite NFR-002) | WP02 | [P] |
 | T011 | Vérification manuelle des 5 scénarios `quickstart.md` (mobile + desktop) | WP02 | |
 
 ## Work Packages

@@ -309,12 +309,42 @@ Read before writing any code:
          }));
      }
      ```
-  3. Compose both into the `aujourdhui` shape from `data-model.md`.
+  3. Compose both into a single, standalone exported function named
+     **exactly** `obtenirVueAujourdhui` — this is the name `plan.md`'s
+     Project Structure section documents as part of this module's public
+     surface, so it must exist as a real export, not be inlined later
+     inside `obtenirTableauDeBord` (T005):
+     ```ts
+     export interface VueAujourdhui {
+       candidaturesARelancer: Array<{ id: number; entreprise: string; poste: string }>;
+       entretiensDuJour: Array<{
+         id: number;
+         candidatureId: number;
+         entreprise: string;
+         poste: string;
+         dateHeure: Date;
+         mode: string;
+       }>;
+     }
+
+     export async function obtenirVueAujourdhui(
+       maintenant: Date = new Date()
+     ): Promise<VueAujourdhui> {
+       const [candidaturesARelancer, entretiensDuJour] = await Promise.all([
+         listerCandidaturesARelancer(),
+         listerEntretiensDuJour(maintenant),
+       ]);
+       return { candidaturesARelancer, entretiensDuJour };
+     }
+     ```
 - **Files**: `src/lib/dashboard-service.ts`
 - **Validation**: an entretien at 23:00 today with `maintenant` at 08:00
   today is still included (date-only comparison); an entretien at 00:30
   tomorrow is excluded; a candidature at `ENTRETIEN_PLANIFIE` never appears
-  in `candidaturesARelancer` (matches `estARelancer`'s existing behavior).
+  in `candidaturesARelancer` (matches `estARelancer`'s existing behavior);
+  `obtenirVueAujourdhui` exists as a standalone exported function (not just
+  inlined inside T005's `obtenirTableauDeBord`) — this is the exact export
+  name `plan.md` documents for this module.
 
 ### Subtask T005 – `obtenirTableauDeBord(periodeJours)` (composition)
 
@@ -328,35 +358,33 @@ Read before writing any code:
        candidaturesActives: number;
        tauxReponse: TauxReponseResult;
        entretiensCetteSemaine: number;
-       aujourdhui: {
-         candidaturesARelancer: Array<{ id: number; entreprise: string; poste: string }>;
-         entretiensDuJour: Array<{
-           id: number;
-           candidatureId: number;
-           entreprise: string;
-           poste: string;
-           dateHeure: Date;
-           mode: string;
-         }>;
-       };
+       aujourdhui: VueAujourdhui;
      }
 
      export async function obtenirTableauDeBord(
        periodeJours: PeriodeJours
      ): Promise<TableauDeBord> {
        const maintenant = new Date();
-       const [candidaturesActives, tauxReponse, entretiensCetteSemaine, candidaturesARelancer, entretiensDuJour] =
+       const [candidaturesActives, tauxReponse, entretiensCetteSemaine, aujourdhui] =
          await Promise.all([
            compterCandidaturesActives(),
            calculerTauxReponse(periodeJours, maintenant),
            compterEntretiensCetteSemaine(maintenant),
-           listerCandidaturesARelancer(),
-           listerEntretiensDuJour(maintenant),
+           obtenirVueAujourdhui(maintenant),
          ]);
 
        return {
          candidaturesActives,
          tauxReponse,
+         entretiensCetteSemaine,
+         aujourdhui,
+       };
+     }
+     ```
+  2. `obtenirTableauDeBord` MUST call `obtenirVueAujourdhui` (T004) — do not
+     re-inline `listerCandidaturesARelancer`/`listerEntretiensDuJour` here a
+     second time. The `aujourdhui` field's type is `VueAujourdhui`,
+     re-exported as-is from T004 — no separate shape is redefined here.
          entretiensCetteSemaine,
          aujourdhui: { candidaturesARelancer, entretiensDuJour },
        };
