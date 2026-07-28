@@ -1,3 +1,7 @@
+---
+verdict: rejected
+---
+
 **Review verdict**: Changes requested — one gap, otherwise strong implementation.
 
 **What was verified and passes:**
