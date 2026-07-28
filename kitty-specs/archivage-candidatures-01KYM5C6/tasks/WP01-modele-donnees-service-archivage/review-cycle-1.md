@@ -1,5 +1,11 @@
 ---
+cycle_number: 1
+wp_id: WP01
+mission_slug: archivage-candidatures-01KYM5C6
+reviewer_agent: "claude:sonnet:reviewer-renata:reviewer"
 verdict: rejected
+reviewed_at: "2026-07-28T11:47:00Z"
+affected_files: []
 ---
 
 **Review verdict**: Changes requested — one gap, otherwise strong implementation.

@@ -1,5 +1,11 @@
 ---
+cycle_number: 2
+wp_id: WP01
+mission_slug: archivage-candidatures-01KYM5C6
+reviewer_agent: "claude:sonnet:reviewer-renata:reviewer"
 verdict: approved
+reviewed_at: "2026-07-28T11:59:00Z"
+affected_files: []
 ---
 
 **Review verdict**: Approved. Cycle-1's sole blocking gap is closed; no regressions.
