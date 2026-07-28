@@ -1,0 +1,92 @@
+openapi: 3.0.3
+info:
+  title: JobTrack — API Archivage des candidatures
+  version: "0.1.0"
+  description: >
+    Contrat de l'API pour la mission Archivage
+    (archivage-candidatures-01KYM5C6) : extension du filtre de liste
+    existant et nouvelle route d'action pour archiver/désarchiver une
+    candidature. Aucune suppression, opération réversible.
+paths:
+  /api/candidatures:
+    get:
+      summary: Lister les candidatures, filtrées par archivage (FR-003, FR-004)
+      parameters:
+        - name: archivee
+          in: query
+          required: false
+          description: >
+            Filtre par état d'archivage. Absent ou "false" : candidatures
+            actives uniquement (comportement par défaut, FR-003). "true" :
+            candidatures archivées uniquement (FR-004).
+          schema:
+            type: boolean
+            default: false
+      responses:
+        "200":
+          description: Liste des candidatures correspondant au filtre
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CandidatureDetail"
+
+  /api/candidatures/{id}/archive:
+    post:
+      summary: Archiver ou désarchiver une candidature (FR-001, FR-002, FR-006)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [archivee]
+              properties:
+                archivee:
+                  type: boolean
+                  description: "true pour archiver, false pour désarchiver"
+      responses:
+        "200":
+          description: Candidature mise à jour (archivee reflète la nouvelle valeur)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CandidatureDetail"
+        "400":
+          description: Corps de requête invalide (champ archivee manquant ou non booléen)
+        "404":
+          description: Candidature introuvable
+
+components:
+  schemas:
+    CandidatureDetail:
+      type: object
+      properties:
+        id:
+          type: string
+        entreprise:
+          type: string
+        poste:
+          type: string
+        statutActif:
+          type: string
+        archivee:
+          type: boolean
+          description: Nouveau champ (FR-002) — indépendant de statutActif
+        historique:
+          type: array
+          items:
+            type: object
+            properties:
+              statut:
+                type: string
+              changeLe:
+                type: string
+                format: date-time

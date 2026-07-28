@@ -99,10 +99,11 @@ redevient comptée comme active, sans perte de données.
 
 - Que se passe-t-il si l'utilisateur archive une candidature qui a des
   entretiens à venir ou est actuellement "à relancer" ? L'archivage reste
-  autorisé (l'utilisateur est seul juge) ; la candidature archivée
-  disparaît alors aussi de la vue "Aujourd'hui" du tableau de bord (elle
-  n'est plus "active"), et ses entretiens futurs ne comptent plus dans
-  "entretiens cette semaine" — voir Assumptions.
+  autorisé (l'utilisateur est seul juge). Seul le compteur "candidatures
+  actives" du tableau de bord exclut alors cette candidature (FR-007) ; la
+  vue "Aujourd'hui" et le décompte "entretiens cette semaine" restent
+  inchangés dans cette mission — une candidature archivée ayant un entretien
+  à venir continue d'y apparaître (voir Assumptions et C-003).
 - Que se passe-t-il si l'utilisateur essaie de changer le statut d'une
   candidature archivée (ex: via une action qui existerait par ailleurs) ?
   Hors périmètre de cette mission — l'archivage n'ajoute aucune restriction
@@ -173,11 +174,14 @@ redevient comptée comme active, sans perte de données.
   également marquée archivée. Ceci confirme et clôt la question laissée
   ouverte par la contrainte C-001 de la mission tableau-de-bord-01KYJ716
   ("le statut 'archivée' n'existe pas encore dans le modèle de données").
-- Une candidature archivée disparaît également de la vue "Aujourd'hui" du
-  tableau de bord (candidatures à relancer, entretiens du jour) et du
-  décompte "entretiens cette semaine" — puisqu'elle n'est plus "active", elle
-  sort de toutes les vues qui présupposent un suivi actif, cohérent avec
-  FR-007.
+- Le périmètre de cette mission sur le tableau de bord est intentionnellement
+  restreint à FR-007 (exclusion de `candidaturesActives`) — confirmé
+  explicitement avec l'utilisateur en discovery de plan. La vue "Aujourd'hui"
+  et le décompte "entretiens cette semaine" ne filtrent pas sur l'archivage
+  dans cette mission ; une candidature archivée ayant un entretien à venir ou
+  éligible à une relance continue d'y apparaître. Étendre ce filtrage à ces
+  autres vues serait une extension future explicite, pas un effet de bord
+  implicite de cette mission (voir C-003).
 - Le filtre "Archivées" (FR-004) est une vue en lecture seule dans le même
   esprit que la liste principale — pas une page entièrement distincte avec
   des fonctionnalités propres (pas de recherche/tri avancé, hors périmètre
