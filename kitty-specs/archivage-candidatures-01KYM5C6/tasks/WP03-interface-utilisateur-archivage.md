@@ -1,10 +1,11 @@
 ---
 work_package_id: WP03
-title: "Interface utilisateur d'archivage"
+title: Interface utilisateur d'archivage
 dependencies:
 - WP02
 requirement_refs:
 - FR-001
+- FR-002
 - FR-005
 - FR-006
 - FR-008
@@ -188,12 +189,23 @@ archive button are **siblings** inside the `<li>`, and call
      show an inline error (reuse the existing `error`/`errorBanner` pattern
      already in this file) instead of silently removing the item from the
      list.
+  7. **FR-002 (do not re-litigate)**: the "Archiver" button MUST render
+     for every candidature in the active view, regardless of its
+     `statutActif` — do not add a condition like
+     `candidature.statutActif === "REFUSE" && <button>...` around it. The
+     mission's original raw request text ("archiver une candidature
+     refusée ou abandonnée") reads like a status restriction, but FR-002
+     explicitly overrides that: archiving must work from any status. The
+     service layer (WP01) already allows this unconditionally — the UI
+     must not reintroduce a restriction that doesn't exist server-side.
 - **Files**: `src/app/candidatures/page.tsx`
 - **Validation**: default view (`vue === "actives"`) shows only active
   candidatures; toggling to "Archivées" shows only archived ones; clicking
   "Archiver" removes the item from the current view immediately without a
   full page navigation; clicking a candidature's `<Link>` still navigates
-  to its detail page (the archive button click does not trigger navigation).
+  to its detail page (the archive button click does not trigger navigation);
+  the "Archiver" button appears for candidatures at every status, including
+  non-terminal ones like `CANDIDATURE_ENVOYEE` or `ENTRETIEN_PLANIFIE`.
 
 ### Subtask T011 – Page détail : bouton Archiver/Désarchiver + badge
 
@@ -232,7 +244,11 @@ archive button are **siblings** inside the `<li>`, and call
      }
      ```
   3. Render the badge and button near the top of the page (next to the
-     existing statut badge/selector):
+     existing statut badge/selector). **FR-002 (do not re-litigate)**: the
+     button MUST render unconditionally regardless of `candidature.statutActif`
+     — only the archived/not-archived state (`candidature.archivee`)
+     controls the button's label and the badge's visibility, never the
+     workflow status:
      ```tsx
      {candidature.archivee && (
        <span className={styles.badgeArchivee}>Archivée</span>
@@ -305,6 +321,9 @@ archive button are **siblings** inside the `<li>`, and call
 ## Definition of Done
 
 - [ ] Archiving is reachable from both the list and the detail page.
+- [ ] The Archiver/Désarchiver button renders unconditionally regardless of
+      `statutActif` on both pages (FR-002) — no status-based condition
+      hides or disables it.
 - [ ] List defaults to active-only; toggle switches to archived-only.
 - [ ] Archive button on the list is a sibling of the card `<Link>`, never
       nested inside it — clicking it does not navigate to the detail page.
@@ -331,6 +350,12 @@ archive button are **siblings** inside the `<li>`, and call
 - **Risk**: Detail page losing `historique` or other fields after
   toggling archive state — reviewer should confirm `setCandidature` uses
   the full server response, not a hand-constructed partial object.
+- **Risk**: A status-based condition around the Archiver button (e.g.,
+  only showing it for `REFUSE`/`SANS_REPONSE`), reintroducing the
+  restriction FR-002 explicitly forbids — reviewer should manually test
+  archiving a candidature at a non-terminal status (e.g.,
+  `CANDIDATURE_ENVOYEE` or `ENTRETIEN_PLANIFIE`) on both the list and
+  detail page and confirm it succeeds.
 - **Reviewer should also verify**: NFR-001 manual QA notes from T013 are
   present and specific (not just "looks fine") before marking this
   requirement's acceptance-matrix criterion as passing.
