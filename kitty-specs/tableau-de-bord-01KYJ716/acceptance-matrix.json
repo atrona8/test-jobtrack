@@ -2,125 +2,88 @@
   "mission_slug": "tableau-de-bord-01KYJ716",
   "mission_number": "",
   "mission_type": "software-dev",
-  "overall_verdict": "pass",
+  "overall_verdict": "pending",
   "criteria": [
     {
       "criterion_id": "FR-001",
-      "description": "Le nombre total de candidatures actives (hors Refus\u00e9/Sans r\u00e9ponse) est affich\u00e9 sur la page d'accueil.",
+      "description": "Verify FR-001 is satisfied",
       "proof_type": "automated_test",
-      "evidence": "tests/unit/dashboard-service.test.ts (compterCandidaturesActives \u2014 les 7 statuts couverts, OFFRE_RECUE compt\u00e9 comme actif) ; tests/integration/tableau-de-bord-api.test.ts (sc\u00e9nario sem\u00e9 : candidaturesActives exact)",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata (WP01, WP02)",
-      "verified_at": "2026-07-28T09:47:00Z",
-      "notes": "WP01 T001 + WP02 T007/T010 \u2014 9/9 puis 7/7 tests passants, tsc clean."
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "TODO: replace with a real acceptance criterion"
     },
     {
       "criterion_id": "FR-002",
-      "description": "Le taux de r\u00e9ponse (candidatures ayant eu une r\u00e9ponse / candidatures envoy\u00e9es) est calcul\u00e9 pour une p\u00e9riode s\u00e9lectionn\u00e9e.",
+      "description": "Verify FR-002 is satisfied",
       "proof_type": "automated_test",
-      "evidence": "tests/unit/dashboard-service.test.ts (calculerTauxReponse \u2014 num\u00e9rateur/d\u00e9nominateur exacts sur limite de p\u00e9riode incluse) ; tests/integration/tableau-de-bord-api.test.ts (p\u00e9riode=7/30/90)",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata (WP01, WP02)",
-      "verified_at": "2026-07-28T09:47:00Z",
-      "notes": "Cas denominateur=0 -> valeur:null v\u00e9rifi\u00e9 explicitement (jamais NaN/Infinity)."
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "TODO: replace with a real acceptance criterion"
     },
     {
       "criterion_id": "FR-003",
-      "description": "Une candidature est consid\u00e9r\u00e9e 'avec r\u00e9ponse' si son historique contient une entr\u00e9e diff\u00e9rente de CANDIDATURE_ENVOYEE.",
+      "description": "Verify FR-003 is satisfied",
       "proof_type": "automated_test",
-      "evidence": "tests/unit/dashboard-service.test.ts (num\u00e9rateur exclut les candidatures sans changement d'historique)",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata (WP01)",
-      "verified_at": "2026-07-28T09:47:00Z",
-      "notes": null
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "TODO: replace with a real acceptance criterion"
     },
     {
       "criterion_id": "FR-004",
-      "description": "Le d\u00e9nominateur du taux de r\u00e9ponse utilise dateCandidature (ou creeLe en repli) pour filtrer la p\u00e9riode.",
+      "description": "Verify FR-004 is satisfied",
       "proof_type": "automated_test",
-      "evidence": "tests/unit/dashboard-service.test.ts (fallback creeLe test\u00e9 explicitement, limite de p\u00e9riode inclusive test\u00e9e)",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata (WP01)",
-      "verified_at": "2026-07-28T09:47:00Z",
-      "notes": null
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "TODO: replace with a real acceptance criterion"
     },
     {
       "criterion_id": "FR-005",
-      "description": "L'utilisateur peut choisir la p\u00e9riode (7/30/90 jours) avec recalcul imm\u00e9diat sans rechargement complet de la page.",
-      "proof_type": "code_review",
-      "evidence": "src/app/page.tsx (Client Component, useEffect keyed on periode state, cache:'no-store', aucun router.refresh()/form submit) ; tests/integration/tableau-de-bord-api.test.ts (periode=7/30/90 + 400 sur valeur invalide)",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata (WP02)",
-      "verified_at": "2026-07-28T09:55:00Z",
-      "notes": "Confirm\u00e9 par revue de code : pas de Server Component, pas de navigation compl\u00e8te."
+      "description": "Verify FR-005 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "TODO: replace with a real acceptance criterion"
     },
     {
       "criterion_id": "FR-006",
-      "description": "Le nombre d'entretiens de la semaine calendaire en cours (lundi-dimanche) est affich\u00e9.",
+      "description": "Verify FR-006 is satisfied",
       "proof_type": "automated_test",
-      "evidence": "tests/unit/dashboard-service.test.ts (compterEntretiensCetteSemaine \u2014 test\u00e9 avec date de r\u00e9f\u00e9rence un dimanche ET un lundi, bornes lundi 00:00/dimanche 23:59:59 incluses, semaines adjacentes exclues)",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata (WP01)",
-      "verified_at": "2026-07-28T09:47:00Z",
-      "notes": "Bug off-by-one classique (Date.getDay() dimanche=0) v\u00e9rifi\u00e9 explicitement absent."
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "TODO: replace with a real acceptance criterion"
     },
     {
       "criterion_id": "FR-007",
-      "description": "La vue 'Aujourd'hui' regroupe les candidatures \u00e0 relancer et les entretiens du jour, clairement distingu\u00e9s.",
+      "description": "Verify FR-007 is satisfied",
       "proof_type": "automated_test",
-      "evidence": "tests/unit/dashboard-service.test.ts (obtenirVueAujourdhui \u2014 export\u00e9e en tant que fonction autonome, r\u00e9utilise estARelancer sans duplication ; comparaison date seule pour entretiens du jour) ; src/app/page.tsx (sections '\u00c0 relancer' / 'Entretiens du jour' distinctes, message 'Rien \u00e0 faire aujourd'hui.' si vide)",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata (WP01, WP02)",
-      "verified_at": "2026-07-28T09:55:00Z",
-      "notes": "Finding I1 de /spec-kitty.analyze (obtenirVueAujourdhui non export\u00e9e) corrig\u00e9 avant impl\u00e9mentation \u2014 v\u00e9rifi\u00e9 par le reviewer WP01."
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "TODO: replace with a real acceptance criterion"
     },
     {
       "criterion_id": "FR-008",
-      "description": "Le tableau de bord remplace la page d'accueil actuelle (/).",
-      "proof_type": "code_review",
-      "evidence": "src/app/page.tsx enti\u00e8rement remplac\u00e9 \u2014 aucune trace du placeholder 'interface a venir' ; confirm\u00e9 par npm run build (route / statique, rendu du tableau de bord)",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata (WP02)",
-      "verified_at": "2026-07-28T09:55:00Z",
-      "notes": null
-    },
-    {
-      "criterion_id": "NFR-001",
-      "description": "Le tableau de bord s'affiche et reste utilisable sur mobile (375px) et desktop (1440px), sans chevauchement ni scroll horizontal.",
-      "proof_type": "manual_qa",
-      "evidence": "Revue de code de dashboard.module.css (unit\u00e9s rem, grid-template-columns:1fr par d\u00e9faut avec repeat(auto-fit,minmax(...)) derri\u00e8re une media query min-width:640px, flex-wrap sur le s\u00e9lecteur de p\u00e9riode, min-width:0 sur les cartes, aucune largeur fixe >350px) ; v\u00e9rification fonctionnelle manuelle via npm run dev + curl (donn\u00e9es r\u00e9elles, rendu sans erreur serveur)",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata (WP02)",
-      "verified_at": "2026-07-28T09:55:00Z",
-      "notes": "Environnement headless : pas de redimensionnement de navigateur r\u00e9el possible ; substitu\u00e9 par une revue de code CSS cibl\u00e9e et concr\u00e8te (pas un 'looks fine' g\u00e9n\u00e9rique), jug\u00e9e suffisante par le reviewer compte tenu de la contrainte d'environnement."
-    },
-    {
-      "criterion_id": "NFR-002",
-      "description": "Toutes les m\u00e9triques sont calcul\u00e9es \u00e0 chaque chargement de page, jamais mises en cache ou p\u00e9rim\u00e9es.",
+      "description": "Verify FR-008 is satisfied",
       "proof_type": "automated_test",
-      "evidence": "src/app/api/tableau-de-bord/route.ts (export const dynamic = 'force-dynamic', confirm\u00e9 \u0192 dynamique dans npm run build) ; tests/integration/tableau-de-bord-api.test.ts (test explicite : mutation de donn\u00e9es entre deux appels GET, la 2e r\u00e9ponse refl\u00e8te le changement, .not.toBe() non tautologique)",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata (WP02)",
-      "verified_at": "2026-07-28T09:55:00Z",
-      "notes": "Finding C1 de /spec-kitty.analyze (absence de v\u00e9rification explicite) corrig\u00e9 avant impl\u00e9mentation \u2014 v\u00e9rification d\u00e9sormais explicite et automatis\u00e9e."
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "TODO: replace with a real acceptance criterion"
     }
   ],
-  "negative_invariants": [
-    {
-      "invariant_id": "NI-001",
-      "description": "src/lib/dashboard-service.ts (propri\u00e9t\u00e9 de WP01) ne doit jamais \u00eatre modifi\u00e9 par WP02.",
-      "verification_method": "custom_command",
-      "verification_command": "git diff --name-only kitty/mission-tableau-de-bord-01KYJ716..kitty/mission-tableau-de-bord-01KYJ716-lane-b -- src/lib/dashboard-service.ts",
-      "result": "confirmed_absent",
-      "evidence": "Command exited 0: src/lib/dashboard-service.ts"
-    },
-    {
-      "invariant_id": "NI-002",
-      "description": "Aucune nouvelle table/migration Prisma ajout\u00e9e par cette mission (C-003).",
-      "verification_method": "grep_absence",
-      "verification_command": "git diff --stat kitty/mission-tableau-de-bord-01KYJ716.. -- prisma/",
-      "result": "confirmed_absent",
-      "evidence": "grep found zero matches"
-    }
-  ]
+  "negative_invariants": []
 }
