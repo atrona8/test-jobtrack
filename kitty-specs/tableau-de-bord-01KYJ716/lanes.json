@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "mission_slug": "tableau-de-bord-01KYJ716",
+  "mission_id": "01KYJ7166EECAQCHE5G6S1XEMF",
+  "mission_branch": "kitty/mission-tableau-de-bord-01KYJ716",
+  "target_branch": "feat/jobtrack-candidatures",
+  "lanes": [
+    {
+      "lane_id": "lane-a",
+      "wp_ids": [
+        "WP01"
+      ],
+      "write_scope": [
+        "src/lib/dashboard-service.ts",
+        "tests/unit/dashboard-service.test.ts"
+      ],
+      "predicted_surfaces": [
+        "api",
+        "artifact-rendering",
+        "dashboard",
+        "legacy-cleanup",
+        "tracker-integration",
+        "workspace"
+      ],
+      "depends_on_lanes": [],
+      "parallel_group": 0
+    },
+    {
+      "lane_id": "lane-b",
+      "wp_ids": [
+        "WP02"
+      ],
+      "write_scope": [
+        "src/app/api/tableau-de-bord/route.ts",
+        "src/app/dashboard.module.css",
+        "src/app/page.tsx",
+        "tests/integration/tableau-de-bord-api.test.ts"
+      ],
+      "predicted_surfaces": [
+        "api",
+        "app-shell",
+        "artifact-rendering",
+        "dashboard",
+        "legacy-cleanup",
+        "tests",
+        "tracker-integration",
+        "workspace"
+      ],
+      "depends_on_lanes": [
+        "lane-a"
+      ],
+      "parallel_group": 1
+    }
+  ],
+  "computed_at": "2026-07-28T09:22:21.789191+00:00",
+  "computed_from": "dependency_graph+ownership",
+  "planning_artifact_wps": []
+}
