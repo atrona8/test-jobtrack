@@ -38,7 +38,7 @@ héberger (pas d'infrastructure compliquée) — voir `PRD.md` section 5.
 | relances-candidatures-01KYHV1Q (mergée) | IHM uniquement (utilitaire de calcul dérivé, aucun nouveau conteneur) | `kitty-specs/relances-candidatures-01KYHV1Q/docs/architecture-notes.md` |
 | entretiens-01KYJ0QN (mergée) | Routes API, Base de données (nouvelle table `Entretien`), IHM (nouvelle page + extension détail candidature) — aucun nouveau conteneur | `kitty-specs/entretiens-01KYJ0QN/docs/architecture-notes.md` |
 | tableau-de-bord-01KYJ716 (mergée) | Routes API (nouveau service d'agrégation), IHM (remplace la page d'accueil) — aucun nouveau conteneur, aucune nouvelle donnée persistée | `kitty-specs/tableau-de-bord-01KYJ716/docs/architecture-notes.md` |
-| archivage-candidatures-01KYM5C6 (plan) | Base de données (nouveau champ `archivee` sur `Candidature`), Routes API (nouvelle route d'action), IHM (extension liste + détail) — aucun nouveau conteneur | `kitty-specs/archivage-candidatures-01KYM5C6/docs/architecture-notes.md` |
+| archivage-candidatures-01KYM5C6 (mergée) | Base de données (nouveau champ `archivee` sur `Candidature`), Routes API (nouvelle route d'action), IHM (extension liste + détail) — aucun nouveau conteneur | `kitty-specs/archivage-candidatures-01KYM5C6/docs/architecture-notes.md` |
 
 ## Décisions d'architecture notables
 (Une ligne par décision structurante, avec la mission qui l'a motivée — évite de
@@ -60,5 +60,5 @@ devoir relire tout l'historique Git pour comprendre un choix)
 
 ## Questions de nécessité/complétude posées lors de la dernière révision
 - Nécessaire pour ce projet ? Oui — confirmé, la stack réelle est maintenant tracée.
-- Complet au vu de tous les conteneurs réellement déployés à ce jour ? Oui pour candidatures-01KY7EF3, relances-candidatures-01KYHV1Q, entretiens-01KYJ0QN et tableau-de-bord-01KYJ716 (mergées, vérifiées : 60/60 tests, tsc, build passants) ; Partiel pour archivage-candidatures-01KYM5C6 (au stade plan, pas encore implémentée).
+- Complet au vu de tous les conteneurs réellement déployés à ce jour ? Oui — candidatures-01KY7EF3, relances-candidatures-01KYHV1Q, entretiens-01KYJ0QN, tableau-de-bord-01KYJ716 et archivage-candidatures-01KYM5C6 sont toutes mergées et vérifiées (81/81 tests, tsc, build passants).
 - Validé par : atrona8@gmail.com le 2026-07-28

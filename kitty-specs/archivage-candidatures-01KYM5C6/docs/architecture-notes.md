@@ -22,5 +22,5 @@ Contribue à : `docs/04-architecture-diagram.md`, table "Décisions notables"
 (pas de nouveau conteneur, extension additive du modèle Candidature).
 
 ## Nécessaire pour cette mission ? Oui — clôt une contrainte laissée ouverte par la mission tableau-de-bord-01KYJ716 (C-001 : "le statut archivée n'existe pas encore").
-## Complet ? Partiel — reflète le plan (`plan.md`, `research.md`), pas encore le code implémenté ; à confirmer après `/spec-kitty.review`.
+## Complet ? Oui — mission mergée et vérifiée ; l'implémentation réelle suit le plan sans écart. Note de process (pas un écart de conception) : WP01 a nécessité un cycle de correction en review (ajout d'un test manquant vérifiant que `archivee` apparaît bien dans la sortie sérialisée) avant approbation — le code lui-même était correct dès la première itération.
 ## Validé par : atrona8@gmail.com le 2026-07-28

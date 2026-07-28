@@ -21,5 +21,5 @@ Contribue à : `docs/02-use-case-diagram.md`, cas d'usage UC7 (déjà anticipé
 dans la vue d'ensemble depuis l'initialisation, jamais encore implémenté).
 
 ## Nécessaire pour cette mission ? Oui — correspond directement à FR-001 à FR-008 du spec.
-## Complet ? Partiel — mission au stade plan (WPs pas encore implémentées) ; à confirmer après `/spec-kitty.review`.
+## Complet ? Oui — mission mergée et vérifiée (81/81 tests, `tsc --noEmit`, `npm run build` passants, vérification fonctionnelle bout en bout via l'API réelle) ; UC7 implémenté conformément au plan, aucun écart.
 ## Validé par : atrona8@gmail.com le 2026-07-28

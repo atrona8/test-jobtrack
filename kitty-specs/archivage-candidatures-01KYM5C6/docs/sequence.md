@@ -31,5 +31,5 @@ la requête Prisma sous-jacente change, pas le flux Client Component → API →
 service).
 
 ## Nécessaire pour cette mission ? Oui — touche un module d'une autre mission déjà mergée (`dashboard-service.ts`), point d'intégration à tracer.
-## Complet ? Partiel — reflète le plan, pas encore le code implémenté ; à confirmer après `/spec-kitty.review`.
+## Complet ? Oui — le code implémenté confirme exactement le flux planifié, vérifié bout en bout avec des données réelles (archivage/désarchivage, filtre, exclusion du tableau de bord). Aucun écart entre plan et implémentation.
 ## Validé par : atrona8@gmail.com le 2026-07-28

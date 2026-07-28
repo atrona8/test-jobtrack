@@ -8,10 +8,10 @@
 
 | Document | Nécessaire ? | Justification | Complet ? | Ce qui manque | Dernière mission ayant motivé une MAJ | Date | Validé par |
 |---|---|---|---|---|---|---|---|
-| 01-product-overview.md | Oui | Utile même pour un projet solo pour garder la vision et le périmètre à jour | Partiel | 4 domaines ✅ implémentés (candidatures, relances, entretiens, tableau-de-bord) ; 1 domaine 🚧 en cours (Archivage) ; 1 domaine reste 📋 planifié (Recherche/filtre) | archivage-candidatures-01KYM5C6 (plan) | 2026-07-28 | atrona8@gmail.com |
-| 02-use-case-diagram.md | Oui | Confirmé malgré un seul acteur en v1 | Partiel | UC1-UC6 + UC9-UC10 couverts (4 missions mergées) ; UC7 anticipé (archivage-candidatures-01KYM5C6, plan) ; UC8 reste à venir | archivage-candidatures-01KYM5C6 (plan) | 2026-07-28 | atrona8@gmail.com |
+| 01-product-overview.md | Oui | Utile même pour un projet solo pour garder la vision et le périmètre à jour | Partiel | 5 domaines ✅ implémentés (candidatures, relances, entretiens, tableau-de-bord, archivage) ; 1 domaine reste 📋 planifié (Recherche/filtre) | archivage-candidatures-01KYM5C6 (review) | 2026-07-28 | atrona8@gmail.com |
+| 02-use-case-diagram.md | Oui | Confirmé malgré un seul acteur en v1 | Partiel | UC1-UC7 + UC9-UC10 couverts (5 missions mergées) ; UC8 reste à venir | archivage-candidatures-01KYM5C6 (review) | 2026-07-28 | atrona8@gmail.com |
 | 03-context-diagram.md | Oui | Confirmé malgré l'absence de système externe en v1 — utile pour tracer que ça reste vrai | Non | Reflète déjà l'absence de système externe ; à revalider si ça change (aucune mission à date n'introduit d'intégration externe) | Initialisation | 2026-07-23 | atrona8@gmail.com |
-| 04-architecture-diagram.md | Oui | Confirmé, stack maintenant réelle (plus un placeholder) | Partiel | 4 missions mergées documentées et vérifiées ; décisions de conception archivage-candidatures-01KYM5C6 ajoutées (pas de nouveau conteneur) | archivage-candidatures-01KYM5C6 (plan) | 2026-07-28 | atrona8@gmail.com |
+| 04-architecture-diagram.md | Oui | Confirmé, stack maintenant réelle (plus un placeholder) | Oui | 5 missions mergées documentées et vérifiées (81/81 tests, tsc, build passants) | archivage-candidatures-01KYM5C6 (review) | 2026-07-28 | atrona8@gmail.com |
 | 05-sequence-diagrams.md | Oui | Confirmé pour les 2 flux critiques du PRD | Oui | Les 2 flux critiques du PRD sont mergés et vérifiés (candidatures-01KY7EF3, tableau-de-bord-01KYJ716) ; archivage-candidatures-01KYM5C6 ne touche pas un flux critique global (documenté localement uniquement) | tableau-de-bord-01KYJ716 (review) | 2026-07-28 | atrona8@gmail.com |
 
 ## Documents locaux par mission
@@ -22,7 +22,7 @@
 | relances-candidatures-01KYHV1Q (mergée) | Oui / Complet (corrigé post-merge — backfill du review post-review manqué) | Oui / Complet (écart d'implémentation documenté : extension de `listerCandidatures`/`GET /api/candidatures`) | Jugé non nécessaire (calcul interne, pas d'interaction inter-composants nouvelle) |
 | entretiens-01KYJ0QN (mergée) | Oui / Complet | Oui / Complet (décision de conception mode-switch null-clearing ajoutée, issue de `/spec-kitty.analyze`) | Oui / Complet (diagramme corrigé : Client Component confirmé, pas Server Component comme supposé au plan) |
 | tableau-de-bord-01KYJ716 (mergée) | Oui / Complet (implémentation conforme au plan, aucun écart) | Oui / Complet (2 décisions supplémentaires ajoutées, issues de `/spec-kitty.analyze` : export explicite de `obtenirVueAujourdhui()`, `dynamic = "force-dynamic"` pour NFR-002) | Oui / Complet (le diagramme global 05 confirmé conforme au code produit — Client Component, pas de Server Component, comme planifié) |
-| archivage-candidatures-01KYM5C6 (plan) | Oui / Partiel (post-plan, à confirmer après review) | Oui / Partiel (post-plan, à confirmer après review) | Oui / Partiel (post-plan — touche `dashboard-service.ts` d'une autre mission, pas de flux global critique nouveau) |
+| archivage-candidatures-01KYM5C6 (mergée) | Oui / Complet (implémentation conforme au plan, aucun écart) | Oui / Complet (1 cycle de review sur WP01 documenté — gap de test, pas de conception) | Oui / Complet (touche `dashboard-service.ts` d'une autre mission, pas de flux global critique nouveau — vérifié bout en bout) |
 
 ## Légende
 - **Nécessaire ?** : Oui / Non / Non applicable à cette mission
@@ -51,6 +51,7 @@
 | 2026-07-27 | /spec-kitty.plan | tableau-de-bord-01KYJ716 | B-plan | 01,02,04,05 + docs locaux (use-case, architecture-notes, sequence) — le diagramme global 05 a été mis à jour directement (2e flux critique du PRD implémenté par cette mission) | Mis à jour |
 | 2026-07-28 | /spec-kitty.review (appliqué avant accept/merge) | tableau-de-bord-01KYJ716 | B-review | 01,02,04,05 + docs locaux (use-case, architecture-notes, sequence) — implémentation conforme au plan, aucun écart plan/code détecté ; 2 décisions de conception ajoutées à architecture-notes.md, issues de `/spec-kitty.analyze` (export explicite `obtenirVueAujourdhui()`, `dynamic = "force-dynamic"` pour NFR-002) | Mis à jour |
 | 2026-07-28 | /spec-kitty.plan | archivage-candidatures-01KYM5C6 | B-plan | 01,02,04 + docs locaux (use-case, architecture-notes, sequence) — 05 non impacté (pas de flux critique global nouveau, uniquement une modification ponctuelle de `dashboard-service.ts` documentée localement) | Mis à jour |
+| 2026-07-28 | /spec-kitty.review (appliqué avant accept/merge) | archivage-candidatures-01KYM5C6 | B-review | 01,02,04 + docs locaux (use-case, architecture-notes, sequence) — implémentation conforme au plan, aucun écart plan/code détecté ; le cycle de review WP01 (gap de test sur la sérialisation, corrigé) documenté dans architecture-notes.md | Mis à jour |
 
 ### Statuts possibles en colonne "Résultat"
 - **Mis à jour** : le document a été modifié suite à ce prompt.
@@ -62,6 +63,5 @@
   confirmée.
 
 ### Missions en attente de doc-check (à surveiller)
-- archivage-candidatures-01KYM5C6 : addendum "après /spec-kitty.review" restera
-  à appliquer une fois la mission implémentée et review passée (avant
-  `/spec-kitty.accept`).
+- Aucune — les 5 missions mergées à ce jour (candidatures, relances, entretiens,
+  tableau-de-bord, archivage) ont toutes leur addendum post-review appliqué.
