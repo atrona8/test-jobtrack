@@ -1,0 +1,15 @@
+{
+  "coordination_branch": "kitty/mission-archivage-candidatures-01KYM5C6",
+  "created_at": "2026-07-28T10:47:22.633086+00:00",
+  "flattened": false,
+  "friendly_name": "Archivage des candidatures",
+  "mission_id": "01KYM5C687KJK11F3M9JB9TM44",
+  "mission_number": null,
+  "mission_slug": "archivage-candidatures-01KYM5C6",
+  "mission_type": "software-dev",
+  "purpose_context": "Après plusieurs mois d'usage, la liste de candidatures accumule des dossiers refusés ou abandonnés qui n'ont plus d'action à mener mais dont l'utilisateur veut garder trace pour analyser plus tard ce qui n'a pas fonctionné. Cette mission ajoute un archivage réversible, masqué par défaut de la liste principale, et exclut ces candidatures du calcul de candidatures actives du tableau de bord.",
+  "purpose_tldr": "Permettre d'archiver une candidature sans la supprimer, pour garder l'historique sans encombrer la liste active.",
+  "slug": "archivage-candidatures-01KYM5C6",
+  "target_branch": "feat/jobtrack-candidatures",
+  "topology": "coord"
+}
