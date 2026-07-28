@@ -17,8 +17,8 @@
 | T007 | Nouvelle route `POST /api/candidatures/:id/archive` (FR-001, FR-002, FR-006) | WP02 | |
 | T008 | `dashboard-service.ts` — `compterCandidaturesActives` exclut aussi `archivee: true` (FR-007) | WP02 | |
 | T009 | [P] Tests d'intégration API + tests unitaires dashboard-service (contrat, exclusion tableau de bord) | WP02 | [P] |
-| T010 | Page liste `/candidatures` — toggle Actives/Archivées + bouton Archiver (FR-001, FR-003, FR-004, FR-008) | WP03 | |
-| T011 | Page détail candidature — bouton Archiver/Désarchiver + badge "Archivée" (FR-001, FR-005, FR-006, FR-008) | WP03 | |
+| T010 | Page liste `/candidatures` — toggle Actives/Archivées + bouton Archiver, rendu inconditionnel quel que soit le statut (FR-001, FR-002, FR-003, FR-004, FR-008) | WP03 | |
+| T011 | Page détail candidature — bouton Archiver/Désarchiver + badge "Archivée", rendu inconditionnel quel que soit le statut (FR-001, FR-002, FR-005, FR-006, FR-008) | WP03 | |
 | T012 | Styles CSS (extension `candidatures.module.css`, NFR-001) | WP03 | |
 | T013 | Vérification manuelle des 5 scénarios `quickstart.md` (mobile + desktop) | WP03 | |
 
