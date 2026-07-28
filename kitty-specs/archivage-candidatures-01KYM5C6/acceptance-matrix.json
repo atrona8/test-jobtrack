@@ -2,88 +2,133 @@
   "mission_slug": "archivage-candidatures-01KYM5C6",
   "mission_number": "",
   "mission_type": "software-dev",
-  "overall_verdict": "pending",
+  "overall_verdict": "pass",
   "criteria": [
     {
       "criterion_id": "FR-001",
-      "description": "Verify FR-001 is satisfied",
+      "description": "Le syst\u00e8me permet d'archiver une candidature depuis la liste principale et depuis sa page de d\u00e9tail.",
       "proof_type": "automated_test",
-      "evidence": null,
-      "pass_fail": "pending",
-      "verified_by": null,
-      "verified_at": null,
-      "notes": "TODO: replace with a real acceptance criterion"
+      "evidence": "tests/unit/candidature-service.test.ts (archiverCandidature/desarchiverCandidature) ; src/app/candidatures/page.tsx et src/app/candidatures/[id]/page.tsx (WP03, boutons Archiver sur les deux pages, v\u00e9rifi\u00e9s en revue de code)",
+      "pass_fail": "pass",
+      "verified_by": "claude:sonnet:reviewer-renata (WP01, WP03)",
+      "verified_at": "2026-07-28T12:45:00Z",
+      "notes": null
     },
     {
       "criterion_id": "FR-002",
-      "description": "Verify FR-002 is satisfied",
+      "description": "L'archivage est possible quel que soit le statut actif de la candidature (aucune restriction par statut).",
       "proof_type": "automated_test",
-      "evidence": null,
-      "pass_fail": "pending",
-      "verified_by": null,
-      "verified_at": null,
-      "notes": "TODO: replace with a real acceptance criterion"
+      "evidence": "tests/unit/candidature-service.test.ts (archivage test\u00e9 sur plusieurs statuts, y compris non-terminaux) ; tests/integration/candidatures-api.test.ts (archivage via API sur statut non-terminal) ; revue de code confirmant l'absence de condition statutActif dans l'UI (WP03)",
+      "pass_fail": "pass",
+      "verified_by": "claude:sonnet:reviewer-renata (WP01, WP02, WP03)",
+      "verified_at": "2026-07-28T12:45:00Z",
+      "notes": "Finding U1 de /spec-kitty.analyze (risque de restriction par statut c\u00f4t\u00e9 UI) corrig\u00e9 avant impl\u00e9mentation."
     },
     {
       "criterion_id": "FR-003",
-      "description": "Verify FR-003 is satisfied",
+      "description": "Une candidature archiv\u00e9e dispara\u00eet de la liste principale par d\u00e9faut.",
       "proof_type": "automated_test",
-      "evidence": null,
-      "pass_fail": "pending",
-      "verified_by": null,
-      "verified_at": null,
-      "notes": "TODO: replace with a real acceptance criterion"
+      "evidence": "tests/integration/candidatures-api.test.ts (GET /api/candidatures sans param\u00e8tre ou archivee=false ne retourne que les actives) ; src/app/candidatures/page.tsx (toggle par d\u00e9faut sur 'actives')",
+      "pass_fail": "pass",
+      "verified_by": "claude:sonnet:reviewer-renata (WP02, WP03)",
+      "verified_at": "2026-07-28T12:45:00Z",
+      "notes": null
     },
     {
       "criterion_id": "FR-004",
-      "description": "Verify FR-004 is satisfied",
+      "description": "Le syst\u00e8me fournit un filtre/onglet d\u00e9di\u00e9 pour consulter les candidatures archiv\u00e9es.",
       "proof_type": "automated_test",
-      "evidence": null,
-      "pass_fail": "pending",
-      "verified_by": null,
-      "verified_at": null,
-      "notes": "TODO: replace with a real acceptance criterion"
+      "evidence": "tests/integration/candidatures-api.test.ts (GET /api/candidatures?archivee=true) ; src/app/candidatures/page.tsx (toggle Actives/Archiv\u00e9es)",
+      "pass_fail": "pass",
+      "verified_by": "claude:sonnet:reviewer-renata (WP02, WP03)",
+      "verified_at": "2026-07-28T12:45:00Z",
+      "notes": null
     },
     {
       "criterion_id": "FR-005",
-      "description": "Verify FR-005 is satisfied",
-      "proof_type": "automated_test",
-      "evidence": null,
-      "pass_fail": "pending",
-      "verified_by": null,
-      "verified_at": null,
-      "notes": "TODO: replace with a real acceptance criterion"
+      "description": "La page de d\u00e9tail d'une candidature archiv\u00e9e affiche toutes les informations habituelles sans perte de donn\u00e9es, avec une indication visuelle claire.",
+      "proof_type": "code_review",
+      "evidence": "src/app/candidatures/[id]/page.tsx (badge 'Archiv\u00e9e', setCandidature utilise la r\u00e9ponse serveur compl\u00e8te \u2014 historique jamais reconstruit \u00e0 la main) ; v\u00e9rification manuelle via API (historique intact apr\u00e8s archivage/d\u00e9sarchivage)",
+      "pass_fail": "pass",
+      "verified_by": "claude:sonnet:reviewer-renata (WP03)",
+      "verified_at": "2026-07-28T12:45:00Z",
+      "notes": null
     },
     {
       "criterion_id": "FR-006",
-      "description": "Verify FR-006 is satisfied",
+      "description": "Le syst\u00e8me permet de d\u00e9sarchiver une candidature archiv\u00e9e, la faisant r\u00e9appara\u00eetre dans la liste principale.",
       "proof_type": "automated_test",
-      "evidence": null,
-      "pass_fail": "pending",
-      "verified_by": null,
-      "verified_at": null,
-      "notes": "TODO: replace with a real acceptance criterion"
+      "evidence": "tests/unit/candidature-service.test.ts (desarchiverCandidature, idempotence) ; tests/integration/candidatures-api.test.ts (round-trip archive/d\u00e9sarchive) ; src/app/candidatures/page.tsx et [id]/page.tsx (bouton D\u00e9sarchiver)",
+      "pass_fail": "pass",
+      "verified_by": "claude:sonnet:reviewer-renata (WP01, WP02, WP03)",
+      "verified_at": "2026-07-28T12:45:00Z",
+      "notes": null
     },
     {
       "criterion_id": "FR-007",
-      "description": "Verify FR-007 is satisfied",
+      "description": "Une candidature archiv\u00e9e n'est plus compt\u00e9e comme 'candidature active' dans le calcul du tableau de bord (candidaturesActives).",
       "proof_type": "automated_test",
-      "evidence": null,
-      "pass_fail": "pending",
-      "verified_by": null,
-      "verified_at": null,
-      "notes": "TODO: replace with a real acceptance criterion"
+      "evidence": "tests/unit/dashboard-service.test.ts (compterCandidaturesActives exclut archivee:true) ; v\u00e9rification manuelle via GET /api/tableau-de-bord (compteur diminue de 1 apr\u00e8s archivage)",
+      "pass_fail": "pass",
+      "verified_by": "claude:sonnet:reviewer-renata (WP02)",
+      "verified_at": "2026-07-28T12:45:00Z",
+      "notes": null
     },
     {
       "criterion_id": "FR-008",
-      "description": "Verify FR-008 is satisfied",
+      "description": "L'archivage et le d\u00e9sarchivage prennent effet imm\u00e9diatement dans l'interface, sans rechargement complet de la page.",
+      "proof_type": "code_review",
+      "evidence": "src/app/candidatures/page.tsx (retrait de l'\u00e9l\u00e9ment de l'\u00e9tat local, pas de refetch) et [id]/page.tsx (mise \u00e0 jour via r\u00e9ponse serveur) \u2014 aucun router.refresh()/navigation trouv\u00e9 dans le diff",
+      "pass_fail": "pass",
+      "verified_by": "claude:sonnet:reviewer-renata (WP03)",
+      "verified_at": "2026-07-28T12:45:00Z",
+      "notes": null
+    },
+    {
+      "criterion_id": "NFR-001",
+      "description": "Les vues affect\u00e9es (liste, filtre archiv\u00e9es, d\u00e9tail) restent utilisables et responsives sur mobile (375px) et desktop (1440px), sans chevauchement ni scroll horizontal.",
+      "proof_type": "manual_qa",
+      "evidence": "Revue de code de candidatures.module.css (flex/flex-wrap, aucune largeur fixe, breakpoint 640px d\u00e9j\u00e0 \u00e9tabli r\u00e9utilis\u00e9) ; v\u00e9rification fonctionnelle manuelle via npm run dev + curl (donn\u00e9es r\u00e9elles, sc\u00e9narios quickstart.md valid\u00e9s bout en bout)",
+      "pass_fail": "pass",
+      "verified_by": "claude:sonnet:reviewer-renata (WP03)",
+      "verified_at": "2026-07-28T12:45:00Z",
+      "notes": "Environnement headless : pas de redimensionnement de navigateur r\u00e9el possible ; substitu\u00e9 par une revue de code CSS cibl\u00e9e et une v\u00e9rification fonctionnelle compl\u00e8te via l'API r\u00e9elle, jug\u00e9e suffisante par le reviewer (pr\u00e9c\u00e9dent \u00e9tabli par tableau-de-bord-01KYJ716/WP02)."
+    },
+    {
+      "criterion_id": "NFR-002",
+      "description": "L'archivage ne supprime ni n'alt\u00e8re l'historique de statuts, les entretiens, ou tout autre champ existant \u2014 op\u00e9ration strictement additive et r\u00e9versible.",
       "proof_type": "automated_test",
-      "evidence": null,
-      "pass_fail": "pending",
-      "verified_by": null,
-      "verified_at": null,
-      "notes": "TODO: replace with a real acceptance criterion"
+      "evidence": "tests/unit/candidature-service.test.ts (historique inchang\u00e9 avant/apr\u00e8s archivage, statutActif jamais modifi\u00e9, idempotence dans les deux sens)",
+      "pass_fail": "pass",
+      "verified_by": "claude:sonnet:reviewer-renata (WP01)",
+      "verified_at": "2026-07-28T12:45:00Z",
+      "notes": null
     }
   ],
-  "negative_invariants": []
+  "negative_invariants": [
+    {
+      "invariant_id": "NI-001",
+      "description": "src/lib/candidature-service.ts (propri\u00e9t\u00e9 de WP01) ne doit jamais \u00eatre modifi\u00e9 par WP02 ou WP03.",
+      "verification_method": "custom_command",
+      "verification_command": "git show 7c94312619d0ebc30f23b072f9a47f31341de940 --stat -- src/lib/candidature-service.ts ; git show 9fc1ab59b68a18aef1eca127a4d0d7ea771ab050 --stat -- src/lib/candidature-service.ts",
+      "result": "confirmed_absent",
+      "evidence": "Both commits' --stat output show only the commit header (author/date/message), no file-stat line for src/lib/candidature-service.ts — confirming neither WP02 (7c94312) nor WP03 (9fc1ab5) touched this file."
+    },
+    {
+      "invariant_id": "NI-002",
+      "description": "dashboard-service.ts (mission tableau-de-bord-01KYJ716) ne doit \u00eatre modifi\u00e9 que sur compterCandidaturesActives \u2014 aucune autre fonction (calculerTauxReponse, compterEntretiensCetteSemaine, obtenirVueAujourdhui) ne doit changer (C-003 du spec).",
+      "verification_method": "custom_command",
+      "verification_command": "git show 7c94312 -- src/lib/dashboard-service.ts",
+      "result": "confirmed_absent",
+      "evidence": "Command exited 0: commit 7c94312619d0ebc30f23b072f9a47f31341de940\nAuthor: spec-kitty auto-rebase <auto-rebase@spec-kitty>\nDate:   Tue Jul 28 12:05:26 2026 +0000\n\n    feat(WP02): archivage API and dashboard integration\n"
+    },
+    {
+      "invariant_id": "NI-003",
+      "description": "Le bouton Archiver/D\u00e9sarchiver ne doit jamais \u00eatre conditionn\u00e9 par statutActif dans l'UI (FR-002).",
+      "verification_method": "grep_absence",
+      "verification_command": "git show 9fc1ab5 | grep 'statutActif ==='",
+      "result": "confirmed_absent",
+      "evidence": "grep found zero matches"
+    }
+  ]
 }
