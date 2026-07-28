@@ -21,8 +21,8 @@ subtasks:
 - T013
 phase: Phase 3 - User Story delivery
 assignee: ''
-agent: "claude:sonnet:frontend-freddy:implementer"
-shell_pid: "19978"
+agent: "claude:sonnet:reviewer-renata:reviewer"
+shell_pid: "21176"
 history:
 - at: '2026-07-28T11:09:36Z'
   actor: system
@@ -366,3 +366,5 @@ archive button are **siblings** inside the `<li>`, and call
 
 - 2026-07-28T14:19:30Z – claude:sonnet:frontend-freddy:implementer – shell_pid=19978 – Assigned agent via action command
 - 2026-07-28T14:25:17Z – claude:sonnet:frontend-freddy:implementer – shell_pid=19978 – Ready for review: list toggle Actives/Archivées + Archiver button (sibling of Link, preventDefault/stopPropagation backstop), detail Archiver/Désarchiver button + Archivée badge (unconditional re statutActif per FR-002), responsive CSS additions. vitest 81/81 pass, tsc clean, build succeeds. T013 verified via API (dev server + curl) covering all 5 quickstart scenarios given headless env.
+- 2026-07-28T14:36:07Z – claude:sonnet:reviewer-renata:reviewer – shell_pid=21176 – Started review via action command
+- 2026-07-28T14:41:00Z – user – shell_pid=21176 – Review passed: List page — Archiver button confirmed as sibling of <Link> inside <li> (preventDefault/stopPropagation present); detail + list buttons render unconditionally regardless of statutActif (no statutActif conditional found anywhere in diff, grep-verified); no router.refresh()/navigation added, list removes item via local state filter, detail uses full server response (setCandidature(updated)) preserving historique; scope confined to the 3 owned files (page.tsx, [id]/page.tsx, candidatures.module.css), zero changes to src/lib or src/app/api; CSS uses flex-wrap/mobile-first stacking with no fixed pixel widths, consistent with existing 640px breakpoint convention. Independently reran npx vitest run (81/81 pass), npx tsc --noEmit (clean), npm run build (succeeds). Manual-QA gap (headless env, curl-based verification of quickstart scenarios instead of browser click-testing) accepted as reasonable substitute given code-level confirmation of the no-navigation/full-response patterns and consistent with the tableau-de-bord-01KYJ716 WP02 precedent.
