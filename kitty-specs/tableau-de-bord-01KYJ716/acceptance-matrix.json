@@ -107,14 +107,20 @@
   ],
   "negative_invariants": [
     {
-      "invariant": "dashboard-service.ts (WP01) ne doit jamais être modifié par WP02",
-      "holds": true,
-      "evidence": "git diff sur le commit WP02 (f3a7867) : src/lib/dashboard-service.ts absent du diff, confirmé par les deux reviews indépendantes."
+      "invariant_id": "NI-001",
+      "description": "src/lib/dashboard-service.ts (propriété de WP01) ne doit jamais être modifié par WP02.",
+      "verification_method": "custom_command",
+      "verification_command": "git diff --name-only kitty/mission-tableau-de-bord-01KYJ716..kitty/mission-tableau-de-bord-01KYJ716-lane-b -- src/lib/dashboard-service.ts",
+      "result": "confirmed_absent",
+      "evidence": "Diff vide sur ce fichier pour le commit WP02 (f3a7867), confirmé par les deux reviews indépendantes (WP01 et WP02)."
     },
     {
-      "invariant": "Aucune nouvelle table/migration Prisma ajoutée (C-003)",
-      "holds": true,
-      "evidence": "prisma/schema.prisma absent des diffs WP01 et WP02."
+      "invariant_id": "NI-002",
+      "description": "Aucune nouvelle table/migration Prisma ajoutée par cette mission (C-003).",
+      "verification_method": "grep_absence",
+      "verification_command": "git diff --stat kitty/mission-tableau-de-bord-01KYJ716.. -- prisma/",
+      "result": "confirmed_absent",
+      "evidence": "prisma/schema.prisma absent des diffs WP01 et WP02 ; aucune migration créée."
     }
   ]
 }
