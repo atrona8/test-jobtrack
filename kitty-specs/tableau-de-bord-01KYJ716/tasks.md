@@ -28,12 +28,12 @@
 - **Priority**: P1 (bloquant pour WP02)
 - **Independent test**: en appelant directement `obtenirTableauDeBord(periodeJours)` sur des données Prisma réelles (candidatures à statuts variés, entretiens à diverses dates), chacune des 4 valeurs retournées correspond exactement au calcul attendu, y compris le cas `denominateur === 0` → `valeur: null`.
 - **Included subtasks**:
-  - [ ] T001 `candidaturesActives`
-  - [ ] T002 `tauxReponse`
-  - [ ] T003 `entretiensCetteSemaine`
-  - [ ] T004 `obtenirVueAujourdhui`
-  - [ ] T005 `obtenirTableauDeBord(periodeJours)`
-  - [ ] T006 [P] Tests unitaires
+  - [x] T001 `candidaturesActives`
+  - [x] T002 `tauxReponse`
+  - [x] T003 `entretiensCetteSemaine`
+  - [x] T004 `obtenirVueAujourdhui`
+  - [x] T005 `obtenirTableauDeBord(periodeJours)`
+  - [x] T006 [P] Tests unitaires
 - **Dependencies**: none
 - **Estimated prompt size**: ~430 lines
 
