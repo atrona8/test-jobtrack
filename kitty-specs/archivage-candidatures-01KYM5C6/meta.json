@@ -1,24 +1,10 @@
 {
-  "accept_commit": "4fc0d7d628e361c0f954072968e5b66f659c19f0",
-  "acceptance_history": [
-    {
-      "accept_commit": "4fc0d7d628e361c0f954072968e5b66f659c19f0",
-      "acceptance_mode": "local",
-      "accepted_at": "2026-07-28T14:46:29.139029+00:00",
-      "accepted_by": "xaamga",
-      "accepted_from_commit": "f38f64058b8275b8c430a2b6aed2e865d3194e05"
-    }
-  ],
-  "acceptance_mode": "local",
-  "accepted_at": "2026-07-28T14:46:29.139029+00:00",
-  "accepted_by": "xaamga",
-  "accepted_from_commit": "f38f64058b8275b8c430a2b6aed2e865d3194e05",
   "coordination_branch": "kitty/mission-archivage-candidatures-01KYM5C6",
   "created_at": "2026-07-28T10:47:22.633086+00:00",
   "flattened": false,
   "friendly_name": "Archivage des candidatures",
   "mission_id": "01KYM5C687KJK11F3M9JB9TM44",
-  "mission_number": null,
+  "mission_number": 5,
   "mission_slug": "archivage-candidatures-01KYM5C6",
   "mission_type": "software-dev",
   "purpose_context": "Après plusieurs mois d'usage, la liste de candidatures accumule des dossiers refusés ou abandonnés qui n'ont plus d'action à mener mais dont l'utilisateur veut garder trace pour analyser plus tard ce qui n'a pas fonctionné. Cette mission ajoute un archivage réversible, masqué par défaut de la liste principale, et exclut ces candidatures du calcul de candidatures actives du tableau de bord.",

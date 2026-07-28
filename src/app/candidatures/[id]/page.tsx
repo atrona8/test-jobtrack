@@ -32,6 +32,7 @@ interface CandidatureDetail {
   statutActif: string;
   creeLe: string;
   historique: HistoriqueEntree[];
+  archivee: boolean;
 }
 
 export default function CandidatureDetailPage() {
@@ -53,6 +54,9 @@ export default function CandidatureDetailPage() {
 
   const [changingStatut, setChangingStatut] = useState(false);
   const [statutError, setStatutError] = useState<string | null>(null);
+
+  const [archiving, setArchiving] = useState(false);
+  const [archiveError, setArchiveError] = useState<string | null>(null);
 
   // Entretiens section state (FR-001, FR-003, FR-007, FR-009).
   const [entretiens, setEntretiens] = useState<EntretienDTO[] | null>(null);
@@ -186,6 +190,38 @@ export default function CandidatureDetailPage() {
       setStatutError("Le changement de statut a échoué. Vérifiez votre connexion.");
     } finally {
       setChangingStatut(false);
+    }
+  }
+
+  // Archive/désarchive from the detail page (FR-001, FR-002, FR-005,
+  // FR-006). Available regardless of statutActif — only `archivee` drives
+  // the button label and badge. Mirrors the statut-change pattern above:
+  // a loading flag + error message, and the server's full CandidatureDetail
+  // response is assigned back as-is (no hand-built partial object, no data
+  // loss for historique / entretiens-adjacent fields), applied immediately
+  // (FR-008: no router.refresh(), no navigation).
+  async function toggleArchivee() {
+    if (!candidature) return;
+    setArchiving(true);
+    setArchiveError(null);
+
+    try {
+      const res = await fetch(`/api/candidatures/${id}/archive`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ archivee: !candidature.archivee }),
+      });
+
+      if (!res.ok) {
+        throw new Error("Impossible de modifier l'état d'archivage.");
+      }
+
+      const updated = (await res.json()) as CandidatureDetail;
+      setCandidature(updated);
+    } catch {
+      setArchiveError("Impossible de modifier l'état d'archivage. Réessayez plus tard.");
+    } finally {
+      setArchiving(false);
     }
   }
 
@@ -365,6 +401,9 @@ export default function CandidatureDetailPage() {
           {aRelancer && (
             <span className={styles.badgeRelance}>à relancer</span>
           )}
+          {candidature.archivee && (
+            <span className={styles.badgeArchivee}>Archivée</span>
+          )}
           <label htmlFor="statut-select" className={styles.labelOptional}>
             Changer le statut :
           </label>
@@ -383,10 +422,32 @@ export default function CandidatureDetailPage() {
               </option>
             ))}
           </select>
+          {/*
+            Renders unconditionally regardless of statutActif (FR-002) —
+            only `candidature.archivee` controls the label and the badge
+            above, never the workflow status.
+          */}
+          <button
+            type="button"
+            className={styles.archiveButton}
+            onClick={toggleArchivee}
+            disabled={archiving}
+          >
+            {archiving
+              ? "…"
+              : candidature.archivee
+                ? "Désarchiver"
+                : "Archiver"}
+          </button>
         </div>
         {statutError && (
           <p className={styles.errorBanner} role="alert" style={{ marginTop: "0.75rem" }}>
             {statutError}
+          </p>
+        )}
+        {archiveError && (
+          <p className={styles.errorBanner} role="alert" style={{ marginTop: "0.75rem" }}>
+            {archiveError}
           </p>
         )}
       </section>

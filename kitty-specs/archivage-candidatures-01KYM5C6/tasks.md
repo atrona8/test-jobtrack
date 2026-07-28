@@ -57,10 +57,10 @@
 - **Priority**: P1
 - **Independent test**: en suivant `quickstart.md`, un utilisateur peut archiver depuis la liste ou le détail (n'importe quel statut), la candidature disparaît immédiatement de la liste principale, réapparaît via le toggle "Archivées" avec toutes ses données intactes, et peut être désarchivée — sur mobile et desktop.
 - **Included subtasks**:
-  - [x] T010 Page liste : toggle + bouton Archiver
-  - [x] T011 Page détail : bouton Archiver/Désarchiver + badge
-  - [x] T012 Styles CSS responsive
-  - [x] T013 Vérification manuelle des scénarios `quickstart.md`
+  - [ ] T010 Page liste : toggle + bouton Archiver
+  - [ ] T011 Page détail : bouton Archiver/Désarchiver + badge
+  - [ ] T012 Styles CSS responsive
+  - [ ] T013 Vérification manuelle des scénarios `quickstart.md`
 - **Dependencies**: WP02
 - **Estimated prompt size**: ~340 lines
 

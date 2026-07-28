@@ -21,11 +21,17 @@ const STATUTS_INACTIFS: Statut[] = ["REFUSE", "SANS_REPONSE"];
 
 /**
  * Counts every candidature whose `statutActif` is neither REFUSE nor
- * SANS_REPONSE (FR-001, data-model.md rule 1).
+ * SANS_REPONSE (FR-001, data-model.md rule 1), excluding archived
+ * candidatures (archivage-candidatures-01KYM5C6, FR-007) — archiving
+ * overrides the "OFFRE_RECUE counts as active" rule above. This is the
+ * only dashboard-service.ts calculation this mission touches (C-003 of
+ * archivage-candidatures-01KYM5C6/spec.md): an archived candidature can
+ * still appear in "cette semaine" or "Aujourd'hui" — intentional, not a
+ * gap to fix.
  */
 export async function compterCandidaturesActives(): Promise<number> {
   return prisma.candidature.count({
-    where: { statutActif: { notIn: STATUTS_INACTIFS } },
+    where: { statutActif: { notIn: STATUTS_INACTIFS }, archivee: false },
   });
 }
 

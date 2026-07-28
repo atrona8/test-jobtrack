@@ -195,16 +195,63 @@ export async function changerStatut(id: number, nouveauStatut: unknown) {
 }
 
 // ---------------------------------------------------------------------------
+// Archivage (FR-001, FR-002, FR-006) — see data-model.md / research.md.
+//
+// `archivee` is completely independent of `statutActif` (C-002): neither
+// function below validates against status, and neither touches
+// `statutActif`, `historique`, or `entretiens`.
+// ---------------------------------------------------------------------------
+
+/**
+ * Archives a candidature (FR-001, FR-002) — sets archivee: true.
+ * Works regardless of statutActif; never touches statutActif,
+ * historique, or entretiens (C-002, NFR-002).
+ */
+export async function archiverCandidature(id: number) {
+  const existing = await prisma.candidature.findUnique({ where: { id } });
+  if (!existing) {
+    throw new NotFoundError(`Candidature ${id} introuvable.`);
+  }
+  return prisma.candidature.update({
+    where: { id },
+    data: { archivee: true },
+  });
+}
+
+/**
+ * Reverses archiverCandidature (FR-006). Symmetric operation.
+ */
+export async function desarchiverCandidature(id: number) {
+  const existing = await prisma.candidature.findUnique({ where: { id } });
+  if (!existing) {
+    throw new NotFoundError(`Candidature ${id} introuvable.`);
+  }
+  return prisma.candidature.update({
+    where: { id },
+    data: { archivee: false },
+  });
+}
+
+// ---------------------------------------------------------------------------
 // T007 — read access backing the API routes
 // ---------------------------------------------------------------------------
+
+export interface ListerCandidaturesOptions {
+  archivee?: boolean;
+}
 
 // Includes `historique` (existing relation, no new migration) so the list
 // page can derive the "à relancer" badge (relances-candidatures-01KYHV1Q,
 // FR-004) purely at render time, without a per-row follow-up request
 // (NFR-002) — mirrors the same include already used by
 // `obtenirCandidatureDetail` below.
-export async function listerCandidatures() {
+//
+// `options.archivee` is an optional filter (WP02's API route layer decides
+// the default; calling this with no arguments must keep returning both
+// archived and active candidatures — see research.md).
+export async function listerCandidatures(options?: ListerCandidaturesOptions) {
   return prisma.candidature.findMany({
+    where: options?.archivee !== undefined ? { archivee: options.archivee } : undefined,
     orderBy: { creeLe: "desc" },
     include: {
       historique: { orderBy: [{ changeLe: "asc" }, { id: "asc" }] },
@@ -241,6 +288,7 @@ interface CandidatureRecord {
   salaireVise: string | null;
   notes: string | null;
   statutActif: Statut;
+  archivee: boolean;
   creeLe: Date;
 }
 
@@ -261,6 +309,7 @@ export function serializeCandidature(candidature: CandidatureRecord) {
     salaireVise: candidature.salaireVise,
     notes: candidature.notes,
     statutActif: candidature.statutActif,
+    archivee: candidature.archivee,
     creeLe: candidature.creeLe.toISOString(),
   };
 }

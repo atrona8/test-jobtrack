@@ -7,14 +7,27 @@ import {
   serializeCandidatureDetail,
 } from "@/lib/candidature-service";
 
-// GET /api/candidatures — list all candidatures. Serialized with
-// `serializeCandidatureDetail` (historique included) rather than the
-// lighter `serializeCandidature` so the list page can derive the
-// "à relancer" badge (relances-candidatures-01KYHV1Q, FR-004) from data it
-// already has, instead of an extra per-row request (NFR-002). Same
-// endpoint, same route — no new API surface.
-export async function GET() {
-  const candidatures = await listerCandidatures();
+// GET /api/candidatures — list candidatures, filtered by archive state
+// (FR-003, FR-004). Serialized with `serializeCandidatureDetail`
+// (historique included) rather than the lighter `serializeCandidature` so
+// the list page can derive the "à relancer" badge
+// (relances-candidatures-01KYHV1Q, FR-004) from data it already has,
+// instead of an extra per-row request (NFR-002). Same endpoint, same
+// route — no new API surface.
+//
+// `archivee` query param: absent, or any value other than the literal
+// strings "true"/"false", defaults to `false` (active only) — this is the
+// route's own default (FR-003), distinct from `listerCandidatures()`
+// (candidature-service.ts) which returns everything when called with no
+// arguments.
+export async function GET(request: NextRequest) {
+  const archiveeParam = request.nextUrl.searchParams.get("archivee");
+  const archivee =
+    archiveeParam === "true" ? true : archiveeParam === "false" ? false : undefined;
+
+  const candidatures = await listerCandidatures(
+    archivee === undefined ? { archivee: false } : { archivee }
+  );
   return NextResponse.json(candidatures.map(serializeCandidatureDetail));
 }
 

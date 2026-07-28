@@ -29,6 +29,7 @@ model Candidature {
   salaireVise     String?
   notes           String?
   statutActif     Statut             @default(CANDIDATURE_ENVOYEE)
+  archivee        Boolean            @default(false)
   creeLe          DateTime           @default(now())
   historique      StatutHistorique[]
   entretiens      Entretien[]

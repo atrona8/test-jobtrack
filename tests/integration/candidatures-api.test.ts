@@ -18,10 +18,12 @@ const testDbUrl = `file:${testDbPath}`;
 type CollectionRoute = typeof import("../../src/app/api/candidatures/route");
 type ItemRoute = typeof import("../../src/app/api/candidatures/[id]/route");
 type StatutRoute = typeof import("../../src/app/api/candidatures/[id]/statut/route");
+type ArchiveRoute = typeof import("../../src/app/api/candidatures/[id]/archive/route");
 
 let collectionRoute: CollectionRoute;
 let itemRoute: ItemRoute;
 let statutRoute: StatutRoute;
+let archiveRoute: ArchiveRoute;
 
 function jsonRequest(url: string, method: string, body?: unknown) {
   return new NextRequest(url, {
@@ -51,6 +53,7 @@ beforeAll(async () => {
   collectionRoute = await import("../../src/app/api/candidatures/route");
   itemRoute = await import("../../src/app/api/candidatures/[id]/route");
   statutRoute = await import("../../src/app/api/candidatures/[id]/statut/route");
+  archiveRoute = await import("../../src/app/api/candidatures/[id]/archive/route");
 });
 
 afterAll(async () => {
@@ -104,13 +107,171 @@ describe("GET /api/candidatures", () => {
       })
     );
 
-    const response = await collectionRoute.GET();
+    const response = await collectionRoute.GET(
+      jsonRequest("http://localhost/api/candidatures", "GET")
+    );
     expect(response.status).toBe(200);
     const body = await response.json();
     expect(Array.isArray(body)).toBe(true);
     expect(body.some((c: { entreprise: string }) => c.entreprise === "ListCo")).toBe(
       true
     );
+  });
+
+  it("defaults to active-only when the archivee param is absent (FR-003)", async () => {
+    const active = await collectionRoute.POST(
+      jsonRequest("http://localhost/api/candidatures", "POST", {
+        entreprise: "ArchiveFilterActiveCo",
+        poste: "Dev",
+      })
+    );
+    const { id: activeId } = await active.json();
+
+    const archived = await collectionRoute.POST(
+      jsonRequest("http://localhost/api/candidatures", "POST", {
+        entreprise: "ArchiveFilterArchivedCo",
+        poste: "Dev",
+      })
+    );
+    const { id: archivedId } = await archived.json();
+
+    await archiveRoute.POST(
+      jsonRequest(`http://localhost/api/candidatures/${archivedId}/archive`, "POST", {
+        archivee: true,
+      }),
+      context(archivedId)
+    );
+
+    const noParam = await collectionRoute.GET(
+      jsonRequest("http://localhost/api/candidatures", "GET")
+    );
+    const noParamBody: Array<{ id: string; archivee: boolean }> = await noParam.json();
+    expect(noParamBody.some((c) => c.id === archivedId)).toBe(false);
+    expect(noParamBody.some((c) => c.id === activeId)).toBe(true);
+    expect(noParamBody.every((c) => c.archivee === false)).toBe(true);
+
+    const explicitFalse = await collectionRoute.GET(
+      jsonRequest("http://localhost/api/candidatures?archivee=false", "GET")
+    );
+    const explicitFalseBody: Array<{ id: string }> = await explicitFalse.json();
+    expect(explicitFalseBody.some((c) => c.id === archivedId)).toBe(false);
+
+    const explicitTrue = await collectionRoute.GET(
+      jsonRequest("http://localhost/api/candidatures?archivee=true", "GET")
+    );
+    const explicitTrueBody: Array<{ id: string; archivee: boolean }> =
+      await explicitTrue.json();
+    expect(explicitTrueBody.some((c) => c.id === activeId)).toBe(false);
+    expect(explicitTrueBody.some((c) => c.id === archivedId)).toBe(true);
+    expect(explicitTrueBody.every((c) => c.archivee === true)).toBe(true);
+  });
+});
+
+describe("POST /api/candidatures/{id}/archive", () => {
+  it("archives then unarchives a candidature, verified via a subsequent GET (round-trip)", async () => {
+    const created = await collectionRoute.POST(
+      jsonRequest("http://localhost/api/candidatures", "POST", {
+        entreprise: "ArchiveRoundTripCo",
+        poste: "Dev",
+      })
+    );
+    const { id } = await created.json();
+
+    const archiveResponse = await archiveRoute.POST(
+      jsonRequest(`http://localhost/api/candidatures/${id}/archive`, "POST", {
+        archivee: true,
+      }),
+      context(id)
+    );
+    expect(archiveResponse.status).toBe(200);
+    const archiveBody = await archiveResponse.json();
+    expect(archiveBody.archivee).toBe(true);
+
+    const afterArchive = await itemRoute.GET(
+      jsonRequest(`http://localhost/api/candidatures/${id}`, "GET"),
+      context(id)
+    );
+    const afterArchiveBody = await afterArchive.json();
+    expect(afterArchiveBody.archivee).toBe(true);
+
+    const unarchiveResponse = await archiveRoute.POST(
+      jsonRequest(`http://localhost/api/candidatures/${id}/archive`, "POST", {
+        archivee: false,
+      }),
+      context(id)
+    );
+    expect(unarchiveResponse.status).toBe(200);
+    const unarchiveBody = await unarchiveResponse.json();
+    expect(unarchiveBody.archivee).toBe(false);
+
+    const afterUnarchive = await itemRoute.GET(
+      jsonRequest(`http://localhost/api/candidatures/${id}`, "GET"),
+      context(id)
+    );
+    const afterUnarchiveBody = await afterUnarchive.json();
+    expect(afterUnarchiveBody.archivee).toBe(false);
+  });
+
+  it("succeeds regardless of statutActif — no status restriction (FR-002)", async () => {
+    const created = await collectionRoute.POST(
+      jsonRequest("http://localhost/api/candidatures", "POST", {
+        entreprise: "ArchiveAnyStatusCo",
+        poste: "Dev",
+      })
+    );
+    const { id } = await created.json();
+
+    await statutRoute.POST(
+      jsonRequest(`http://localhost/api/candidatures/${id}/statut`, "POST", {
+        statut: "ENTRETIEN_PLANIFIE",
+      }),
+      context(id)
+    );
+
+    const archiveResponse = await archiveRoute.POST(
+      jsonRequest(`http://localhost/api/candidatures/${id}/archive`, "POST", {
+        archivee: true,
+      }),
+      context(id)
+    );
+    expect(archiveResponse.status).toBe(200);
+    const body = await archiveResponse.json();
+    expect(body.statutActif).toBe("ENTRETIEN_PLANIFIE");
+    expect(body.archivee).toBe(true);
+  });
+
+  it("returns 400 when archivee is missing or not a boolean", async () => {
+    const created = await collectionRoute.POST(
+      jsonRequest("http://localhost/api/candidatures", "POST", {
+        entreprise: "ArchiveMissingFieldCo",
+        poste: "Dev",
+      })
+    );
+    const { id } = await created.json();
+
+    const missing = await archiveRoute.POST(
+      jsonRequest(`http://localhost/api/candidatures/${id}/archive`, "POST", {}),
+      context(id)
+    );
+    expect(missing.status).toBe(400);
+
+    const nonBoolean = await archiveRoute.POST(
+      jsonRequest(`http://localhost/api/candidatures/${id}/archive`, "POST", {
+        archivee: "true",
+      }),
+      context(id)
+    );
+    expect(nonBoolean.status).toBe(400);
+  });
+
+  it("returns 404 for a non-existent candidature id", async () => {
+    const response = await archiveRoute.POST(
+      jsonRequest("http://localhost/api/candidatures/999999/archive", "POST", {
+        archivee: true,
+      }),
+      context("999999")
+    );
+    expect(response.status).toBe(404);
   });
 });
 

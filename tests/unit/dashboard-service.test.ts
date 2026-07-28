@@ -80,6 +80,7 @@ async function creerCandidatureBrute(options: {
   statutActif: string;
   dateCandidature?: Date | null;
   creeLe?: Date;
+  archivee?: boolean;
   historique?: { statut: string; changeLe: Date }[];
 }) {
   const candidature = await prisma.candidature.create({
@@ -88,6 +89,7 @@ async function creerCandidatureBrute(options: {
       poste: "Développeur",
       statutActif: options.statutActif as Statut,
       dateCandidature: options.dateCandidature ?? null,
+      archivee: options.archivee ?? false,
       ...(options.creeLe ? { creeLe: options.creeLe } : {}),
     },
   });
@@ -144,6 +146,24 @@ describe("compterCandidaturesActives (FR-001)", () => {
     const total = await compterCandidaturesActives();
     // 7 statuses total, minus REFUSE and SANS_REPONSE = 5 active.
     expect(total).toBe(5);
+  });
+
+  it("excludes archived candidatures, even at OFFRE_RECUE (archivage-candidatures-01KYM5C6, FR-007)", async () => {
+    const candidature = await creerCandidatureBrute({
+      entreprise: "OffreArchiveeCo",
+      statutActif: "OFFRE_RECUE",
+    });
+
+    const avant = await compterCandidaturesActives();
+    expect(avant).toBe(1);
+
+    await prisma.candidature.update({
+      where: { id: candidature.id },
+      data: { archivee: true },
+    });
+
+    const apres = await compterCandidaturesActives();
+    expect(apres).toBe(avant - 1);
   });
 });
 
@@ -322,6 +342,25 @@ describe("compterEntretiensCetteSemaine (FR-006, semaine ISO)", () => {
     const lundiReference = new Date("2026-03-16T09:00:00.000Z");
     expect(lundiReference.getDay()).toBe(1);
     await verifieSemaineIso(lundiReference);
+  });
+
+  // Documents the intentional scope boundary from
+  // archivage-candidatures-01KYM5C6 T008/C-003: only
+  // compterCandidaturesActives excludes archived candidatures. An archived
+  // candidature with an upcoming entretien must still be counted here —
+  // this is not a bug, and must not be "fixed" by a future change.
+  it("still counts an archived candidature's entretien this week (intentional scope boundary, C-003)", async () => {
+    const maintenant = new Date("2026-03-16T09:00:00.000Z");
+    const archivee = await creerCandidatureBrute({
+      entreprise: "ArchiveeAvecEntretienCo",
+      statutActif: "ENTRETIEN_PLANIFIE",
+      archivee: true,
+    });
+
+    await creerEntretienBrut({ candidatureId: archivee.id, dateHeure: maintenant });
+
+    const total = await compterEntretiensCetteSemaine(maintenant);
+    expect(total).toBe(1);
   });
 });
 

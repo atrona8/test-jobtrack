@@ -512,3 +512,100 @@
   gap: 0.4rem;
   font-weight: 500;
 }
+
+/* -- Archivage (archivage-candidatures-01KYM5C6, NFR-001) ------------- */
+/*
+ * Active/Archivées toggle (list page) and the archive/désarchive button +
+ * "Archivée" badge (list + detail pages). Reuses the existing pill shape
+ * (`.badge`) and button sizing (`.button`) tokens rather than introducing
+ * new ones, and stays within the mobile-first/640px breakpoint convention
+ * already established above: everything wraps/stacks at the 375px
+ * reference width (no fixed pixel widths) and lays out in a single row at
+ * wider viewports.
+ */
+
+.viewToggle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.toggleButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: 1px solid #bbb;
+  background: transparent;
+  color: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.toggleButtonActive {
+  border-color: #2a6df4;
+  background: #2a6df4;
+  color: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  .toggleButton {
+    border-color: #444;
+  }
+  .toggleButtonActive {
+    border-color: #5b8dff;
+    background: #5b8dff;
+    color: #0b1220;
+  }
+}
+
+.cardRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .cardRow {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .cardRow .card {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+.archiveButton {
+  composes: buttonSecondary;
+  min-height: 2.5rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  align-self: flex-start;
+}
+
+@media (min-width: 640px) {
+  .archiveButton {
+    align-self: center;
+  }
+}
+
+.badgeArchivee {
+  composes: badge;
+  background: #eeeeee;
+  color: #444444;
+}
+
+@media (prefers-color-scheme: dark) {
+  .badgeArchivee {
+    background: #2b2b2b;
+    color: #cfcfcf;
+  }
+}
