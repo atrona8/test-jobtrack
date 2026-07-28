@@ -22,6 +22,8 @@ subtasks:
 - T006
 phase: Phase 1 - Foundations
 assignee: ''
+agent: "claude:sonnet:reviewer-renata:reviewer"
+shell_pid: "5321"
 history:
 - at: '2026-07-28T09:18:38Z'
   actor: system
@@ -465,3 +467,10 @@ Read before writing any code:
 - **Reviewer should also verify**: the date-only comparison for
   "entretiens du jour" does not accidentally filter by time-of-day (an
   entretien earlier today, already past, must still appear).
+
+## Activity Log
+
+- 2026-07-28T09:38:51Z – claude:sonnet:node-norris:implementer – shell_pid=4190 – Assigned agent via action command
+- 2026-07-28T09:43:38Z – claude:sonnet:node-norris:implementer – shell_pid=4190 – Ready for review
+- 2026-07-28T09:44:10Z – claude:sonnet:reviewer-renata:reviewer – shell_pid=5321 – Started review via action command
+- 2026-07-28T09:46:43Z – user – shell_pid=5321 – Review passed: dashboard-service.ts correctly implements all 7 data-model.md rules; estARelancer imported (not reimplemented, no SEUIL_JOURS duplication); obtenirVueAujourdhui exists as standalone export and is called by obtenirTableauDeBord (no re-inlining); division-by-zero returns valeur:null (verified by test); ISO week boundary tested with both Sunday and Monday reference dates, getDay() Sunday=0 handled correctly; date-only comparison for entretiens du jour verified with a past-time-today entretien still included; prisma/schema.prisma untouched; only owned files changed (dashboard-service.ts + test file). Independently reran: 9/9 new tests pass, 53/53 full suite pass, tsc --noEmit clean.

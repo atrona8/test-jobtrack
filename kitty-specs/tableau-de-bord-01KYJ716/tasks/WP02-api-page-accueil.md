@@ -21,6 +21,8 @@ subtasks:
 - T011
 phase: Phase 2 - User Story delivery
 assignee: ''
+agent: "claude:sonnet:reviewer-renata:reviewer"
+shell_pid: "8032"
 history:
 - at: '2026-07-28T09:18:38Z'
   actor: system
@@ -470,3 +472,10 @@ explicitly in your completion notes, since it is outside this WP's
 - **Reviewer should also verify**: NFR-001 manual QA notes from T011 are
   present and specific (not just "looks fine") before marking this
   requirement's acceptance-matrix criterion as passing.
+
+## Activity Log
+
+- 2026-07-28T09:47:29Z – claude:sonnet:frontend-freddy:implementer – shell_pid=6159 – Assigned agent via action command
+- 2026-07-28T09:57:00Z – claude:sonnet:frontend-freddy:implementer – shell_pid=6159 – Ready for review
+- 2026-07-28T09:57:48Z – claude:sonnet:reviewer-renata:reviewer – shell_pid=8032 – Started review via action command
+- 2026-07-28T10:00:46Z – user – shell_pid=8032 – Review passed: route.ts has export const dynamic=force-dynamic (build confirms ƒ marker on /api/tableau-de-bord); periode 7/30/90 validated, defaults to 30, 400 on invalid (verified in route + 7/7 passing integration tests incl. explicit NFR-002 no-cache test asserting candidaturesActives changed 3->2 after direct Prisma mutation); page.tsx is a Client Component using useEffect/state re-fetch on period change, no router.refresh/form submit, no placeholder text remains; empty Aujourd'hui state renders explicit message; tauxReponse.valeur===null renders em-dash; dashboard-service.ts untouched by this WP (verified via git show --stat on the WP02 commit); scope limited to the 4 owned files; CSS uses rem units, grid/flex-wrap, media query at 640px, no fixed widths that would force horizontal scroll at 375px. Independently reran: 7/7 new tests pass, 60/60 full suite pass, tsc --noEmit clean, npm run build succeeds with /api/tableau-de-bord marked dynamic (ƒ).
