@@ -44,10 +44,10 @@
 - **Priority**: P1
 - **Independent test**: `GET /api/candidatures?archivee=true` ne retourne que les archivées (et `?archivee=false`/absent que les actives) ; `POST /api/candidatures/:id/archive` bascule l'état et est réversible ; le nombre de candidatures actives affiché par `GET /api/tableau-de-bord` diminue de 1 après archivage d'une candidature auparavant active.
 - **Included subtasks**:
-  - [ ] T006 Filtre `GET /api/candidatures`
-  - [ ] T007 Route `POST /api/candidatures/:id/archive`
-  - [ ] T008 Exclusion dans `dashboard-service.ts`
-  - [ ] T009 [P] Tests d'intégration + unitaires
+  - [x] T006 Filtre `GET /api/candidatures`
+  - [x] T007 Route `POST /api/candidatures/:id/archive`
+  - [x] T008 Exclusion dans `dashboard-service.ts`
+  - [x] T009 [P] Tests d'intégration + unitaires
 - **Dependencies**: WP01
 - **Estimated prompt size**: ~350 lines
 
