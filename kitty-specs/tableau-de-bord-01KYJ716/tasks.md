@@ -43,11 +43,11 @@
 - **Priority**: P1
 - **Independent test**: en suivant `quickstart.md`, ouvrir `/` affiche les 3 métriques et la vue Aujourd'hui conformes aux données réelles ; changer la période (7/30/90) recalcule le taux de réponse sans rechargement complet de la page ; sur 375px et 1440px, aucun chevauchement ni scroll horizontal.
 - **Included subtasks**:
-  - [ ] T007 Route API `GET /api/tableau-de-bord`
-  - [ ] T008 Page d'accueil (remplacement + sélecteur de période)
-  - [ ] T009 Styles CSS responsive
-  - [ ] T010 [P] Tests d'intégration API
-  - [ ] T011 Vérification manuelle des scénarios `quickstart.md`
+  - [x] T007 Route API `GET /api/tableau-de-bord`
+  - [x] T008 Page d'accueil (remplacement + sélecteur de période)
+  - [x] T009 Styles CSS responsive
+  - [x] T010 [P] Tests d'intégration API
+  - [x] T011 Vérification manuelle des scénarios `quickstart.md`
 - **Dependencies**: WP01
 - **Estimated prompt size**: ~400 lines
 
