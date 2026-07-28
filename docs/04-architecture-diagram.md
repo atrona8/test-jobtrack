@@ -37,7 +37,7 @@ héberger (pas d'infrastructure compliquée) — voir `PRD.md` section 5.
 | candidatures-01KY7EF3 (mergée) | IHM, Routes API, Base de données — introduit toute la stack | `kitty-specs/candidatures-01KY7EF3/docs/architecture-notes.md` |
 | relances-candidatures-01KYHV1Q (mergée) | IHM uniquement (utilitaire de calcul dérivé, aucun nouveau conteneur) | `kitty-specs/relances-candidatures-01KYHV1Q/docs/architecture-notes.md` |
 | entretiens-01KYJ0QN (mergée) | Routes API, Base de données (nouvelle table `Entretien`), IHM (nouvelle page + extension détail candidature) — aucun nouveau conteneur | `kitty-specs/entretiens-01KYJ0QN/docs/architecture-notes.md` |
-| tableau-de-bord-01KYJ716 (plan) | Routes API (nouveau service d'agrégation), IHM (remplace la page d'accueil) — aucun nouveau conteneur, aucune nouvelle donnée persistée | `kitty-specs/tableau-de-bord-01KYJ716/docs/architecture-notes.md` |
+| tableau-de-bord-01KYJ716 (mergée) | Routes API (nouveau service d'agrégation), IHM (remplace la page d'accueil) — aucun nouveau conteneur, aucune nouvelle donnée persistée | `kitty-specs/tableau-de-bord-01KYJ716/docs/architecture-notes.md` |
 
 ## Décisions d'architecture notables
 (Une ligne par décision structurante, avec la mission qui l'a motivée — évite de
@@ -53,9 +53,9 @@ devoir relire tout l'historique Git pour comprendre un choix)
 | Table dédiée `Entretien` (relation one-to-many vers `Candidature`) plutôt qu'un champ JSON | Requête efficace pour la vue transverse "entretiens à venir" (FR-005) | entretiens-01KYJ0QN |
 | `modifierEntretien` réécrit systématiquement `lien`/`adresse` (avec un `null` explicite sur le champ devenu obsolète) lors d'un changement de mode | Évite qu'un changement de mode laisse les deux champs persistés en base malgré une requête valide (trouvé par `/spec-kitty.analyze`) | entretiens-01KYJ0QN |
 | Service d'agrégation dédié (`dashboard-service.ts`) plutôt que d'étendre un service de domaine existant | Couche de lecture transverse à 3 domaines ; évite de coupler artificiellement candidatures/relances/entretiens entre eux | tableau-de-bord-01KYJ716 |
-| Aucune table de cache pour les métriques du tableau de bord — tout recalculé à chaque requête | Cohérent avec l'approche déjà adoptée pour les relances et les entretiens à venir (calcul dérivé, pas de valeur périmée) | tableau-de-bord-01KYJ716 |
+| Aucune table de cache pour les métriques du tableau de bord — tout recalculé à chaque requête, rendu explicite via `export const dynamic = "force-dynamic"` sur la route API | Cohérent avec l'approche déjà adoptée pour les relances et les entretiens à venir (calcul dérivé, pas de valeur périmée) ; rendu explicite suite à une lacune de couverture relevée par `/spec-kitty.analyze` | tableau-de-bord-01KYJ716 |
 
 ## Questions de nécessité/complétude posées lors de la dernière révision
 - Nécessaire pour ce projet ? Oui — confirmé, la stack réelle est maintenant tracée.
-- Complet au vu de tous les conteneurs réellement déployés à ce jour ? Oui pour candidatures-01KY7EF3, relances-candidatures-01KYHV1Q et entretiens-01KYJ0QN (mergées, vérifiées : 44 tests/tsc/build passants) ; Partiel pour tableau-de-bord-01KYJ716 (au stade plan, pas encore implémentée).
-- Validé par : atrona8@gmail.com le 2026-07-27
+- Complet au vu de tous les conteneurs réellement déployés à ce jour ? Oui — candidatures-01KY7EF3, relances-candidatures-01KYHV1Q, entretiens-01KYJ0QN et tableau-de-bord-01KYJ716 sont toutes mergées et vérifiées (60/60 tests, `tsc --noEmit`, `npm run build` passants sur la branche cible).
+- Validé par : atrona8@gmail.com le 2026-07-28

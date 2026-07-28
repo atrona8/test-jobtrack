@@ -43,10 +43,10 @@ sequenceDiagram
 
 ## Flux : Consulter "qu'est-ce que je dois faire aujourd'hui"
 
-> Mise à jour (plan de tableau-de-bord-01KYJ716) : remplace le placeholder
-> IHM/API/DB générique par l'architecture réelle des missions mergées
-> (Client Component → route API → service). À reconfirmer après
-> `/spec-kitty.review` de cette mission.
+> Mise à jour (mission tableau-de-bord-01KYJ716, mergée) : remplace le
+> placeholder IHM/API/DB générique par l'architecture réellement implémentée
+> et vérifiée (Client Component → route API → service d'agrégation). Diagramme
+> confirmé conforme au code produit — aucun écart détecté lors de la review.
 
 ```mermaid
 sequenceDiagram
@@ -79,7 +79,7 @@ sequenceDiagram
 | Flux | Domaines traversés | Mission(s) source |
 |---|---|---|
 | Ajouter et faire évoluer une candidature | IHM, API, DB | candidatures-01KY7EF3 (mergée — voir `kitty-specs/candidatures-01KY7EF3/docs/sequence.md` pour la version alignée sur le code réel) |
-| Consulter "qu'est-ce que je dois faire aujourd'hui" | IHM, API, service d'agrégation, DB | tableau-de-bord-01KYJ716 (plan — implémente ce flux en réutilisant relances-candidatures-01KYHV1Q et entretiens-01KYJ0QN, toutes deux mergées) |
+| Consulter "qu'est-ce que je dois faire aujourd'hui" | IHM, API, service d'agrégation, DB | tableau-de-bord-01KYJ716 (mergée — implémente ce flux en réutilisant relances-candidatures-01KYHV1Q et entretiens-01KYJ0QN, toutes deux mergées) |
 
 ## Flux local notable référencé (pas un flux transverse global)
 
@@ -92,5 +92,5 @@ il ne duplique pas un diagramme ici — seulement référencé pour traçabilit�
 
 ## Questions de nécessité/complétude posées lors de la dernière révision
 - Nécessaire pour ce projet ? Oui — confirmé pour les 2 flux critiques identifiés dans le PRD.
-- Complet au vu des flux transverses réellement implémentés à ce jour ? Partiel — le premier flux est mergé et vérifié (détail réel dans le doc local de candidatures-01KY7EF3) ; le second est désormais planifié en détail (mission tableau-de-bord-01KYJ716) mais pas encore implémenté — le diagramme ci-dessus reflète l'architecture prévue, à reconfirmer après review.
-- Validé par : atrona8@gmail.com le 2026-07-27
+- Complet au vu des flux transverses réellement implémentés à ce jour ? Oui — les 2 flux critiques du PRD sont maintenant mergés et vérifiés (candidatures-01KY7EF3 et tableau-de-bord-01KYJ716), chaque diagramme confirmé conforme au code produit.
+- Validé par : atrona8@gmail.com le 2026-07-28

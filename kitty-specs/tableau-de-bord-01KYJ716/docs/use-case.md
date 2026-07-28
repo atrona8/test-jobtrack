@@ -20,5 +20,5 @@ Contribue à : `docs/02-use-case-diagram.md`, cas d'usage UC6 (et introduit
 UC10, la vue "Aujourd'hui", qui agrège UC4 et UC5 sans les réimplémenter).
 
 ## Nécessaire pour cette mission ? Oui — correspond directement à FR-001 à FR-008 du spec.
-## Complet ? Partiel — mission au stade plan (WPs pas encore implémentées) ; à confirmer après `/spec-kitty.review`.
-## Validé par : atrona8@gmail.com le 2026-07-27
+## Complet ? Oui — mission mergée et vérifiée (60/60 tests, `tsc --noEmit`, `npm run build` passants) ; UC6 et UC10 implémentés conformément au plan, aucun écart.
+## Validé par : atrona8@gmail.com le 2026-07-28

@@ -17,5 +17,5 @@ l'implémentation réelle : `page.tsx` (Client Component) → `GET
 d'entretiens de la mission Entretiens).
 
 ## Nécessaire pour cette mission ? Oui — c'est le point d'intégration transverse le plus important du projet à ce stade (agrège 3 missions précédentes).
-## Complet ? Partiel — reflète le plan, pas encore le code implémenté ; à confirmer après `/spec-kitty.review`.
-## Validé par : atrona8@gmail.com le 2026-07-27
+## Complet ? Oui — le code implémenté confirme exactement le flux planifié : `page.tsx` (Client Component, confirmé — pas de Server Component) → `GET /api/tableau-de-bord` → `dashboard-service.ts` → `estARelancer` (relance.ts) + lecture directe de la table `Entretien`. Aucun écart détecté entre plan et implémentation.
+## Validé par : atrona8@gmail.com le 2026-07-28

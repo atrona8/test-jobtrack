@@ -48,9 +48,9 @@ flowchart LR
 | candidatures-01KY7EF3 (mergée) | UC1 Ajouter une candidature, UC2 Faire évoluer le statut, UC3 Consulter l'historique | `kitty-specs/candidatures-01KY7EF3/docs/use-case.md` |
 | relances-candidatures-01KYHV1Q (mergée) | UC4 Voir les candidatures à relancer | `kitty-specs/relances-candidatures-01KYHV1Q/docs/use-case.md` |
 | entretiens-01KYJ0QN (mergée) | UC5 Consulter les entretiens à venir, UC9 Ajouter/modifier/supprimer un entretien | `kitty-specs/entretiens-01KYJ0QN/docs/use-case.md` |
-| tableau-de-bord-01KYJ716 (plan) | UC6 Consulter le tableau de bord, UC10 Consulter la vue Aujourd'hui | `kitty-specs/tableau-de-bord-01KYJ716/docs/use-case.md` |
+| tableau-de-bord-01KYJ716 (mergée) | UC6 Consulter le tableau de bord, UC10 Consulter la vue Aujourd'hui | `kitty-specs/tableau-de-bord-01KYJ716/docs/use-case.md` |
 
 ## Questions de nécessité/complétude posées lors de la dernière révision
 - Nécessaire pour ce projet ? Oui — confirmé malgré un seul acteur en v1.
-- Complet au vu des missions mergées à ce jour ? Partiel — candidatures-01KY7EF3, relances-candidatures-01KYHV1Q et entretiens-01KYJ0QN mergées et couvertes (UC1-UC5, UC9) ; tableau-de-bord-01KYJ716 encore au stade plan (UC6/UC10 anticipés, à confirmer après review) ; UC7-UC8 restent à venir (Archivage, Recherche/filtre).
-- Validé par : atrona8@gmail.com le 2026-07-27
+- Complet au vu des missions mergées à ce jour ? Partiel — candidatures-01KY7EF3, relances-candidatures-01KYHV1Q, entretiens-01KYJ0QN et tableau-de-bord-01KYJ716 mergées et couvertes (UC1-UC6, UC9-UC10) ; UC7-UC8 restent à venir (Archivage, Recherche/filtre).
+- Validé par : atrona8@gmail.com le 2026-07-28
