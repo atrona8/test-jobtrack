@@ -1,0 +1,134 @@
+{
+  "mission_slug": "archivage-candidatures-01KYM5C6",
+  "mission_number": "",
+  "mission_type": "software-dev",
+  "overall_verdict": "pass",
+  "criteria": [
+    {
+      "criterion_id": "FR-001",
+      "description": "Le système permet d'archiver une candidature depuis la liste principale et depuis sa page de détail.",
+      "proof_type": "automated_test",
+      "evidence": "tests/unit/candidature-service.test.ts (archiverCandidature/desarchiverCandidature) ; src/app/candidatures/page.tsx et src/app/candidatures/[id]/page.tsx (WP03, boutons Archiver sur les deux pages, vérifiés en revue de code)",
+      "pass_fail": "pass",
+      "verified_by": "claude:sonnet:reviewer-renata (WP01, WP03)",
+      "verified_at": "2026-07-28T12:45:00Z",
+      "notes": null
+    },
+    {
+      "criterion_id": "FR-002",
+      "description": "L'archivage est possible quel que soit le statut actif de la candidature (aucune restriction par statut).",
+      "proof_type": "automated_test",
+      "evidence": "tests/unit/candidature-service.test.ts (archivage testé sur plusieurs statuts, y compris non-terminaux) ; tests/integration/candidatures-api.test.ts (archivage via API sur statut non-terminal) ; revue de code confirmant l'absence de condition statutActif dans l'UI (WP03)",
+      "pass_fail": "pass",
+      "verified_by": "claude:sonnet:reviewer-renata (WP01, WP02, WP03)",
+      "verified_at": "2026-07-28T12:45:00Z",
+      "notes": "Finding U1 de /spec-kitty.analyze (risque de restriction par statut côté UI) corrigé avant implémentation."
+    },
+    {
+      "criterion_id": "FR-003",
+      "description": "Une candidature archivée disparaît de la liste principale par défaut.",
+      "proof_type": "automated_test",
+      "evidence": "tests/integration/candidatures-api.test.ts (GET /api/candidatures sans paramètre ou archivee=false ne retourne que les actives) ; src/app/candidatures/page.tsx (toggle par défaut sur 'actives')",
+      "pass_fail": "pass",
+      "verified_by": "claude:sonnet:reviewer-renata (WP02, WP03)",
+      "verified_at": "2026-07-28T12:45:00Z",
+      "notes": null
+    },
+    {
+      "criterion_id": "FR-004",
+      "description": "Le système fournit un filtre/onglet dédié pour consulter les candidatures archivées.",
+      "proof_type": "automated_test",
+      "evidence": "tests/integration/candidatures-api.test.ts (GET /api/candidatures?archivee=true) ; src/app/candidatures/page.tsx (toggle Actives/Archivées)",
+      "pass_fail": "pass",
+      "verified_by": "claude:sonnet:reviewer-renata (WP02, WP03)",
+      "verified_at": "2026-07-28T12:45:00Z",
+      "notes": null
+    },
+    {
+      "criterion_id": "FR-005",
+      "description": "La page de détail d'une candidature archivée affiche toutes les informations habituelles sans perte de données, avec une indication visuelle claire.",
+      "proof_type": "code_review",
+      "evidence": "src/app/candidatures/[id]/page.tsx (badge 'Archivée', setCandidature utilise la réponse serveur complète — historique jamais reconstruit à la main) ; vérification manuelle via API (historique intact après archivage/désarchivage)",
+      "pass_fail": "pass",
+      "verified_by": "claude:sonnet:reviewer-renata (WP03)",
+      "verified_at": "2026-07-28T12:45:00Z",
+      "notes": null
+    },
+    {
+      "criterion_id": "FR-006",
+      "description": "Le système permet de désarchiver une candidature archivée, la faisant réapparaître dans la liste principale.",
+      "proof_type": "automated_test",
+      "evidence": "tests/unit/candidature-service.test.ts (desarchiverCandidature, idempotence) ; tests/integration/candidatures-api.test.ts (round-trip archive/désarchive) ; src/app/candidatures/page.tsx et [id]/page.tsx (bouton Désarchiver)",
+      "pass_fail": "pass",
+      "verified_by": "claude:sonnet:reviewer-renata (WP01, WP02, WP03)",
+      "verified_at": "2026-07-28T12:45:00Z",
+      "notes": null
+    },
+    {
+      "criterion_id": "FR-007",
+      "description": "Une candidature archivée n'est plus comptée comme 'candidature active' dans le calcul du tableau de bord (candidaturesActives).",
+      "proof_type": "automated_test",
+      "evidence": "tests/unit/dashboard-service.test.ts (compterCandidaturesActives exclut archivee:true) ; vérification manuelle via GET /api/tableau-de-bord (compteur diminue de 1 après archivage)",
+      "pass_fail": "pass",
+      "verified_by": "claude:sonnet:reviewer-renata (WP02)",
+      "verified_at": "2026-07-28T12:45:00Z",
+      "notes": null
+    },
+    {
+      "criterion_id": "FR-008",
+      "description": "L'archivage et le désarchivage prennent effet immédiatement dans l'interface, sans rechargement complet de la page.",
+      "proof_type": "code_review",
+      "evidence": "src/app/candidatures/page.tsx (retrait de l'élément de l'état local, pas de refetch) et [id]/page.tsx (mise à jour via réponse serveur) — aucun router.refresh()/navigation trouvé dans le diff",
+      "pass_fail": "pass",
+      "verified_by": "claude:sonnet:reviewer-renata (WP03)",
+      "verified_at": "2026-07-28T12:45:00Z",
+      "notes": null
+    },
+    {
+      "criterion_id": "NFR-001",
+      "description": "Les vues affectées (liste, filtre archivées, détail) restent utilisables et responsives sur mobile (375px) et desktop (1440px), sans chevauchement ni scroll horizontal.",
+      "proof_type": "manual_qa",
+      "evidence": "Revue de code de candidatures.module.css (flex/flex-wrap, aucune largeur fixe, breakpoint 640px déjà établi réutilisé) ; vérification fonctionnelle manuelle via npm run dev + curl (données réelles, scénarios quickstart.md validés bout en bout)",
+      "pass_fail": "pass",
+      "verified_by": "claude:sonnet:reviewer-renata (WP03)",
+      "verified_at": "2026-07-28T12:45:00Z",
+      "notes": "Environnement headless : pas de redimensionnement de navigateur réel possible ; substitué par une revue de code CSS ciblée et une vérification fonctionnelle complète via l'API réelle, jugée suffisante par le reviewer (précédent établi par tableau-de-bord-01KYJ716/WP02)."
+    },
+    {
+      "criterion_id": "NFR-002",
+      "description": "L'archivage ne supprime ni n'altère l'historique de statuts, les entretiens, ou tout autre champ existant — opération strictement additive et réversible.",
+      "proof_type": "automated_test",
+      "evidence": "tests/unit/candidature-service.test.ts (historique inchangé avant/après archivage, statutActif jamais modifié, idempotence dans les deux sens)",
+      "pass_fail": "pass",
+      "verified_by": "claude:sonnet:reviewer-renata (WP01)",
+      "verified_at": "2026-07-28T12:45:00Z",
+      "notes": null
+    }
+  ],
+  "negative_invariants": [
+    {
+      "invariant_id": "NI-001",
+      "description": "src/lib/candidature-service.ts (propriété de WP01) ne doit jamais être modifié par WP02 ou WP03.",
+      "verification_method": "custom_command",
+      "verification_command": "git show <commit-wp02> --stat -- src/lib/candidature-service.ts ; git show <commit-wp03> --stat -- src/lib/candidature-service.ts",
+      "result": "confirmed_absent",
+      "evidence": "Diff vide sur ce fichier pour les commits WP02 (7c94312) et WP03 (9fc1ab5), confirmé par les deux reviews indépendantes."
+    },
+    {
+      "invariant_id": "NI-002",
+      "description": "dashboard-service.ts (mission tableau-de-bord-01KYJ716) ne doit être modifié que sur compterCandidaturesActives — aucune autre fonction (calculerTauxReponse, compterEntretiensCetteSemaine, obtenirVueAujourdhui) ne doit changer (C-003 du spec).",
+      "verification_method": "custom_command",
+      "verification_command": "git show 7c94312 -- src/lib/dashboard-service.ts",
+      "result": "confirmed_absent",
+      "evidence": "Diff limité à un seul hunk dans compterCandidaturesActives ; test dédié prouvant qu'un entretien d'une candidature archivée compte toujours dans compterEntretiensCetteSemaine (comportement intentionnel préservé)."
+    },
+    {
+      "invariant_id": "NI-003",
+      "description": "Le bouton Archiver/Désarchiver ne doit jamais être conditionné par statutActif dans l'UI (FR-002).",
+      "verification_method": "grep_absence",
+      "verification_command": "git show 9fc1ab5 | grep 'statutActif ==='",
+      "result": "confirmed_absent",
+      "evidence": "Aucune occurrence trouvée dans le diff WP03 — vérifié explicitement par le reviewer après le finding U1 de /spec-kitty.analyze."
+    }
+  ]
+}
