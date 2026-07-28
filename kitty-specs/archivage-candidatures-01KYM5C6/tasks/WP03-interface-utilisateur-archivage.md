@@ -21,6 +21,8 @@ subtasks:
 - T013
 phase: Phase 3 - User Story delivery
 assignee: ''
+agent: "claude:sonnet:frontend-freddy:implementer"
+shell_pid: "19978"
 history:
 - at: '2026-07-28T11:09:36Z'
   actor: system
@@ -359,3 +361,8 @@ archive button are **siblings** inside the `<li>`, and call
 - **Reviewer should also verify**: NFR-001 manual QA notes from T013 are
   present and specific (not just "looks fine") before marking this
   requirement's acceptance-matrix criterion as passing.
+
+## Activity Log
+
+- 2026-07-28T14:19:30Z – claude:sonnet:frontend-freddy:implementer – shell_pid=19978 – Assigned agent via action command
+- 2026-07-28T14:25:17Z – claude:sonnet:frontend-freddy:implementer – shell_pid=19978 – Ready for review: list toggle Actives/Archivées + Archiver button (sibling of Link, preventDefault/stopPropagation backstop), detail Archiver/Désarchiver button + Archivée badge (unconditional re statutActif per FR-002), responsive CSS additions. vitest 81/81 pass, tsc clean, build succeeds. T013 verified via API (dev server + curl) covering all 5 quickstart scenarios given headless env.
