@@ -18,6 +18,8 @@ subtasks:
 - T009
 phase: Phase 2 - API and integration
 assignee: ''
+agent: "claude:sonnet:reviewer-renata:reviewer"
+shell_pid: "17910"
 history:
 - at: '2026-07-28T11:09:36Z'
   actor: system
@@ -324,3 +326,10 @@ ownership tooling only; the actual directory you create is literally named
 - **Reviewer should also verify**: the new route's error-response format
   (`{ error: string }`, status codes) exactly matches the sibling `statut`
   route for consistency with the rest of the API surface.
+
+## Activity Log
+
+- 2026-07-28T12:00:41Z – claude:sonnet:node-norris:implementer – shell_pid=16661 – Assigned agent via action command
+- 2026-07-28T12:05:58Z – claude:sonnet:node-norris:implementer – shell_pid=16661 – Ready for review
+- 2026-07-28T12:07:40Z – claude:sonnet:reviewer-renata:reviewer – shell_pid=17910 – Started review via action command
+- 2026-07-28T14:18:32Z – user – shell_pid=17910 – Review passed: independently verified 81/81 vitest, clean tsc --noEmit, successful npm run build (route ƒ /api/candidatures/[id]/archive confirmed). GET /api/candidatures explicitly defaults to {archivee:false} at route level (FR-003). New [id]/archive/route.ts mirrors [id]/statut/route.ts exactly (RouteContext, JSON-parse handling, {error} shape); 400 on missing/non-boolean archivee, 404 on unknown id; archiving tested at non-terminal status ENTRETIEN_PLANIFIE. dashboard-service.ts diff (commit 7c94312) touches only compterCandidaturesActives; test proves archived candidature's entretien still counts in compterEntretiensCetteSemaine (C-003 guard). candidature-service.ts has zero diff in WP02's own commit. New route dir literally named [id]. Scope exactly the 5 owned files.
