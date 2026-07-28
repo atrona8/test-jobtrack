@@ -21,6 +21,8 @@ subtasks:
 - T005
 phase: Phase 1 - Foundations
 assignee: ''
+agent: "claude:sonnet:reviewer-renata:reviewer"
+shell_pid: "13217"
 history:
 - at: '2026-07-28T11:09:36Z'
   actor: system
@@ -312,3 +314,10 @@ succeed — do not add any status-based validation to
 - **Reviewer should also verify**: archiving does not create a
   `StatutHistorique` row — this is a common mistake when copy-adapting
   from `changerStatut`'s transactional pattern.
+
+## Activity Log
+
+- 2026-07-28T11:34:10Z – claude:sonnet:node-norris:implementer – shell_pid=12068 – Assigned agent via action command
+- 2026-07-28T11:38:26Z – claude:sonnet:node-norris:implementer – shell_pid=12068 – Ready for review
+- 2026-07-28T11:38:58Z – claude:sonnet:reviewer-renata:reviewer – shell_pid=13217 – Started review via action command
+- 2026-07-28T11:43:39Z – user – shell_pid=13217 – Moved to planned

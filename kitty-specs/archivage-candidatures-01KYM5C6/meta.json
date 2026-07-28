@@ -11,5 +11,7 @@
   "purpose_tldr": "Permettre d'archiver une candidature sans la supprimer, pour garder l'historique sans encombrer la liste active.",
   "slug": "archivage-candidatures-01KYM5C6",
   "target_branch": "feat/jobtrack-candidatures",
-  "topology": "coord"
+  "topology": "coord",
+  "vcs": "git",
+  "vcs_locked_at": "2026-07-28T11:34:05.906285+00:00"
 }
