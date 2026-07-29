@@ -1,0 +1,29 @@
+{
+  "entries": [
+    {
+      "created_at": "2026-07-29T13:40:45.950441Z",
+      "decision_id": "01KYQ1PCQYEGKMMHTWT4PDNPGM",
+      "final_answer": "C\u00f4t\u00e9 client (filtrage instantan\u00e9 sur les donn\u00e9es d\u00e9j\u00e0 charg\u00e9es par la vue courante)",
+      "input_key": "filter_execution_location",
+      "mission_id": "01KYQ1HXP8C3DA4ADMG0DQ3B2G",
+      "mission_slug": "recherche-filtre-candidatures-01KYQ1HX",
+      "opened_by": "cli",
+      "options": [
+        "C\u00f4t\u00e9 client (filtrage instantan\u00e9 sur les donn\u00e9es d\u00e9j\u00e0 charg\u00e9es)",
+        "C\u00f4t\u00e9 serveur (nouveaux param\u00e8tres de requ\u00eate API, coh\u00e9rent avec le filtre archiv\u00e9e existant)"
+      ],
+      "origin_flow": "plan",
+      "other_answer": false,
+      "question": "O\u00f9 les filtres (entreprise, statut, dates) doivent-ils s'ex\u00e9cuter : c\u00f4t\u00e9 client sur les donn\u00e9es d\u00e9j\u00e0 charg\u00e9es par la vue courante, ou c\u00f4t\u00e9 serveur via de nouveaux param\u00e8tres de requ\u00eate sur l'API existante ?",
+      "rationale": null,
+      "resolved_at": "2026-07-29T14:01:23.479547Z",
+      "resolved_by": null,
+      "slot_key": "plan.architecture.filter-execution",
+      "status": "resolved",
+      "step_id": null,
+      "summary_json": null
+    }
+  ],
+  "mission_id": "01KYQ1HXP8C3DA4ADMG0DQ3B2G",
+  "version": 1
+}
