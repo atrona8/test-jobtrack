@@ -67,10 +67,12 @@ chaque mission mergée, pas en avance sur l'implémentation)
 - Mission(s) associée(s) : archivage-candidatures-01KYM5C6
 
 ### Recherche / filtre
-- Description : filtrer les candidatures par entreprise, statut, ou plage de
-  dates.
-- Statut : 📋 planifié
-- Mission(s) associée(s) : à définir
+- Description : rechercher/filtrer les candidatures par entreprise
+  (correspondance partielle insensible à la casse), par statut
+  (multi-sélection), ou par plage de dates de candidature ; filtres
+  combinables, appliqués à l'intérieur de la vue actives/archivées existante.
+- Statut : 🚧 en cours (plan finalisé, implémentation à venir)
+- Mission(s) associée(s) : recherche-filtre-candidatures-01KYQ1HX
 
 ## Hors périmètre (confirmé)
 - Multi-utilisateur avec partage (v1 mono-utilisateur, ouverture future envisagée mais non spécifiée)
@@ -91,5 +93,5 @@ nouveaux termes apparaissent)
 
 ## Questions de nécessité/complétude posées lors de la dernière révision
 - Nécessaire pour ce projet ? Oui — confirmé par l'utilisateur.
-- Complet au vu de l'état actuel du système ? Partiel — 5 domaines sur 7 sont ✅ implémentés (candidatures-01KY7EF3, relances-candidatures-01KYHV1Q, entretiens-01KYJ0QN, tableau-de-bord-01KYJ716, archivage-candidatures-01KYM5C6, toutes mergées et vérifiées), 1 domaine reste 📋 planifié (Recherche/filtre).
-- Validé par : atrona8@gmail.com le 2026-07-28
+- Complet au vu de l'état actuel du système ? Partiel — 5 domaines sur 7 sont ✅ implémentés (candidatures-01KY7EF3, relances-candidatures-01KYHV1Q, entretiens-01KYJ0QN, tableau-de-bord-01KYJ716, archivage-candidatures-01KYM5C6, toutes mergées et vérifiées), 1 domaine 🚧 en cours (Recherche/filtre, plan finalisé), 1 domaine reste 📋 planifié (Export CSV).
+- Validé par : atrona8@gmail.com le 2026-07-29
