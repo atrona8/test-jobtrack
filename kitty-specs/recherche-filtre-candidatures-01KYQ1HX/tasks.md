@@ -29,12 +29,12 @@
 - **Priority**: P1 (bloquant pour WP02)
 - **Independent test**: des appels directs à `filtrerCandidatures()` avec des tableaux construits à la main (entreprises variées, statuts variés, dates variées y compris absentes) retournent le bon sous-ensemble dans chaque cas, sans toucher à l'UI.
 - **Included subtasks**:
-  - [ ] T001 `FiltresCandidature` interface + squelette de `filtrerCandidatures`
-  - [ ] T002 Filtre entreprise (FR-001)
-  - [ ] T003 Filtre statut multi-sélection (FR-002)
-  - [ ] T004 Filtre plage de dates (FR-003)
-  - [ ] T005 Combinaison ET + identité si aucun filtre (FR-004, FR-006)
-  - [ ] T006 Tests unitaires (FR-001 à FR-004, FR-006, edge cases)
+  - [x] T001 `FiltresCandidature` interface + squelette de `filtrerCandidatures`
+  - [x] T002 Filtre entreprise (FR-001)
+  - [x] T003 Filtre statut multi-sélection (FR-002)
+  - [x] T004 Filtre plage de dates (FR-003)
+  - [x] T005 Combinaison ET + identité si aucun filtre (FR-004, FR-006)
+  - [x] T006 Tests unitaires (FR-001 à FR-004, FR-006, edge cases)
 - **Dependencies**: none
 - **Estimated prompt size**: ~380 lines
 
