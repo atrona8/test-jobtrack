@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "mission_slug": "recherche-filtre-candidatures-01KYQ1HX",
+  "mission_id": "01KYQ1HXP8C3DA4ADMG0DQ3B2G",
+  "mission_branch": "kitty/mission-recherche-filtre-candidatures-01KYQ1HX",
+  "target_branch": "feat/jobtrack-candidatures",
+  "lanes": [
+    {
+      "lane_id": "lane-a",
+      "wp_ids": [
+        "WP01"
+      ],
+      "write_scope": [
+        "src/lib/candidature-filters.ts",
+        "tests/unit/candidature-filters.test.ts"
+      ],
+      "predicted_surfaces": [
+        "api",
+        "dashboard",
+        "workspace"
+      ],
+      "depends_on_lanes": [],
+      "parallel_group": 0
+    },
+    {
+      "lane_id": "lane-b",
+      "wp_ids": [
+        "WP02"
+      ],
+      "write_scope": [
+        "src/app/candidatures/candidatures.module.css",
+        "src/app/candidatures/page.tsx"
+      ],
+      "predicted_surfaces": [
+        "api",
+        "app-shell",
+        "artifact-rendering",
+        "legacy-cleanup",
+        "tracker-integration",
+        "workspace"
+      ],
+      "depends_on_lanes": [
+        "lane-a"
+      ],
+      "parallel_group": 1
+    }
+  ],
+  "computed_at": "2026-07-30T11:26:19.348132+00:00",
+  "computed_from": "dependency_graph+ownership",
+  "planning_artifact_wps": []
+}
