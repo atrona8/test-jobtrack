@@ -2,6 +2,12 @@
 
 ## Flux internes propres à cette mission
 
+![Séquences — entretiens-01KYJ0QN](assets/sequence.svg)
+
+Diagramme généré via le skill `/illustre`. Source régénérable : `kitty-specs/entretiens-01KYJ0QN/docs/assets/sequence.excalidraw`.
+
+#### Repli Mermaid (si le rendu de l'image ci-dessus est indisponible)
+
 ```mermaid
 sequenceDiagram
     actor Chercheur

@@ -8,6 +8,7 @@ const LIENS = [
   { href: "/", label: "Tableau de bord" },
   { href: "/candidatures", label: "Mes candidatures" },
   { href: "/entretiens", label: "Entretiens à venir" },
+  { href: "/documentation", label: "Documentation" },
 ];
 
 // Global navigation: without it, `/` has no outgoing link and `/entretiens`

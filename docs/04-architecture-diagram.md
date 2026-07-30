@@ -1,7 +1,7 @@
 # Diagramme d'architecture globale
 
 > Statut de complétude : voir `06-docs-status.md`. Notation C4 "Conteneur"
-> (niveau 2), supportée nativement par Mermaid (`C4Container`).
+> (niveau 2).
 >
 > Stack choisie et implémentée par la mission candidatures-01KY7EF3 (mergée) :
 > application Next.js unique (App Router, TypeScript) servant à la fois l'IHM
@@ -9,6 +9,17 @@
 > déployable — cohérent avec la contrainte de déploiement simple du PRD.
 
 ## Vue d'ensemble (synthèse de toutes les missions mergées)
+
+![Architecture globale — JobTrack](assets/architecture-diagram.svg)
+
+Diagramme généré via le skill `fireworks-tech-graph` (style 1 · Flat Icon),
+conformément à `.docmeta/diagram-style-routing.md` (ce skill est réservé au
+diagramme d'architecture globale ; les autres diagrammes du projet utilisent
+`/illustre`). Régénérable à partir de `docs/assets/architecture-diagram.json`
+(entrée `generate-from-template.py architecture`) si le diagramme doit être
+mis à jour après une prochaine mission.
+
+### Repli Mermaid (si le rendu de l'image ci-dessus est indisponible)
 
 ```mermaid
 C4Container

@@ -7,6 +7,13 @@
 
 ## Vue d'ensemble (tous domaines confondus)
 
+![Cas d'utilisation — synthèse globale](assets/use-case-diagram.svg)
+
+Diagramme généré via le skill `/illustre`. Source régénérable :
+`docs/assets/use-case-diagram.excalidraw`.
+
+### Repli Mermaid (si le rendu de l'image ci-dessus est indisponible)
+
 ```mermaid
 flowchart LR
     Chercheur([Chercheur d'emploi])

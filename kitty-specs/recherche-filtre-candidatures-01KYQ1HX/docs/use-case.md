@@ -2,6 +2,12 @@
 
 ## Cas d'usage propres à cette mission
 
+![Cas d'usage — recherche-filtre-candidatures-01KYQ1HX](assets/use-case.svg)
+
+Diagramme généré via le skill `/illustre`. Source régénérable : `kitty-specs/recherche-filtre-candidatures-01KYQ1HX/docs/assets/use-case.excalidraw`.
+
+#### Repli Mermaid (si le rendu de l'image ci-dessus est indisponible)
+
 ```mermaid
 flowchart LR
     Chercheur([Chercheur d'emploi])

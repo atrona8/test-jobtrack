@@ -1,8 +1,9 @@
 # Instructions projet — JobTrack
 
 Ce projet suit une méthodologie de documentation continue décrite dans
-`.docmeta/00-METHODOLOGIE.md`. Lis ce fichier si ce n'est pas déjà fait dans
-cette session.
+`docs/00-README-onboarding.md`. Les réglages de comportement (quel outil de
+diagramme utiliser, forme des docs de mission, logique des mises à jour) sont
+dans `.docmeta/` — à consulter/éditer si le comportement doit être ajusté.
 
 Ce projet dispose aussi d'un skill `spec-kitty-docs-maintain` (dans
 `.claude/skills/`) qui se déclenche automatiquement après `/spec-kitty.plan` et

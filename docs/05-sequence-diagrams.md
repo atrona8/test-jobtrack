@@ -11,6 +11,13 @@
 
 ## Flux : Ajouter rapidement une candidature puis faire évoluer son statut
 
+![Flux : ajouter rapidement une candidature puis faire évoluer son statut](assets/sequence-flow1-candidature.svg)
+
+Diagramme généré via le skill `/illustre`. Source régénérable :
+`docs/assets/sequence-flow1-candidature.excalidraw`.
+
+#### Repli Mermaid (si le rendu de l'image ci-dessus est indisponible)
+
 ```mermaid
 sequenceDiagram
     actor Chercheur
@@ -47,6 +54,13 @@ sequenceDiagram
 > placeholder IHM/API/DB générique par l'architecture réellement implémentée
 > et vérifiée (Client Component → route API → service d'agrégation). Diagramme
 > confirmé conforme au code produit — aucun écart détecté lors de la review.
+
+![Flux : consulter «qu'est-ce que je dois faire aujourd'hui»](assets/sequence-flow2-tableau-de-bord.svg)
+
+Diagramme généré via le skill `/illustre`. Source régénérable :
+`docs/assets/sequence-flow2-tableau-de-bord.excalidraw`.
+
+#### Repli Mermaid (si le rendu de l'image ci-dessus est indisponible)
 
 ```mermaid
 sequenceDiagram

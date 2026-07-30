@@ -21,7 +21,8 @@ d'écrire `/spec-kitty.plan` de la mission courante (pas de nouveau chat) :
 5. Propose les mises à jour anticipées des documents globaux concernés dans
    `docs/` (02, 04, 05 selon ce que cette mission introduit).
 6. Pour chaque fichier local ET chaque document global touché, pose les deux
-   questions de nécessité et de complétude (voir `.docmeta/00-METHODOLOGIE.md`)
+   questions de nécessité et de complétude (principe expliqué dans
+   `docs/00-README-onboarding.md`)
    avant de finaliser.
 7. Consigne les réponses et une entrée de journal dans `docs/06-docs-status.md`
    (tableau de statut + section "Journal des mises à jour" en bas du fichier).

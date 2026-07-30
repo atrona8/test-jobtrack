@@ -1,0 +1,183 @@
+{
+ "type": "excalidraw",
+ "version": 2,
+ "source": "excalidraw-skill",
+ "elements": [
+  {
+   "type": "text",
+   "id": "title",
+   "x": 0,
+   "y": -60,
+   "width": 1200,
+   "height": 36,
+   "text": "Cas d'usage \u2014 mission relances-candidatures-01KYHV1Q",
+   "fontSize": 24,
+   "fontFamily": 5,
+   "textAlign": "left",
+   "verticalAlign": "middle",
+   "strokeColor": "#0F172A",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 100,
+   "seed": 1001,
+   "version": 1,
+   "isDeleted": false,
+   "groupIds": [],
+   "boundElements": null,
+   "link": null
+  },
+  {
+   "type": "ellipse",
+   "id": "uc4",
+   "x": 380,
+   "y": 0,
+   "width": 460,
+   "height": 110,
+   "strokeColor": "#0E7490",
+   "backgroundColor": "#06B6D4",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "seed": 1002,
+   "version": 1,
+   "isDeleted": false,
+   "groupIds": [],
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "uc4-text"
+    }
+   ],
+   "link": null
+  },
+  {
+   "type": "text",
+   "id": "uc4-text",
+   "x": 380,
+   "y": 0,
+   "width": 460,
+   "height": 110,
+   "text": "Voir les candidatures \u00e0 relancer",
+   "fontSize": 17,
+   "fontFamily": 5,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#374151",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 100,
+   "seed": 1003,
+   "version": 1,
+   "isDeleted": false,
+   "groupIds": [],
+   "boundElements": null,
+   "containerId": "uc4",
+   "link": null
+  },
+  {
+   "type": "ellipse",
+   "id": "chercheur",
+   "x": 40,
+   "y": 0.0,
+   "width": 220,
+   "height": 90,
+   "strokeColor": "#0052D6",
+   "backgroundColor": "#CCE0FF",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "seed": 1004,
+   "version": 1,
+   "isDeleted": false,
+   "groupIds": [],
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "chercheur-text"
+    }
+   ],
+   "link": null
+  },
+  {
+   "type": "text",
+   "id": "chercheur-text",
+   "x": 40,
+   "y": 0.0,
+   "width": 220,
+   "height": 90,
+   "text": "Chercheur\nd'emploi",
+   "fontSize": 18,
+   "fontFamily": 5,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#374151",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 100,
+   "seed": 1005,
+   "version": 1,
+   "isDeleted": false,
+   "groupIds": [],
+   "boundElements": null,
+   "containerId": "chercheur",
+   "link": null
+  },
+  {
+   "type": "arrow",
+   "id": "a-uc4",
+   "x": 260,
+   "y": 55.0,
+   "width": 120,
+   "height": 0.0,
+   "points": [
+    [
+     0,
+     0.0
+    ],
+    [
+     120,
+     0.0
+    ]
+   ],
+   "strokeColor": "#0E7490",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "seed": 1006,
+   "version": 1,
+   "isDeleted": false,
+   "groupIds": [],
+   "startBinding": {
+    "elementId": "chercheur",
+    "focus": 0,
+    "gap": 8
+   },
+   "endBinding": {
+    "elementId": "uc4",
+    "focus": 0,
+    "gap": 8
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow",
+   "link": null
+  }
+ ],
+ "appState": {
+  "viewBackgroundColor": "#FFFFFF",
+  "gridSize": null
+ },
+ "files": {}
+}
