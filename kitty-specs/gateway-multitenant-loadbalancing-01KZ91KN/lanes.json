@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "mission_slug": "gateway-multitenant-loadbalancing-01KZ91KN",
+  "mission_id": "01KZ91KNDZV5122QHD5S6982DX",
+  "mission_branch": "kitty/mission-gateway-multitenant-loadbalancing-01KZ91KN",
+  "target_branch": "feat/jobtrack-candidatures",
+  "lanes": [
+    {
+      "lane_id": "lane-a",
+      "wp_ids": [
+        "WP01"
+      ],
+      "write_scope": [
+        ".env.example",
+        "prisma/migrations/**",
+        "prisma/schema.prisma",
+        "scripts/migrate-sqlite-to-postgres.ts"
+      ],
+      "predicted_surfaces": [
+        "api",
+        "dashboard",
+        "workspace"
+      ],
+      "depends_on_lanes": [],
+      "parallel_group": 0
+    },
+    {
+      "lane_id": "lane-b",
+      "wp_ids": [
+        "WP02"
+      ],
+      "write_scope": [
+        "src/app/api/auth/login/route.ts",
+        "src/app/api/auth/logout/route.ts",
+        "src/app/api/auth/register/route.ts",
+        "src/lib/auth.ts",
+        "tests/unit/auth.test.ts"
+      ],
+      "predicted_surfaces": [
+        "api",
+        "dashboard",
+        "workspace"
+      ],
+      "depends_on_lanes": [
+        "lane-a"
+      ],
+      "parallel_group": 1
+    },
+    {
+      "lane_id": "lane-c",
+      "wp_ids": [
+        "WP03"
+      ],
+      "write_scope": [
+        "src/app/_components/NavBar.tsx",
+        "src/app/connexion/connexion.module.css",
+        "src/app/connexion/page.tsx",
+        "src/app/inscription/inscription.module.css",
+        "src/app/inscription/page.tsx"
+      ],
+      "predicted_surfaces": [
+        "api",
+        "app-shell",
+        "workspace"
+      ],
+      "depends_on_lanes": [
+        "lane-b"
+      ],
+      "parallel_group": 2
+    },
+    {
+      "lane_id": "lane-d",
+      "wp_ids": [
+        "WP04"
+      ],
+      "write_scope": [
+        "src/app/api/candidatures/**",
+        "src/app/api/entretiens/**",
+        "src/app/api/tableau-de-bord/route.ts",
+        "src/lib/candidature-service.ts",
+        "src/lib/dashboard-service.ts",
+        "tests/unit/isolation-multitenant.test.ts"
+      ],
+      "predicted_surfaces": [
+        "api",
+        "dashboard",
+        "workspace"
+      ],
+      "depends_on_lanes": [
+        "lane-a",
+        "lane-b"
+      ],
+      "parallel_group": 2
+    },
+    {
+      "lane_id": "lane-e",
+      "wp_ids": [
+        "WP05"
+      ],
+      "write_scope": [
+        "gateway/auth-check.ts",
+        "gateway/config.ts",
+        "gateway/rate-limiter.ts",
+        "gateway/server.ts",
+        "tests/unit/gateway/auth-check.test.ts",
+        "tests/unit/gateway/rate-limiter.test.ts"
+      ],
+      "predicted_surfaces": [
+        "api",
+        "tracker-integration",
+        "workspace"
+      ],
+      "depends_on_lanes": [
+        "lane-b"
+      ],
+      "parallel_group": 2
+    },
+    {
+      "lane_id": "lane-f",
+      "wp_ids": [
+        "WP06"
+      ],
+      "write_scope": [
+        "Dockerfile",
+        "docker-compose.yml",
+        "gateway/load-balancer.ts",
+        "src/app/api/health/route.ts",
+        "tests/unit/gateway/load-balancer.test.ts"
+      ],
+      "predicted_surfaces": [
+        "api",
+        "workspace"
+      ],
+      "depends_on_lanes": [
+        "lane-a",
+        "lane-c",
+        "lane-d",
+        "lane-e"
+      ],
+      "parallel_group": 3
+    }
+  ],
+  "computed_at": "2026-08-05T13:50:37.210479+00:00",
+  "computed_from": "dependency_graph+ownership",
+  "planning_artifact_wps": []
+}
