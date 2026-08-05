@@ -3,6 +3,7 @@ work_package_id: WP01
 title: Fondation — migration du stockage vers PostgreSQL
 dependencies: []
 requirement_refs:
+- C-002
 - FR-013
 - FR-014
 tracker_refs: []
@@ -17,7 +18,11 @@ subtasks:
 - T005
 phase: Phase 1 - Fondation
 assignee: ''
-agent: "claude"
+agent: claude
+history:
+- at: '2026-08-05T13:45:00Z'
+  actor: system
+  action: Prompt generated via /spec-kitty.tasks
 agent_profile: node-norris
 authoritative_surface: prisma/
 create_intent:
@@ -25,18 +30,14 @@ create_intent:
 - prisma/migrations/
 - scripts/migrate-sqlite-to-postgres.ts
 - .env.example
+execution_mode: code_change
 owned_files:
 - prisma/schema.prisma
 - prisma/migrations/**
 - scripts/migrate-sqlite-to-postgres.ts
 - .env.example
-execution_mode: code_change
 role: implementer
 tags: []
-history:
-- at: '2026-08-05T13:45:00Z'
-  actor: system
-  action: Prompt generated via /spec-kitty.tasks
 ---
 
 # Work Package Prompt: WP01 – Fondation : migration du stockage vers PostgreSQL
