@@ -5,9 +5,10 @@ dependencies:
 - WP01
 - WP02
 requirement_refs:
+- C-002
+- C-003
 - FR-003
 - FR-004
-- C-003
 tracker_refs: []
 planning_base_branch: feat/jobtrack-candidatures
 merge_target_branch: feat/jobtrack-candidatures
@@ -20,11 +21,16 @@ subtasks:
 - T019
 phase: Phase 2 - Isolation des données
 assignee: ''
-agent: "claude"
+agent: claude
+history:
+- at: '2026-08-05T13:45:00Z'
+  actor: system
+  action: Prompt generated via /spec-kitty.tasks
 agent_profile: node-norris
 authoritative_surface: src/lib/candidature-service.ts
 create_intent:
 - tests/unit/isolation-multitenant.test.ts
+execution_mode: code_change
 owned_files:
 - src/lib/candidature-service.ts
 - src/lib/dashboard-service.ts
@@ -32,13 +38,8 @@ owned_files:
 - src/app/api/entretiens/**
 - src/app/api/tableau-de-bord/route.ts
 - tests/unit/isolation-multitenant.test.ts
-execution_mode: code_change
 role: implementer
 tags: []
-history:
-- at: '2026-08-05T13:45:00Z'
-  actor: system
-  action: Prompt generated via /spec-kitty.tasks
 ---
 
 # Work Package Prompt: WP04 – Isolation multi-tenant des données existantes
