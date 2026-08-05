@@ -7,11 +7,11 @@
 
 | ID | Description | WP | Parallel |
 |---|---|---|---|
-| T001 | Basculer `prisma/schema.prisma` vers `postgresql` + modèles `Utilisateur`/`Session` + `Candidature.utilisateurId` | WP01 | |
-| T002 | Générer la migration Prisma | WP01 | |
-| T003 | Script de migration des données existantes (compte de migration) | WP01 | |
-| T004 | Config d'environnement Postgres (`.env.example`, `DATABASE_URL`) | WP01 | [P] |
-| T005 | Vérification manuelle : aucune perte de donnée post-migration (quickstart Scénario 7) | WP01 | |
+| T001 | Basculer `prisma/schema.prisma` vers `postgresql` + modèles `Utilisateur`/`Session` + `Candidature.utilisateurId` | WP01 | | [D] |
+| T002 | Générer la migration Prisma | WP01 | | [D] |
+| T003 | Script de migration des données existantes (compte de migration) | WP01 | | [D] |
+| T004 | Config d'environnement Postgres (`.env.example`, `DATABASE_URL`) | WP01 | [D] |
+| T005 | Vérification manuelle : aucune perte de donnée post-migration (quickstart Scénario 7) | WP01 | | [D] |
 | T006 | `src/lib/auth.ts` — hachage, création de compte, vérification, sessions | WP02 | |
 | T007 | Route `POST /api/auth/register` | WP02 | |
 | T008 | Route `POST /api/auth/login` | WP02 | |
