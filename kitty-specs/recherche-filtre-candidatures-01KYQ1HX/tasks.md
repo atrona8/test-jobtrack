@@ -44,12 +44,12 @@
 - **Priority**: P1
 - **Independent test**: en suivant `quickstart.md` (scénarios 1 à 6), chaque filtre — seul et combiné — restreint la liste au bon sous-ensemble, "Réinitialiser les filtres" restaure la vue complète, le toggle actives/archivées reste indépendant des filtres, et l'état vide filtré est visuellement distinct de l'état vide "aucune candidature".
 - **Included subtasks**:
-  - [ ] T007 [P] `dateCandidature` dans `CandidatureListItem`
-  - [ ] T008 État des filtres, indépendant du toggle (FR-005)
-  - [ ] T009 Contrôles UI (recherche, statuts, dates)
-  - [ ] T010 Application du filtre + réinitialisation (FR-006, FR-008)
-  - [ ] T011 État vide filtré dédié (FR-007)
-  - [ ] T012 [P] Styles responsives (NFR-001)
+  - [x] T007 [P] `dateCandidature` dans `CandidatureListItem`
+  - [x] T008 État des filtres, indépendant du toggle (FR-005)
+  - [x] T009 Contrôles UI (recherche, statuts, dates)
+  - [x] T010 Application du filtre + réinitialisation (FR-006, FR-008)
+  - [x] T011 État vide filtré dédié (FR-007)
+  - [x] T012 [P] Styles responsives (NFR-001)
 - **Dependencies**: WP01
 - **Estimated prompt size**: ~450 lines
 
