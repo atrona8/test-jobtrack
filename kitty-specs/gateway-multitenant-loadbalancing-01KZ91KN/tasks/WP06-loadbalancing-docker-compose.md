@@ -7,6 +7,7 @@ dependencies:
 - WP04
 - WP05
 requirement_refs:
+- C-001
 - FR-009
 - FR-010
 - FR-011
@@ -27,7 +28,11 @@ subtasks:
 - T031
 phase: Phase 3 - Haute disponibilité
 assignee: ''
-agent: "claude"
+agent: claude
+history:
+- at: '2026-08-05T13:45:00Z'
+  actor: system
+  action: Prompt generated via /spec-kitty.tasks
 agent_profile: node-norris
 authoritative_surface: gateway/load-balancer.ts
 create_intent:
@@ -36,19 +41,15 @@ create_intent:
 - Dockerfile
 - docker-compose.yml
 - tests/unit/gateway/load-balancer.test.ts
+execution_mode: code_change
 owned_files:
 - gateway/load-balancer.ts
 - src/app/api/health/route.ts
 - Dockerfile
 - docker-compose.yml
 - tests/unit/gateway/load-balancer.test.ts
-execution_mode: code_change
 role: implementer
 tags: []
-history:
-- at: '2026-08-05T13:45:00Z'
-  actor: system
-  action: Prompt generated via /spec-kitty.tasks
 ---
 
 # Work Package Prompt: WP06 – Répartition de charge, haute disponibilité et simulation docker-compose
