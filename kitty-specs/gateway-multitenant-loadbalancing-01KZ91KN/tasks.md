@@ -21,11 +21,11 @@
 | T012 | Page de connexion | WP03 | | [D] |
 | T013 | Lien déconnexion + état connecté dans la NavBar existante | WP03 | | [D] |
 | T014 | Styles CSS des pages auth | WP03 | [D] |
-| T015 | Scoper `candidature-service.ts` par `utilisateurId` | WP04 | |
-| T016 | Scoper `dashboard-service.ts` par `utilisateurId` | WP04 | |
-| T017 | Mettre à jour les routes API candidatures/entretiens pour lire l'en-tête `X-Utilisateur-Id` | WP04 | |
-| T018 | Audit du contrat de scoping (data-model.md) sur chaque fonction modifiée | WP04 | |
-| T019 | Tests unitaires d'isolation multi-tenant (SC-001) | WP04 | [P] |
+| T015 | Scoper `candidature-service.ts` par `utilisateurId` | WP04 | | [D] |
+| T016 | Scoper `dashboard-service.ts` par `utilisateurId` | WP04 | | [D] |
+| T017 | Mettre à jour les routes API candidatures/entretiens pour lire l'en-tête `X-Utilisateur-Id` | WP04 | | [D] |
+| T018 | Audit du contrat de scoping (data-model.md) sur chaque fonction modifiée | WP04 | | [D] |
+| T019 | Tests unitaires d'isolation multi-tenant (SC-001) | WP04 | [D] |
 | T020 | `gateway/config.ts` | WP05 | [D] |
 | T021 | `gateway/auth-check.ts` | WP05 | | [D] |
 | T022 | `gateway/rate-limiter.ts` | WP05 | [D] |
