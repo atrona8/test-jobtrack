@@ -4,7 +4,7 @@ artifact_type: spec-kitty.analysis-report
 command: /spec-kitty.analyze
 mission_slug: gateway-multitenant-loadbalancing-01KZ91KN
 mission_id: 01KZ91KNDZV5122QHD5S6982DX
-generated_at: '2026-08-05T14:53:22.430186+00:00'
+generated_at: '2026-08-05T15:10:31.398194+00:00'
 analyzer_agent: unknown
 input_artifacts:
   spec.md:
@@ -15,16 +15,16 @@ input_artifacts:
     sha256: f832e59f39dbbd36d26b09da4aaaf43418f2ad4b8a656894c21258db5572de22
   tasks.md:
     path: /Users/xaamga/Documents/omar_sylla_work/tests/test_speckit/test-jobtrack/kitty-specs/gateway-multitenant-loadbalancing-01KZ91KN/tasks.md
-    sha256: 3cb62b59f04b601ff72182635ec551b0e6881842ca0b54efe20c2851c7cb04bd
+    sha256: e459e31d216868429fa338837b1a980f539adc8c9a4dff6b3394b3ce209d0023
   charter:
     path: /Users/xaamga/Documents/omar_sylla_work/tests/test_speckit/test-jobtrack/.kittify/charter/charter.md
     sha256: d420654aa0575aed4cb247052bd1f87244a7e621db9c538225474ff757974842
 verdict: ready
 issue_counts:
-  low: 0
   high: 0
   critical: 0
   medium: 0
+  low: 0
   info: 0
 findings: []
 ---
