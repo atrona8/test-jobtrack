@@ -21,6 +21,8 @@ subtasks:
 - T006
 phase: Phase 1 - Domain logic
 assignee: ''
+agent: "claude:sonnet:reviewer-renata:reviewer"
+shell_pid: "10878"
 history:
 - at: '2026-07-30T11:17:29Z'
   actor: system
@@ -353,3 +355,7 @@ Success means:
 > **CRITICAL**: Activity log entries MUST be in chronological order (oldest first, newest last).
 
 - 2026-07-30T11:17:29Z – system – Prompt created.
+- 2026-07-30T12:01:51Z – claude:sonnet:node-norris:implementer – shell_pid=9851 – Assigned agent via action command
+- 2026-07-30T12:05:01Z – claude:sonnet:node-norris:implementer – shell_pid=9851 – Ready for review
+- 2026-07-30T12:05:52Z – claude:sonnet:reviewer-renata:reviewer – shell_pid=10878 – Started review via action command
+- 2026-07-30T12:08:35Z – user – shell_pid=10878 – Verified: filtrerCandidatures<T> and FiltresCandidature/CandidatureFiltrable match data-model.md exactly. All 3 criteria (entreprise substring/case-insensitive with trim, statut union, date range inclusive with null-exclusion) implemented via single .filter with AND combination; no mutation (only filter/includes/toLowerCase/trim used). 14/14 new tests pass, 95/95 full suite pass, tsc --noEmit clean. Only src/lib/candidature-filters.ts and tests/unit/candidature-filters.test.ts touched; no prisma/schema.prisma or package.json changes. Confirmed real tests (not synthetic) for: union-vs-intersection multi-status (distinct fixtures per status), whitespace-only search (explicit '   ' case), inverted date range (explicit not.toThrow + empty array assertion), and no-mutation (deep-copy comparison before/after). No Prisma import found. Anti-pattern checklist: PASS on all items; dead-code item is N/A at this phase since WP02 (which imports this function) is a separate not-yet-done dependent WP by design.

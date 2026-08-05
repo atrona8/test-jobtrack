@@ -11,5 +11,7 @@
   "purpose_tldr": "Retrouver rapidement une candidature par entreprise, statut ou plage de dates.",
   "slug": "recherche-filtre-candidatures-01KYQ1HX",
   "target_branch": "feat/jobtrack-candidatures",
-  "topology": "coord"
+  "topology": "coord",
+  "vcs": "git",
+  "vcs_locked_at": "2026-07-30T12:01:46.009260+00:00"
 }
