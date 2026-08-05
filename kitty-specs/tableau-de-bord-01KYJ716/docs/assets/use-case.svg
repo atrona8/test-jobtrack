@@ -6,23 +6,27 @@
 <ellipse cx="610.0" cy="195.0" rx="230.0" ry="55.0" fill="#06B6D4" stroke="#0E7490" stroke-width="2"/>
 <ellipse cx="610.0" cy="335.0" rx="230.0" ry="55.0" fill="#06B6D4" stroke="#0E7490" stroke-width="2"/>
 <ellipse cx="610.0" cy="475.0" rx="230.0" ry="55.0" fill="#06B6D4" stroke="#0E7490" stroke-width="2"/>
-<ellipse cx="150.0" cy="255.0" rx="110.0" ry="45.0" fill="#CCE0FF" stroke="#0052D6" stroke-width="2"/>
+<ellipse cx="226.0" cy="228.92000000000002" rx="18.0" ry="18.0" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+<polyline points="226,246.92000000000002 226,290.92" fill="none" stroke="#334155" stroke-width="2"/>
+<polyline points="192,275.0 226,253.0 260,255.0" fill="none" stroke="#334155" stroke-width="2"/>
+<polyline points="226,290.92 198.8,328.92" fill="none" stroke="#334155" stroke-width="2"/>
+<polyline points="226,290.92 253.2,328.92" fill="none" stroke="#334155" stroke-width="2"/>
 <polyline points="260,265.0 380,55.0" fill="none" stroke="#0E7490" stroke-width="2"/><polygon points="380,55.0 379.5788112204646,76.99596781257858 361.26346203415795,66.53005399183192" fill="#0E7490" stroke="#0E7490" stroke-width="1"/>
 <polyline points="260,265.0 380,195.0" fill="none" stroke="#0E7490" stroke-width="2"/><polygon points="380,195.0 368.63768941491605,213.83873398527857 358.0086693517628,195.61755673415874" fill="#0E7490" stroke="#0E7490" stroke-width="1"/>
 <polyline points="260,265.0 380,335.0" fill="none" stroke="#0E7490" stroke-width="2"/><polygon points="380,335.0 358.0086693517628,334.3824432658413 368.63768941491605,316.16126601472143" fill="#0E7490" stroke="#0E7490" stroke-width="1"/>
 <polyline points="260,265.0 380,475.0" fill="none" stroke="#0E7490" stroke-width="2"/><polygon points="380,475.0 361.26346203415795,463.46994600816805 379.5788112204646,453.0040321874214" fill="#0E7490" stroke="#0E7490" stroke-width="1"/>
 <polyline points="840,55.0 870,55.0 870,335.0 840,335.0" fill="none" stroke="#CC6E00" stroke-width="2" stroke-dasharray="8,6"/><polygon points="840,335.0 859.3068163615882,324.4526381507075 859.3068163615882,345.5473618492925" fill="#CC6E00" stroke="#CC6E00" stroke-width="1"/>
 <polyline points="840,55.0 920,55.0 920,475.0 840,475.0" fill="none" stroke="#CC6E00" stroke-width="2" stroke-dasharray="8,6"/><polygon points="840,475.0 859.3068163615882,464.4526381507075 859.3068163615882,485.5473618492925" fill="#CC6E00" stroke="#CC6E00" stroke-width="1"/>
-<text x="0" y="-36.6" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#0F172A" text-anchor="start">Cas d&#x27;usage — mission tableau-de-bord-01KYJ716</text>
-<text x="610.0" y="58.825" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#374151" text-anchor="middle">Consulter le tableau de bord</text>
-<text x="610.0" y="198.825" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#374151" text-anchor="middle">Consulter la vue Aujourd&#x27;hui</text>
-<text x="610.0" y="328.2" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#374151" text-anchor="middle">Voir les candidatures à relancer</text>
-<text x="610.0" y="349.45" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#374151" text-anchor="middle">(autre mission)</text>
-<text x="610.0" y="468.2" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#374151" text-anchor="middle">Consulter les entretiens à venir</text>
-<text x="610.0" y="489.45" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#374151" text-anchor="middle">(autre mission)</text>
-<text x="150.0" y="247.8" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#374151" text-anchor="middle">Chercheur</text>
-<text x="150.0" y="270.3" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#374151" text-anchor="middle">d&#x27;emploi</text>
-<text x="885.0" y="186.375" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#334155" text-anchor="middle">include</text>
-<text x="935.0" y="256.375" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#334155" text-anchor="middle">include</text>
+<text x="0" y="-36.6" font-family="Excalifont, Virgil, Cascadia Code, Menlo, sans-serif" font-size="24" font-weight="400" fill="#0F172A" text-anchor="start">Cas d&#x27;usage — mission tableau-de-bord-01KYJ716</text>
+<text x="610.0" y="58.825" font-family="Excalifont, Virgil, Cascadia Code, Menlo, sans-serif" font-size="17" font-weight="400" fill="#374151" text-anchor="middle">Consulter le tableau de bord</text>
+<text x="610.0" y="198.825" font-family="Excalifont, Virgil, Cascadia Code, Menlo, sans-serif" font-size="17" font-weight="400" fill="#374151" text-anchor="middle">Consulter la vue Aujourd&#x27;hui</text>
+<text x="610.0" y="328.2" font-family="Excalifont, Virgil, Cascadia Code, Menlo, sans-serif" font-size="17" font-weight="400" fill="#374151" text-anchor="middle">Voir les candidatures à relancer</text>
+<text x="610.0" y="349.45" font-family="Excalifont, Virgil, Cascadia Code, Menlo, sans-serif" font-size="17" font-weight="400" fill="#374151" text-anchor="middle">(autre mission)</text>
+<text x="610.0" y="468.2" font-family="Excalifont, Virgil, Cascadia Code, Menlo, sans-serif" font-size="17" font-weight="400" fill="#374151" text-anchor="middle">Consulter les entretiens à venir</text>
+<text x="610.0" y="489.45" font-family="Excalifont, Virgil, Cascadia Code, Menlo, sans-serif" font-size="17" font-weight="400" fill="#374151" text-anchor="middle">(autre mission)</text>
+<text x="226.0" y="353.12" font-family="Excalifont, Virgil, Cascadia Code, Menlo, sans-serif" font-size="18" font-weight="400" fill="#374151" text-anchor="middle">Chercheur</text>
+<text x="226.0" y="375.62" font-family="Excalifont, Virgil, Cascadia Code, Menlo, sans-serif" font-size="18" font-weight="400" fill="#374151" text-anchor="middle">d&#x27;emploi</text>
+<text x="885.0" y="186.375" font-family="Excalifont, Virgil, Cascadia Code, Menlo, sans-serif" font-size="15" font-weight="400" fill="#334155" text-anchor="middle">include</text>
+<text x="935.0" y="256.375" font-family="Excalifont, Virgil, Cascadia Code, Menlo, sans-serif" font-size="15" font-weight="400" fill="#334155" text-anchor="middle">include</text>
 </g>
 </svg>

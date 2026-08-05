@@ -5,18 +5,22 @@
 <ellipse cx="610.0" cy="55.0" rx="230.0" ry="55.0" fill="#06B6D4" stroke="#0E7490" stroke-width="2"/>
 <ellipse cx="610.0" cy="195.0" rx="230.0" ry="55.0" fill="#06B6D4" stroke="#0E7490" stroke-width="2"/>
 <ellipse cx="610.0" cy="335.0" rx="230.0" ry="55.0" fill="#06B6D4" stroke="#0E7490" stroke-width="2"/>
-<ellipse cx="150.0" cy="185.0" rx="110.0" ry="45.0" fill="#CCE0FF" stroke="#0052D6" stroke-width="2"/>
+<ellipse cx="226.0" cy="158.92000000000002" rx="18.0" ry="18.0" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+<polyline points="226,176.92000000000002 226,220.92000000000002" fill="none" stroke="#334155" stroke-width="2"/>
+<polyline points="192,205.0 226,183.0 260,185.0" fill="none" stroke="#334155" stroke-width="2"/>
+<polyline points="226,220.92000000000002 198.8,258.92" fill="none" stroke="#334155" stroke-width="2"/>
+<polyline points="226,220.92000000000002 253.2,258.92" fill="none" stroke="#334155" stroke-width="2"/>
 <polyline points="260,195.0 380,55.0" fill="none" stroke="#0E7490" stroke-width="2"/><polygon points="380,55.0 375.443444584591,76.52295989742831 359.4271363413687,62.79469568895205" fill="#0E7490" stroke="#0E7490" stroke-width="1"/>
 <polyline points="260,195.0 380,195.0" fill="none" stroke="#0E7490" stroke-width="2"/><polygon points="380,195.0 360.6931836384118,205.54736184929246 360.6931836384118,184.45263815070754" fill="#0E7490" stroke="#0E7490" stroke-width="1"/>
 <polyline points="260,195.0 380,335.0" fill="none" stroke="#0E7490" stroke-width="2"/><polygon points="380,335.0 359.4271363413687,327.20530431104794 375.443444584591,313.4770401025717" fill="#0E7490" stroke="#0E7490" stroke-width="1"/>
 <polyline points="610.0,250.0 610.0,280.0" fill="none" stroke="#CC6E00" stroke-width="2" stroke-dasharray="8,6"/><polygon points="610.0,280.0 599.4526381507076,260.6931836384118 620.5473618492924,260.6931836384118" fill="#CC6E00" stroke="#CC6E00" stroke-width="1"/>
-<text x="0" y="-36.6" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#0F172A" text-anchor="start">Cas d&#x27;usage — mission entretiens-01KYJ0QN</text>
-<text x="610.0" y="58.825" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#374151" text-anchor="middle">Consulter les entretiens à venir</text>
-<text x="610.0" y="198.825" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#374151" text-anchor="middle">Ajouter / modifier / supprimer un entretien</text>
-<text x="610.0" y="328.2" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#374151" text-anchor="middle">Faire évoluer le statut d&#x27;une candidature</text>
-<text x="610.0" y="349.45" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#374151" text-anchor="middle">(autre mission)</text>
-<text x="150.0" y="177.8" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#374151" text-anchor="middle">Chercheur</text>
-<text x="150.0" y="200.3" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#374151" text-anchor="middle">d&#x27;emploi</text>
-<text x="610.0" y="256.375" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#334155" text-anchor="middle">include</text>
+<text x="0" y="-36.6" font-family="Excalifont, Virgil, Cascadia Code, Menlo, sans-serif" font-size="24" font-weight="400" fill="#0F172A" text-anchor="start">Cas d&#x27;usage — mission entretiens-01KYJ0QN</text>
+<text x="610.0" y="58.825" font-family="Excalifont, Virgil, Cascadia Code, Menlo, sans-serif" font-size="17" font-weight="400" fill="#374151" text-anchor="middle">Consulter les entretiens à venir</text>
+<text x="610.0" y="198.825" font-family="Excalifont, Virgil, Cascadia Code, Menlo, sans-serif" font-size="17" font-weight="400" fill="#374151" text-anchor="middle">Ajouter / modifier / supprimer un entretien</text>
+<text x="610.0" y="328.2" font-family="Excalifont, Virgil, Cascadia Code, Menlo, sans-serif" font-size="17" font-weight="400" fill="#374151" text-anchor="middle">Faire évoluer le statut d&#x27;une candidature</text>
+<text x="610.0" y="349.45" font-family="Excalifont, Virgil, Cascadia Code, Menlo, sans-serif" font-size="17" font-weight="400" fill="#374151" text-anchor="middle">(autre mission)</text>
+<text x="226.0" y="283.12" font-family="Excalifont, Virgil, Cascadia Code, Menlo, sans-serif" font-size="18" font-weight="400" fill="#374151" text-anchor="middle">Chercheur</text>
+<text x="226.0" y="305.62" font-family="Excalifont, Virgil, Cascadia Code, Menlo, sans-serif" font-size="18" font-weight="400" fill="#374151" text-anchor="middle">d&#x27;emploi</text>
+<text x="610.0" y="256.375" font-family="Excalifont, Virgil, Cascadia Code, Menlo, sans-serif" font-size="15" font-weight="400" fill="#334155" text-anchor="middle">include</text>
 </g>
 </svg>

@@ -13,12 +13,16 @@ export default function MermaidDiagram({ chart }: { chart: string }) {
 
     async function render() {
       const { default: mermaid } = await import("mermaid");
-      const isDark =
-        window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? false;
+      // Le look "handDrawn" n'est pas fiable en combinaison avec le thème
+      // "dark" de Mermaid (contraste texte/fond insuffisant) : on rend donc
+      // toujours sur fond clair, comme une feuille de papier, quel que soit
+      // le thème de la page (le conteneur `.diagram` reste blanc pour la
+      // même raison, voir documentation.module.css).
       mermaid.initialize({
         startOnLoad: false,
-        theme: isDark ? "dark" : "neutral",
+        theme: "neutral",
         securityLevel: "strict",
+        look: "handDrawn",
       });
       try {
         const { svg } = await mermaid.render(`mermaid-${renderId}`, chart);

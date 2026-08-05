@@ -9,6 +9,17 @@ Consulte d'abord [`06-docs-status.md`](./06-docs-status.md) — il indique, pour
 chaque document ci-dessous, s'il est à jour, jugé non nécessaire, ou en attente de
 validation. Ne présume pas qu'un document est fiable sans l'avoir vérifié.
 
+## Démarrage rapide
+
+```bash
+npm install              # installe les dépendances (déclenche aussi `prisma generate`)
+npx prisma migrate deploy  # crée/actualise la base SQLite locale (data/jobtrack.db) si besoin
+npm run dev               # démarre le serveur de développement Next.js
+```
+
+Autres commandes utiles : `npm test` (suite de tests Vitest), `npm run build` /
+`npm run start` (build et exécution en mode production).
+
 ## Ordre de lecture recommandé
 
 1. **[Description produit](./01-product-overview.md)** — comprendre *quoi* et

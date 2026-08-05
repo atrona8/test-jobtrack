@@ -10,7 +10,7 @@ Diagramme généré via le skill `/illustre`. Source régénérable : `kitty-spe
 
 ```mermaid
 flowchart LR
-    Chercheur([Chercheur d'emploi])
+    Chercheur@{ img: "/icons/actor.svg", label: "Chercheur d'emploi", pos: "b", w: 40, h: 60, constraint: "off" }
     UC7((Archiver une candidature))
     Chercheur --> UC7
     UC7 -.include.-> UC2

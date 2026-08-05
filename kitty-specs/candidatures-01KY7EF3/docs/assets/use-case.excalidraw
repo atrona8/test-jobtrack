@@ -1,438 +1,570 @@
 {
- "type": "excalidraw",
- "version": 2,
- "source": "excalidraw-skill",
- "elements": [
-  {
-   "type": "text",
-   "id": "title",
-   "x": 0,
-   "y": -60,
-   "width": 1200,
-   "height": 36,
-   "text": "Cas d'usage \u2014 mission candidatures-01KY7EF3",
-   "fontSize": 24,
-   "fontFamily": 5,
-   "textAlign": "left",
-   "verticalAlign": "middle",
-   "strokeColor": "#0F172A",
-   "backgroundColor": "transparent",
-   "fillStyle": "solid",
-   "strokeWidth": 1,
-   "roughness": 0,
-   "opacity": 100,
-   "seed": 1001,
-   "version": 1,
-   "isDeleted": false,
-   "groupIds": [],
-   "boundElements": null,
-   "link": null
-  },
-  {
-   "type": "ellipse",
-   "id": "uc1",
-   "x": 380,
-   "y": 0,
-   "width": 460,
-   "height": 110,
-   "strokeColor": "#0E7490",
-   "backgroundColor": "#06B6D4",
-   "fillStyle": "solid",
-   "strokeWidth": 2,
-   "strokeStyle": "solid",
-   "roughness": 0,
-   "opacity": 100,
-   "seed": 1002,
-   "version": 1,
-   "isDeleted": false,
-   "groupIds": [],
-   "boundElements": [
+  "type": "excalidraw",
+  "version": 2,
+  "source": "excalidraw-skill",
+  "elements": [
     {
-     "type": "text",
-     "id": "uc1-text"
-    }
-   ],
-   "link": null
-  },
-  {
-   "type": "text",
-   "id": "uc1-text",
-   "x": 380,
-   "y": 0,
-   "width": 460,
-   "height": 110,
-   "text": "Ajouter une candidature",
-   "fontSize": 17,
-   "fontFamily": 5,
-   "textAlign": "center",
-   "verticalAlign": "middle",
-   "strokeColor": "#374151",
-   "backgroundColor": "transparent",
-   "fillStyle": "solid",
-   "strokeWidth": 1,
-   "roughness": 0,
-   "opacity": 100,
-   "seed": 1003,
-   "version": 1,
-   "isDeleted": false,
-   "groupIds": [],
-   "boundElements": null,
-   "containerId": "uc1",
-   "link": null
-  },
-  {
-   "type": "ellipse",
-   "id": "uc2",
-   "x": 380,
-   "y": 140,
-   "width": 460,
-   "height": 110,
-   "strokeColor": "#0E7490",
-   "backgroundColor": "#06B6D4",
-   "fillStyle": "solid",
-   "strokeWidth": 2,
-   "strokeStyle": "solid",
-   "roughness": 0,
-   "opacity": 100,
-   "seed": 1004,
-   "version": 1,
-   "isDeleted": false,
-   "groupIds": [],
-   "boundElements": [
+      "type": "text",
+      "id": "title",
+      "x": 0,
+      "y": -60,
+      "width": 1200,
+      "height": 36,
+      "text": "Cas d'usage \u2014 mission candidatures-01KY7EF3",
+      "fontSize": 24,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "middle",
+      "strokeColor": "#0F172A",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "opacity": 100,
+      "seed": 1001,
+      "version": 1,
+      "isDeleted": false,
+      "groupIds": [],
+      "boundElements": null,
+      "link": null
+    },
     {
-     "type": "text",
-     "id": "uc2-text"
-    }
-   ],
-   "link": null
-  },
-  {
-   "type": "text",
-   "id": "uc2-text",
-   "x": 380,
-   "y": 140,
-   "width": 460,
-   "height": 110,
-   "text": "Faire \u00e9voluer le statut d'une candidature",
-   "fontSize": 17,
-   "fontFamily": 5,
-   "textAlign": "center",
-   "verticalAlign": "middle",
-   "strokeColor": "#374151",
-   "backgroundColor": "transparent",
-   "fillStyle": "solid",
-   "strokeWidth": 1,
-   "roughness": 0,
-   "opacity": 100,
-   "seed": 1005,
-   "version": 1,
-   "isDeleted": false,
-   "groupIds": [],
-   "boundElements": null,
-   "containerId": "uc2",
-   "link": null
-  },
-  {
-   "type": "ellipse",
-   "id": "uc3",
-   "x": 380,
-   "y": 280,
-   "width": 460,
-   "height": 110,
-   "strokeColor": "#0E7490",
-   "backgroundColor": "#06B6D4",
-   "fillStyle": "solid",
-   "strokeWidth": 2,
-   "strokeStyle": "solid",
-   "roughness": 0,
-   "opacity": 100,
-   "seed": 1006,
-   "version": 1,
-   "isDeleted": false,
-   "groupIds": [],
-   "boundElements": [
+      "type": "ellipse",
+      "id": "uc1",
+      "x": 380,
+      "y": 0,
+      "width": 460,
+      "height": 110,
+      "strokeColor": "#0E7490",
+      "backgroundColor": "#06B6D4",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "opacity": 100,
+      "seed": 1002,
+      "version": 1,
+      "isDeleted": false,
+      "groupIds": [],
+      "boundElements": [
+        {
+          "type": "text",
+          "id": "uc1-text"
+        }
+      ],
+      "link": null
+    },
     {
-     "type": "text",
-     "id": "uc3-text"
-    }
-   ],
-   "link": null
-  },
-  {
-   "type": "text",
-   "id": "uc3-text",
-   "x": 380,
-   "y": 280,
-   "width": 460,
-   "height": 110,
-   "text": "Consulter l'historique des statuts",
-   "fontSize": 17,
-   "fontFamily": 5,
-   "textAlign": "center",
-   "verticalAlign": "middle",
-   "strokeColor": "#374151",
-   "backgroundColor": "transparent",
-   "fillStyle": "solid",
-   "strokeWidth": 1,
-   "roughness": 0,
-   "opacity": 100,
-   "seed": 1007,
-   "version": 1,
-   "isDeleted": false,
-   "groupIds": [],
-   "boundElements": null,
-   "containerId": "uc3",
-   "link": null
-  },
-  {
-   "type": "ellipse",
-   "id": "chercheur",
-   "x": 40,
-   "y": 140.0,
-   "width": 220,
-   "height": 90,
-   "strokeColor": "#0052D6",
-   "backgroundColor": "#CCE0FF",
-   "fillStyle": "solid",
-   "strokeWidth": 2,
-   "strokeStyle": "solid",
-   "roughness": 0,
-   "opacity": 100,
-   "seed": 1008,
-   "version": 1,
-   "isDeleted": false,
-   "groupIds": [],
-   "boundElements": [
+      "type": "text",
+      "id": "uc1-text",
+      "x": 380,
+      "y": 0,
+      "width": 460,
+      "height": 110,
+      "text": "Ajouter une candidature",
+      "fontSize": 17,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#374151",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "opacity": 100,
+      "seed": 1003,
+      "version": 1,
+      "isDeleted": false,
+      "groupIds": [],
+      "boundElements": null,
+      "containerId": "uc1",
+      "link": null
+    },
     {
-     "type": "text",
-     "id": "chercheur-text"
+      "type": "ellipse",
+      "id": "uc2",
+      "x": 380,
+      "y": 140,
+      "width": 460,
+      "height": 110,
+      "strokeColor": "#0E7490",
+      "backgroundColor": "#06B6D4",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "opacity": 100,
+      "seed": 1004,
+      "version": 1,
+      "isDeleted": false,
+      "groupIds": [],
+      "boundElements": [
+        {
+          "type": "text",
+          "id": "uc2-text"
+        }
+      ],
+      "link": null
+    },
+    {
+      "type": "text",
+      "id": "uc2-text",
+      "x": 380,
+      "y": 140,
+      "width": 460,
+      "height": 110,
+      "text": "Faire \u00e9voluer le statut d'une candidature",
+      "fontSize": 17,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#374151",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "opacity": 100,
+      "seed": 1005,
+      "version": 1,
+      "isDeleted": false,
+      "groupIds": [],
+      "boundElements": null,
+      "containerId": "uc2",
+      "link": null
+    },
+    {
+      "type": "ellipse",
+      "id": "uc3",
+      "x": 380,
+      "y": 280,
+      "width": 460,
+      "height": 110,
+      "strokeColor": "#0E7490",
+      "backgroundColor": "#06B6D4",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "opacity": 100,
+      "seed": 1006,
+      "version": 1,
+      "isDeleted": false,
+      "groupIds": [],
+      "boundElements": [
+        {
+          "type": "text",
+          "id": "uc3-text"
+        }
+      ],
+      "link": null
+    },
+    {
+      "type": "text",
+      "id": "uc3-text",
+      "x": 380,
+      "y": 280,
+      "width": 460,
+      "height": 110,
+      "text": "Consulter l'historique des statuts",
+      "fontSize": 17,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#374151",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "opacity": 100,
+      "seed": 1007,
+      "version": 1,
+      "isDeleted": false,
+      "groupIds": [],
+      "boundElements": null,
+      "containerId": "uc3",
+      "link": null
+    },
+    {
+      "type": "ellipse",
+      "id": "chercheur-head",
+      "x": 208,
+      "y": 140.92000000000002,
+      "width": 36,
+      "height": 36,
+      "strokeColor": "#334155",
+      "backgroundColor": "#FFFFFF",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "opacity": 100,
+      "seed": 820818042,
+      "version": 1,
+      "isDeleted": false,
+      "groupIds": [
+        "chercheur-grp"
+      ],
+      "boundElements": [],
+      "link": null
+    },
+    {
+      "type": "line",
+      "id": "chercheur-torso",
+      "x": 226,
+      "y": 176.92000000000002,
+      "width": 0,
+      "height": 44,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          44
+        ]
+      ],
+      "strokeColor": "#334155",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "opacity": 100,
+      "seed": 1189443692,
+      "version": 1,
+      "isDeleted": false,
+      "groupIds": [
+        "chercheur-grp"
+      ],
+      "boundElements": null,
+      "link": null
+    },
+    {
+      "type": "line",
+      "id": "chercheur-arms",
+      "x": 192,
+      "y": 205.0,
+      "width": 68,
+      "height": 22,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          34,
+          -22
+        ],
+        [
+          68,
+          -20
+        ]
+      ],
+      "strokeColor": "#334155",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "opacity": 100,
+      "seed": 584118583,
+      "version": 1,
+      "isDeleted": false,
+      "groupIds": [
+        "chercheur-grp"
+      ],
+      "boundElements": null,
+      "link": null
+    },
+    {
+      "type": "line",
+      "id": "chercheur-leg-l",
+      "x": 226,
+      "y": 220.92000000000002,
+      "width": 27.2,
+      "height": 38,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          -27.2,
+          38
+        ]
+      ],
+      "strokeColor": "#334155",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "opacity": 100,
+      "seed": 1580650874,
+      "version": 1,
+      "isDeleted": false,
+      "groupIds": [
+        "chercheur-grp"
+      ],
+      "boundElements": null,
+      "link": null
+    },
+    {
+      "type": "line",
+      "id": "chercheur-leg-r",
+      "x": 226,
+      "y": 220.92000000000002,
+      "width": 27.2,
+      "height": 38,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          27.2,
+          38
+        ]
+      ],
+      "strokeColor": "#334155",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "opacity": 100,
+      "seed": 1925411322,
+      "version": 1,
+      "isDeleted": false,
+      "groupIds": [
+        "chercheur-grp"
+      ],
+      "boundElements": null,
+      "link": null
+    },
+    {
+      "type": "text",
+      "id": "chercheur-label",
+      "x": 126.0,
+      "y": 266.92,
+      "width": 200,
+      "height": 46.800000000000004,
+      "text": "Chercheur\nd'emploi",
+      "fontSize": 18,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "top",
+      "strokeColor": "#374151",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "opacity": 100,
+      "seed": 1722323474,
+      "version": 1,
+      "isDeleted": false,
+      "groupIds": [],
+      "boundElements": null,
+      "link": null
+    },
+    {
+      "type": "arrow",
+      "id": "a-uc1",
+      "x": 260,
+      "y": 55.0,
+      "width": 120,
+      "height": 140.0,
+      "points": [
+        [
+          0,
+          140.0
+        ],
+        [
+          120,
+          0.0
+        ]
+      ],
+      "strokeColor": "#0E7490",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "opacity": 100,
+      "seed": 1010,
+      "version": 1,
+      "isDeleted": false,
+      "groupIds": [],
+      "startBinding": {
+        "elementId": "chercheur",
+        "focus": 0,
+        "gap": 8
+      },
+      "endBinding": {
+        "elementId": "uc1",
+        "focus": 0,
+        "gap": 8
+      },
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "link": null
+    },
+    {
+      "type": "arrow",
+      "id": "a-uc2",
+      "x": 260,
+      "y": 195.0,
+      "width": 120,
+      "height": 0.0,
+      "points": [
+        [
+          0,
+          0.0
+        ],
+        [
+          120,
+          0.0
+        ]
+      ],
+      "strokeColor": "#0E7490",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "opacity": 100,
+      "seed": 1011,
+      "version": 1,
+      "isDeleted": false,
+      "groupIds": [],
+      "startBinding": {
+        "elementId": "chercheur",
+        "focus": 0,
+        "gap": 8
+      },
+      "endBinding": {
+        "elementId": "uc2",
+        "focus": 0,
+        "gap": 8
+      },
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "link": null
+    },
+    {
+      "type": "arrow",
+      "id": "a-uc3",
+      "x": 260,
+      "y": 195.0,
+      "width": 120,
+      "height": 140.0,
+      "points": [
+        [
+          0,
+          0.0
+        ],
+        [
+          120,
+          140.0
+        ]
+      ],
+      "strokeColor": "#0E7490",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "opacity": 100,
+      "seed": 1012,
+      "version": 1,
+      "isDeleted": false,
+      "groupIds": [],
+      "startBinding": {
+        "elementId": "chercheur",
+        "focus": 0,
+        "gap": 8
+      },
+      "endBinding": {
+        "elementId": "uc3",
+        "focus": 0,
+        "gap": 8
+      },
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "link": null
+    },
+    {
+      "type": "arrow",
+      "id": "inc-0",
+      "x": 610.0,
+      "y": 250.0,
+      "width": 0.0,
+      "height": 30.0,
+      "points": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          30.0
+        ]
+      ],
+      "strokeColor": "#CC6E00",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "dashed",
+      "roughness": 0,
+      "opacity": 100,
+      "seed": 1013,
+      "version": 1,
+      "isDeleted": false,
+      "groupIds": [],
+      "startBinding": {
+        "elementId": "uc2",
+        "focus": 0,
+        "gap": 8
+      },
+      "endBinding": {
+        "elementId": "uc3",
+        "focus": 0,
+        "gap": 8
+      },
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "link": null
+    },
+    {
+      "type": "text",
+      "id": "inc-0-label",
+      "x": 520.0,
+      "y": 243.0,
+      "width": 180,
+      "height": 20,
+      "text": "include",
+      "fontSize": 15,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#334155",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "opacity": 100,
+      "seed": 1014,
+      "version": 1,
+      "isDeleted": false,
+      "groupIds": [],
+      "boundElements": null,
+      "link": null
     }
-   ],
-   "link": null
+  ],
+  "appState": {
+    "viewBackgroundColor": "#FFFFFF",
+    "gridSize": null
   },
-  {
-   "type": "text",
-   "id": "chercheur-text",
-   "x": 40,
-   "y": 140.0,
-   "width": 220,
-   "height": 90,
-   "text": "Chercheur\nd'emploi",
-   "fontSize": 18,
-   "fontFamily": 5,
-   "textAlign": "center",
-   "verticalAlign": "middle",
-   "strokeColor": "#374151",
-   "backgroundColor": "transparent",
-   "fillStyle": "solid",
-   "strokeWidth": 1,
-   "roughness": 0,
-   "opacity": 100,
-   "seed": 1009,
-   "version": 1,
-   "isDeleted": false,
-   "groupIds": [],
-   "boundElements": null,
-   "containerId": "chercheur",
-   "link": null
-  },
-  {
-   "type": "arrow",
-   "id": "a-uc1",
-   "x": 260,
-   "y": 55.0,
-   "width": 120,
-   "height": 140.0,
-   "points": [
-    [
-     0,
-     140.0
-    ],
-    [
-     120,
-     0.0
-    ]
-   ],
-   "strokeColor": "#0E7490",
-   "backgroundColor": "transparent",
-   "fillStyle": "solid",
-   "strokeWidth": 2,
-   "strokeStyle": "solid",
-   "roughness": 0,
-   "opacity": 100,
-   "seed": 1010,
-   "version": 1,
-   "isDeleted": false,
-   "groupIds": [],
-   "startBinding": {
-    "elementId": "chercheur",
-    "focus": 0,
-    "gap": 8
-   },
-   "endBinding": {
-    "elementId": "uc1",
-    "focus": 0,
-    "gap": 8
-   },
-   "startArrowhead": null,
-   "endArrowhead": "arrow",
-   "link": null
-  },
-  {
-   "type": "arrow",
-   "id": "a-uc2",
-   "x": 260,
-   "y": 195.0,
-   "width": 120,
-   "height": 0.0,
-   "points": [
-    [
-     0,
-     0.0
-    ],
-    [
-     120,
-     0.0
-    ]
-   ],
-   "strokeColor": "#0E7490",
-   "backgroundColor": "transparent",
-   "fillStyle": "solid",
-   "strokeWidth": 2,
-   "strokeStyle": "solid",
-   "roughness": 0,
-   "opacity": 100,
-   "seed": 1011,
-   "version": 1,
-   "isDeleted": false,
-   "groupIds": [],
-   "startBinding": {
-    "elementId": "chercheur",
-    "focus": 0,
-    "gap": 8
-   },
-   "endBinding": {
-    "elementId": "uc2",
-    "focus": 0,
-    "gap": 8
-   },
-   "startArrowhead": null,
-   "endArrowhead": "arrow",
-   "link": null
-  },
-  {
-   "type": "arrow",
-   "id": "a-uc3",
-   "x": 260,
-   "y": 195.0,
-   "width": 120,
-   "height": 140.0,
-   "points": [
-    [
-     0,
-     0.0
-    ],
-    [
-     120,
-     140.0
-    ]
-   ],
-   "strokeColor": "#0E7490",
-   "backgroundColor": "transparent",
-   "fillStyle": "solid",
-   "strokeWidth": 2,
-   "strokeStyle": "solid",
-   "roughness": 0,
-   "opacity": 100,
-   "seed": 1012,
-   "version": 1,
-   "isDeleted": false,
-   "groupIds": [],
-   "startBinding": {
-    "elementId": "chercheur",
-    "focus": 0,
-    "gap": 8
-   },
-   "endBinding": {
-    "elementId": "uc3",
-    "focus": 0,
-    "gap": 8
-   },
-   "startArrowhead": null,
-   "endArrowhead": "arrow",
-   "link": null
-  },
-  {
-   "type": "arrow",
-   "id": "inc-0",
-   "x": 610.0,
-   "y": 250.0,
-   "width": 0.0,
-   "height": 30.0,
-   "points": [
-    [
-     0.0,
-     0.0
-    ],
-    [
-     0.0,
-     30.0
-    ]
-   ],
-   "strokeColor": "#CC6E00",
-   "backgroundColor": "transparent",
-   "fillStyle": "solid",
-   "strokeWidth": 2,
-   "strokeStyle": "dashed",
-   "roughness": 0,
-   "opacity": 100,
-   "seed": 1013,
-   "version": 1,
-   "isDeleted": false,
-   "groupIds": [],
-   "startBinding": {
-    "elementId": "uc2",
-    "focus": 0,
-    "gap": 8
-   },
-   "endBinding": {
-    "elementId": "uc3",
-    "focus": 0,
-    "gap": 8
-   },
-   "startArrowhead": null,
-   "endArrowhead": "arrow",
-   "link": null
-  },
-  {
-   "type": "text",
-   "id": "inc-0-label",
-   "x": 520.0,
-   "y": 243.0,
-   "width": 180,
-   "height": 20,
-   "text": "include",
-   "fontSize": 15,
-   "fontFamily": 5,
-   "textAlign": "center",
-   "verticalAlign": "middle",
-   "strokeColor": "#334155",
-   "backgroundColor": "transparent",
-   "fillStyle": "solid",
-   "strokeWidth": 1,
-   "roughness": 0,
-   "opacity": 100,
-   "seed": 1014,
-   "version": 1,
-   "isDeleted": false,
-   "groupIds": [],
-   "boundElements": null,
-   "link": null
-  }
- ],
- "appState": {
-  "viewBackgroundColor": "#FFFFFF",
-  "gridSize": null
- },
- "files": {}
+  "files": {}
 }

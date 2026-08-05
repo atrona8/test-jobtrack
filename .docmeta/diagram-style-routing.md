@@ -12,14 +12,18 @@
 | `docs/03-context-diagram.md` | `/illustre` (naiersaidane/claude-mastery) | Mermaid `C4Context` (déjà dans le gabarit) |
 | `docs/04-architecture-diagram.md` | `fireworks-tech-graph` (yizhiyanhua-ai/fireworks-tech-graph) | Mermaid `C4Container` (déjà dans le gabarit) |
 | `kitty-specs/NNN-slug/docs/architecture-notes.md` | `fireworks-tech-graph` | Prose + tableau seuls (pas de diagramme dans ce fichier) |
-| `docs/02-use-case-diagram.md` | `/illustre` | Mermaid `flowchart` (déjà dans le gabarit) |
-| `kitty-specs/NNN-slug/docs/use-case.md` | `/illustre` | Mermaid `flowchart` (déjà dans le gabarit) |
+| `docs/02-use-case-diagram.md` | Mermaid `flowchart` (préférence utilisateur — voir `preferences-utilisateur.md`) | — |
+| `kitty-specs/NNN-slug/docs/use-case.md` | Mermaid `flowchart` (préférence utilisateur — voir `preferences-utilisateur.md`) | — |
 | `docs/05-sequence-diagrams.md` | `/illustre` | Mermaid `sequenceDiagram` (déjà dans le gabarit) |
 | `kitty-specs/NNN-slug/docs/sequence.md` | `/illustre` | Mermaid `sequenceDiagram` (déjà dans le gabarit) |
 
 Note : `fireworks-tech-graph` est réservé au diagramme d'architecture globale
 (04 + son détail local) uniquement — pas de recouvrement avec `/illustre` sur
 les autres documents.
+
+Note : pour les diagrammes de cas d'utilisation, `/illustre` n'est
+volontairement pas le choix par défaut — voir `preferences-utilisateur.md`
+pour le retour utilisateur qui motive cette exception.
 
 ## Comment vérifier la présence des skills
 

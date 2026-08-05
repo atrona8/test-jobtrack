@@ -240,6 +240,9 @@
   padding: 0.75rem;
   border: 1px solid #d7d7d7;
   border-radius: 0.5rem;
+  /* Toujours blanc, y compris en thème sombre : le rendu Mermaid
+     "handDrawn" est fait sur fond clair (voir MermaidDiagram.tsx) et un
+     fond sombre ici casserait le contraste texte/fond du SVG. */
   background: #ffffff;
 }
 
@@ -251,7 +254,6 @@
 @media (prefers-color-scheme: dark) {
   .diagram {
     border-color: #333;
-    background: #171717;
   }
 }
 
