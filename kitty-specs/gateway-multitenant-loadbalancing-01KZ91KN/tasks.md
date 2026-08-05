@@ -17,10 +17,10 @@
 | T008 | Route `POST /api/auth/login` | WP02 | | [D] |
 | T009 | Route `POST /api/auth/logout` | WP02 | | [D] |
 | T010 | Tests unitaires `auth.ts` | WP02 | [D] |
-| T011 | Page d'inscription | WP03 | |
-| T012 | Page de connexion | WP03 | |
-| T013 | Lien déconnexion + état connecté dans la NavBar existante | WP03 | |
-| T014 | Styles CSS des pages auth | WP03 | [P] |
+| T011 | Page d'inscription | WP03 | | [D] |
+| T012 | Page de connexion | WP03 | | [D] |
+| T013 | Lien déconnexion + état connecté dans la NavBar existante | WP03 | | [D] |
+| T014 | Styles CSS des pages auth | WP03 | [D] |
 | T015 | Scoper `candidature-service.ts` par `utilisateurId` | WP04 | |
 | T016 | Scoper `dashboard-service.ts` par `utilisateurId` | WP04 | |
 | T017 | Mettre à jour les routes API candidatures/entretiens pour lire l'en-tête `X-Utilisateur-Id` | WP04 | |
