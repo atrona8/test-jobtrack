@@ -1,0 +1,101 @@
+openapi: 3.0.3
+info:
+  title: JobTrack — API Authentification et comptes
+  version: "0.1.0"
+  description: >
+    Contrat de l'API pour la mission gateway-multitenant-loadbalancing :
+    inscription, connexion, déconnexion. Ces trois routes sont les seules
+    routes "publiques" — la passerelle les laisse passer sans session
+    valide (FR-007) ; toutes les autres routes existantes (candidatures,
+    entretiens, dashboard) exigent désormais une session valide, vérifiée
+    par la passerelle avant même d'atteindre une instance applicative
+    (FR-006), et scopées par utilisateurId au niveau service (data-model.md).
+paths:
+  /api/auth/register:
+    post:
+      summary: Créer un compte (FR-001)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [identifiant, motDePasse]
+              properties:
+                identifiant:
+                  type: string
+                motDePasse:
+                  type: string
+      responses:
+        "201":
+          description: Compte créé, session ouverte (cookie de session posé)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UtilisateurPublic"
+        "409":
+          description: Identifiant déjà utilisé (message générique, ne confirme pas l'existence du compte au-delà du refus)
+        "400":
+          description: Corps de requête invalide (champ manquant)
+
+  /api/auth/login:
+    post:
+      summary: Se connecter (FR-002)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [identifiant, motDePasse]
+              properties:
+                identifiant:
+                  type: string
+                motDePasse:
+                  type: string
+      responses:
+        "200":
+          description: Session ouverte (cookie de session posé)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UtilisateurPublic"
+        "401":
+          description: >
+            Identifiant ou mot de passe incorrect — message générique,
+            ne précise jamais lequel des deux est en cause (Acceptance
+            Scenario 3, User Story 1 de spec.md)
+
+  /api/auth/logout:
+    post:
+      summary: Se déconnecter (invalide la session courante)
+      responses:
+        "204":
+          description: Session invalidée (ligne Session supprimée), cookie effacé
+
+  /api/health:
+    get:
+      summary: Contrôle de santé d'une instance applicative (FR-010)
+      description: >
+        Route publique, interrogée uniquement par le processus passerelle
+        (jamais exposée à l'utilisateur final via la passerelle elle-même).
+        Ne doit dépendre d'aucun état applicatif lourd — vérifie uniquement
+        que le processus répond et que la connexion Postgres est utilisable.
+      responses:
+        "200":
+          description: Instance saine
+        "503":
+          description: Instance non saine (ex. connexion base de données indisponible)
+
+components:
+  schemas:
+    UtilisateurPublic:
+      type: object
+      properties:
+        id:
+          type: string
+        identifiant:
+          type: string
+      description: >
+        Ne renvoie jamais motDePasseHash ni motDePasseSel — seules les
+        données non sensibles d'identité de compte.
