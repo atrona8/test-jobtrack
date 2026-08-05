@@ -1,24 +1,10 @@
 {
-  "accept_commit": "28ed28b829f96e4820d2ce563d63c666cb51e242",
-  "acceptance_history": [
-    {
-      "accept_commit": "28ed28b829f96e4820d2ce563d63c666cb51e242",
-      "acceptance_mode": "local",
-      "accepted_at": "2026-08-05T12:16:59.473507+00:00",
-      "accepted_by": "xaamga",
-      "accepted_from_commit": "5cf9b5126fc75c138a7818ab47147683eecd9b4e"
-    }
-  ],
-  "acceptance_mode": "local",
-  "accepted_at": "2026-08-05T12:16:59.473507+00:00",
-  "accepted_by": "xaamga",
-  "accepted_from_commit": "5cf9b5126fc75c138a7818ab47147683eecd9b4e",
   "coordination_branch": "kitty/mission-recherche-filtre-candidatures-01KYQ1HX",
   "created_at": "2026-07-29T13:38:19.467052+00:00",
   "flattened": false,
   "friendly_name": "Recherche et filtre des candidatures",
   "mission_id": "01KYQ1HXP8C3DA4ADMG0DQ3B2G",
-  "mission_number": null,
+  "mission_number": 6,
   "mission_slug": "recherche-filtre-candidatures-01KYQ1HX",
   "mission_type": "software-dev",
   "purpose_context": "Le chercheur d'emploi accumule des candidatures au fil du temps ; cette mission ajoute un filtre combinable (entreprise, statut multi-sélection, plage de dates) sur la liste existante, sans remplacer le toggle actives/archivées déjà en place.",

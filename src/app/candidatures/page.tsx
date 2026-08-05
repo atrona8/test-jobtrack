@@ -3,8 +3,12 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import styles from "./candidatures.module.css";
-import { labelStatut } from "./_lib/statut";
+import { STATUTS, labelStatut } from "./_lib/statut";
 import { estARelancer } from "./_lib/relance";
+import {
+  filtrerCandidatures,
+  type FiltresCandidature,
+} from "@/lib/candidature-filters";
 
 interface HistoriqueEntreeListe {
   statut: string;
@@ -16,8 +20,16 @@ interface CandidatureListItem {
   entreprise: string;
   poste: string;
   statutActif: string;
+  dateCandidature: string | null;
   historique: HistoriqueEntreeListe[];
 }
+
+const FILTRES_VIDES: FiltresCandidature = {
+  recherche: "",
+  statuts: [],
+  dateDebut: null,
+  dateFin: null,
+};
 
 export default function CandidaturesListPage() {
   const [candidatures, setCandidatures] = useState<CandidatureListItem[] | null>(
@@ -28,6 +40,11 @@ export default function CandidaturesListPage() {
   // candidatures. Drives the `archivee` query param on refetch.
   const [vue, setVue] = useState<"actives" | "archivees">("actives");
   const [archiveError, setArchiveError] = useState<string | null>(null);
+  // Search/status/date filter criteria (FR-001 à FR-004). Deliberately a
+  // second, independent piece of state — never read or written by the
+  // `vue`-driven fetch effect below, so toggling actives/archivées keeps
+  // whatever filters are active applied to the newly-loaded data (FR-005).
+  const [filtres, setFiltres] = useState<FiltresCandidature>(FILTRES_VIDES);
 
   useEffect(() => {
     let cancelled = false;
@@ -82,6 +99,30 @@ export default function CandidaturesListPage() {
     }
   }
 
+  // Toggle membership of a status value inside `filtres.statuts` (union
+  // semantics — Scénario 2 in quickstart.md), never a wholesale replace.
+  function toggleStatut(valeur: string) {
+    setFiltres((prev) => ({
+      ...prev,
+      statuts: prev.statuts.includes(valeur)
+        ? prev.statuts.filter((s) => s !== valeur)
+        : [...prev.statuts, valeur],
+    }));
+  }
+
+  const filtresActifs =
+    filtres.recherche.trim() !== "" ||
+    filtres.statuts.length > 0 ||
+    filtres.dateDebut !== null ||
+    filtres.dateFin !== null;
+
+  // Derived purely in-memory from the already-fetched `candidatures`
+  // (FR-008: no network request, no reload) via WP01's pure function — no
+  // filter criterion is reimplemented here.
+  const candidaturesFiltrees = candidatures
+    ? filtrerCandidatures(candidatures, filtres)
+    : null;
+
   return (
     <main className={styles.page}>
       <div className={styles.topBar}>
@@ -116,6 +157,80 @@ export default function CandidaturesListPage() {
         </button>
       </div>
 
+      <div className={styles.filterBar}>
+        <div className={styles.filterField}>
+          <label className={styles.label} htmlFor="filtre-recherche">
+            Rechercher
+          </label>
+          <input
+            id="filtre-recherche"
+            type="text"
+            className={styles.input}
+            placeholder="Rechercher une entreprise…"
+            value={filtres.recherche}
+            onChange={(event) =>
+              setFiltres((prev) => ({ ...prev, recherche: event.target.value }))
+            }
+          />
+        </div>
+
+        <fieldset className={styles.filterField}>
+          <legend className={styles.label}>Statut</legend>
+          <div className={styles.statutCheckboxGroup}>
+            {STATUTS.map((statut) => (
+              <label key={statut.value} className={styles.statutCheckboxLabel}>
+                <input
+                  type="checkbox"
+                  checked={filtres.statuts.includes(statut.value)}
+                  onChange={() => toggleStatut(statut.value)}
+                />
+                {labelStatut(statut.value)}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset className={styles.filterField}>
+          <legend className={styles.label}>Date de candidature</legend>
+          <div className={styles.dateRangeRow}>
+            <input
+              type="date"
+              className={styles.input}
+              aria-label="Date de début"
+              value={filtres.dateDebut ?? ""}
+              onChange={(event) =>
+                setFiltres((prev) => ({
+                  ...prev,
+                  dateDebut: event.target.value === "" ? null : event.target.value,
+                }))
+              }
+            />
+            <span aria-hidden="true">→</span>
+            <input
+              type="date"
+              className={styles.input}
+              aria-label="Date de fin"
+              value={filtres.dateFin ?? ""}
+              onChange={(event) =>
+                setFiltres((prev) => ({
+                  ...prev,
+                  dateFin: event.target.value === "" ? null : event.target.value,
+                }))
+              }
+            />
+          </div>
+        </fieldset>
+
+        <button
+          type="button"
+          className={styles.buttonSecondary}
+          onClick={() => setFiltres(FILTRES_VIDES)}
+          disabled={!filtresActifs}
+        >
+          Réinitialiser les filtres
+        </button>
+      </div>
+
       {error && <div className={styles.errorBanner}>{error}</div>}
       {archiveError && <div className={styles.errorBanner}>{archiveError}</div>}
 
@@ -130,9 +245,19 @@ export default function CandidaturesListPage() {
         </div>
       )}
 
-      {!error && candidatures !== null && candidatures.length > 0 && (
+      {!error &&
+        candidatures !== null &&
+        candidatures.length > 0 &&
+        candidaturesFiltrees !== null &&
+        candidaturesFiltrees.length === 0 && (
+          <div className={styles.emptyState}>
+            <p>Aucune candidature ne correspond à ces critères.</p>
+          </div>
+        )}
+
+      {!error && candidaturesFiltrees !== null && candidaturesFiltrees.length > 0 && (
         <ul className={styles.list}>
-          {candidatures.map((candidature) => {
+          {candidaturesFiltrees.map((candidature) => {
             // Derived at render time from data already fetched for this
             // list (no extra request per row, NFR-002; no persisted field,
             // FR-004/FR-006 — relances-candidatures-01KYHV1Q).

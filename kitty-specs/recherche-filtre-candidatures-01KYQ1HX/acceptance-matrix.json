@@ -2,107 +2,88 @@
   "mission_slug": "recherche-filtre-candidatures-01KYQ1HX",
   "mission_number": "",
   "mission_type": "software-dev",
-  "overall_verdict": "pass",
+  "overall_verdict": "pending",
   "criteria": [
     {
       "criterion_id": "FR-001",
-      "description": "Le système DOIT permettre de rechercher les candidatures par entreprise, par correspondance partielle et insensible à la casse.",
+      "description": "Verify FR-001 is satisfied",
       "proof_type": "automated_test",
-      "evidence": "tests/unit/candidature-filters.test.ts describe(\"filtrerCandidatures — filtre entreprise (FR-001)\") — substring match, casse différente, recherche vide/espaces (trim) traitée comme absence de filtre",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata:reviewer",
-      "verified_at": "2026-07-30T00:00:00Z",
-      "notes": "Vérifié en revue WP01 (commit 411d432)."
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "TODO: replace with a real acceptance criterion"
     },
     {
       "criterion_id": "FR-002",
-      "description": "Le système DOIT permettre de filtrer les candidatures par statut, avec sélection de plusieurs statuts simultanément (union des statuts cochés).",
+      "description": "Verify FR-002 is satisfied",
       "proof_type": "automated_test",
-      "evidence": "tests/unit/candidature-filters.test.ts describe(\"filtrerCandidatures — filtre statut multi-sélection (FR-002)\") — un seul statut coché, union de plusieurs statuts (pas intersection), aucun statut coché = aucune restriction; UI: src/app/candidatures/page.tsx (checkbox par entrée de STATUTS, toggleStatut ajoute/retire du tableau filtres.statuts)",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata:reviewer",
-      "verified_at": "2026-08-05T12:00:00Z",
-      "notes": "Logique vérifiée en revue WP01 (411d432), câblage UI vérifié en revue WP02 (8cf3a1e)."
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "TODO: replace with a real acceptance criterion"
     },
     {
       "criterion_id": "FR-003",
-      "description": "Le système DOIT permettre de filtrer les candidatures par plage de dates sur la date de candidature, avec date de début et date de fin indépendamment optionnelles, bornes incluses.",
+      "description": "Verify FR-003 is satisfied",
       "proof_type": "automated_test",
-      "evidence": "tests/unit/candidature-filters.test.ts describe(\"filtrerCandidatures — filtre plage de dates (FR-003)\") — dateDebut seule exclut les dates antérieures et les candidatures sans date, dateDebut+dateFin ne conservent que l'intervalle bornes incluses, plage inversée renvoie [] sans erreur, dateDebut/dateFin tous deux null = aucune restriction; UI: page.tsx:200-217 (deux <input type=\"date\">, normalisation \"\" → null au onChange)",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata:reviewer",
-      "verified_at": "2026-08-05T12:00:00Z",
-      "notes": "Logique vérifiée en revue WP01, normalisation \"\"→null vérifiée explicitement en revue WP02."
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "TODO: replace with a real acceptance criterion"
     },
     {
       "criterion_id": "FR-004",
-      "description": "Les trois filtres (entreprise, statut, plage de dates) DOIVENT être combinables simultanément selon une logique ET (intersection des résultats de chaque filtre actif).",
+      "description": "Verify FR-004 is satisfied",
       "proof_type": "automated_test",
-      "evidence": "tests/unit/candidature-filters.test.ts describe(\"filtrerCandidatures — combinaison ET (FR-004)\") — recherche + statut actifs simultanément ne conservent que l'intersection (implémentation: un seul .filter() combinant 3 prédicats nommés via &&)",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata:reviewer",
-      "verified_at": "2026-07-30T00:00:00Z",
-      "notes": "Vérifié en revue WP01 (commit 411d432)."
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "TODO: replace with a real acceptance criterion"
     },
     {
       "criterion_id": "FR-005",
-      "description": "Les filtres DOIVENT s'appliquer à l'intérieur de la vue actuellement affichée (actives ou archivées, toggle existant de la mission archivage) sans en changer la sélection.",
-      "proof_type": "manual_verification",
-      "evidence": "src/app/candidatures/page.tsx:76 — le useEffect de fetch a pour unique dépendance [vue] ; l'état filtres (déclaré séparément) n'est ni lu ni modifié par cet effet ; quickstart.md Scenario 5",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata:reviewer",
-      "verified_at": "2026-08-05T12:00:00Z",
-      "notes": "Vérifié explicitement en revue WP02 : dependency array confirmé inchangé ([vue] uniquement)."
+      "description": "Verify FR-005 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "TODO: replace with a real acceptance criterion"
     },
     {
       "criterion_id": "FR-006",
-      "description": "Le système DOIT permettre de réinitialiser tous les filtres actifs en une seule action, restaurant la liste complète de la vue actuelle.",
+      "description": "Verify FR-006 is satisfied",
       "proof_type": "automated_test",
-      "evidence": "tests/unit/candidature-filters.test.ts describe(\"filtrerCandidatures — aucun filtre actif (FR-006)\") — filtresVides() renvoie l'équivalent de la liste d'entrée; UI: page.tsx bouton \"Réinitialiser les filtres\" → setFiltres(FILTRES_VIDES) en un seul appel d'état",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata:reviewer",
-      "verified_at": "2026-08-05T12:00:00Z",
-      "notes": "Logique de \"filtres vides\" vérifiée en revue WP01, bouton de réinitialisation vérifié en revue WP02."
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "TODO: replace with a real acceptance criterion"
     },
     {
       "criterion_id": "FR-007",
-      "description": "Le système DOIT afficher un état vide explicite et distinct quand des filtres actifs ne renvoient aucun résultat.",
-      "proof_type": "manual_verification",
-      "evidence": "src/app/candidatures/page.tsx:239-256 — deux branches conditionnelles mutuellement exclusives : \"Aucune candidature pour l'instant.\" (candidatures.length === 0, vue réellement vide) vs \"Aucune candidature ne correspond à ces critères.\" (candidatures.length > 0 && candidaturesFiltrees.length === 0, filtres actifs sans résultat, sans le CTA \"Ajouter ma première candidature\"); quickstart.md Scenario 6",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata:reviewer",
-      "verified_at": "2026-08-05T12:00:00Z",
-      "notes": "Vérifié en revue WP02 : les deux messages sont indépendamment atteignables et visuellement distincts."
+      "description": "Verify FR-007 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "TODO: replace with a real acceptance criterion"
     },
     {
       "criterion_id": "FR-008",
-      "description": "Les filtres DOIVENT s'appliquer sans rechargement complet de la page.",
-      "proof_type": "manual_verification",
-      "evidence": "src/app/candidatures/page.tsx:122-124 — candidaturesFiltrees dérivé synchroniquement dans le corps du composant via filtrerCandidatures(candidatures, filtres) (in-memory, aucun fetch) ; seul le useEffect [vue] déclenche un appel réseau, jamais un changement de filtres",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata:reviewer",
-      "verified_at": "2026-08-05T12:00:00Z",
-      "notes": "Confirmé en revue WP02 : aucune requête réseau déclenchée par un changement de filtre."
-    },
-    {
-      "criterion_id": "NFR-001",
-      "description": "Les contrôles de filtre et la liste filtrée DOIVENT rester utilisables et responsives à la fois sur mobile (référence 375px) et desktop (référence 1440px), sans chevauchement ni scroll horizontal.",
-      "proof_type": "manual_verification",
-      "evidence": "src/app/candidatures/candidatures.module.css — .filterBar/.filterField/.statutCheckboxGroup/.dateRangeRow, disposition mobile-first empilée avec un point de rupture à 640px (cohérent avec .viewToggle/.toggleButton déjà existants dans ce fichier), cibles tactiles ≥ 2.5rem",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata:reviewer",
-      "verified_at": "2026-08-05T12:00:00Z",
-      "notes": "Vérifié par lecture de code (pas de navigateur disponible dans l'environnement agent) ; aucune régression visuelle identifiée sur les classes existantes réutilisées."
-    },
-    {
-      "criterion_id": "NFR-002",
-      "description": "Le résultat filtré DOIT se mettre à jour en moins d'une seconde perçue après une modification de filtre, pour un volume de candidatures typique d'un usage personnel (jusqu'à quelques centaines d'entrées).",
-      "proof_type": "manual_verification",
-      "evidence": "Filtrage synchrone en mémoire (un seul Array.prototype.filter sur des données déjà chargées), aucun debounce introduit ; satisfait par construction à l'échelle de données visée (recherche.md Décision 1 et 3)",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata:reviewer",
-      "verified_at": "2026-08-05T12:00:00Z",
-      "notes": "Pas de mesure de performance formelle (non requise à ce volume de données) — garantie structurelle par l'absence de round-trip réseau et de debounce."
+      "description": "Verify FR-008 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "TODO: replace with a real acceptance criterion"
     }
-  ]
+  ],
+  "negative_invariants": []
 }
