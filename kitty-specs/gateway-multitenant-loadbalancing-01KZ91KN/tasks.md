@@ -26,11 +26,11 @@
 | T017 | Mettre à jour les routes API candidatures/entretiens pour lire l'en-tête `X-Utilisateur-Id` | WP04 | |
 | T018 | Audit du contrat de scoping (data-model.md) sur chaque fonction modifiée | WP04 | |
 | T019 | Tests unitaires d'isolation multi-tenant (SC-001) | WP04 | [P] |
-| T020 | `gateway/config.ts` | WP05 | [P] |
-| T021 | `gateway/auth-check.ts` | WP05 | |
-| T022 | `gateway/rate-limiter.ts` | WP05 | [P] |
-| T023 | `gateway/server.ts` (routage public/protégé, orchestration) | WP05 | |
-| T024 | Tests unitaires `auth-check.ts` + `rate-limiter.ts` | WP05 | [P] |
+| T020 | `gateway/config.ts` | WP05 | [D] |
+| T021 | `gateway/auth-check.ts` | WP05 | | [D] |
+| T022 | `gateway/rate-limiter.ts` | WP05 | [D] |
+| T023 | `gateway/server.ts` (routage public/protégé, orchestration) | WP05 | | [D] |
+| T024 | Tests unitaires `auth-check.ts` + `rate-limiter.ts` | WP05 | [D] |
 | T025 | `gateway/load-balancer.ts` (round-robin, registre de santé) | WP06 | |
 | T026 | Contrôle de santé périodique + filet de sécurité passif | WP06 | |
 | T027 | Route `GET /api/health` (application) | WP06 | [P] |
