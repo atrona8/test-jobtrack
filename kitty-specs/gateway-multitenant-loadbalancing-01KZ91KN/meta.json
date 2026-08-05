@@ -1,0 +1,15 @@
+{
+  "coordination_branch": "kitty/mission-gateway-multitenant-loadbalancing-01KZ91KN",
+  "created_at": "2026-08-05T13:25:36.321909+00:00",
+  "flattened": false,
+  "friendly_name": "Gateway, auth multi-tenant et load balancing",
+  "mission_id": "01KZ91KNDZV5122QHD5S6982DX",
+  "mission_number": null,
+  "mission_slug": "gateway-multitenant-loadbalancing-01KZ91KN",
+  "mission_type": "software-dev",
+  "purpose_context": "JobTrack était jusqu'ici une application mono-utilisateur, mono-instance, sur SQLite. Cette mission introduit un vrai système de comptes avec isolation des données par utilisateur (multi-tenant), migre le stockage vers Postgres (condition nécessaire pour des écritures concurrentes sûres entre plusieurs instances), ajoute une passerelle API (routage, authentification, rate limiting) et un répartiteur de charge devant N instances identiques de l'application, validés localement via une simulation docker-compose. Le critère de succès principal est la haute disponibilité : la perte d'une instance ne doit pas interrompre le service.",
+  "purpose_tldr": "Faire évoluer JobTrack vers un déploiement multi-instance résilient : comptes utilisateurs isolés (multi-tenant), passerelle API unique (auth + rate limiting + routage) devant plusieurs instances équilibrées en charge, sur Postgres partagé.",
+  "slug": "gateway-multitenant-loadbalancing-01KZ91KN",
+  "target_branch": "feat/jobtrack-candidatures",
+  "topology": "coord"
+}
