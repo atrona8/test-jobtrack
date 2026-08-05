@@ -19,7 +19,7 @@ subtasks:
 - T010
 phase: Phase 1 - Fondation
 assignee: ''
-agent: "claude"
+agent: "claude:sonnet:reviewer-renata:reviewer"
 agent_profile: node-norris
 authoritative_surface: src/lib/auth.ts
 create_intent:
@@ -37,6 +37,7 @@ owned_files:
 execution_mode: code_change
 role: implementer
 tags: []
+shell_pid: "58315"
 history:
 - at: '2026-08-05T13:45:00Z'
   actor: system
@@ -271,3 +272,7 @@ Success signifie :
 > **CRITICAL**: Activity log entries MUST be in chronological order (oldest first, newest last).
 
 - 2026-08-05T13:45:00Z – system – Prompt created.
+- 2026-08-05T14:53:48Z – claude:sonnet:node-norris:implementer – shell_pid=55589 – Assigned agent via action command
+- 2026-08-05T15:04:45Z – claude:sonnet:node-norris:implementer – shell_pid=55589 – Ready for review: src/lib/auth.ts (hacherMotDePasse/verifierMotDePasse via crypto.scrypt+timingSafeEqual, creerCompte, authentifier with identical null for unknown-id/wrong-password, creerSession/validerSession/invaliderSession) + 3 routes (register 201/409/400, login 200/401/400, logout 204 idempotent) matching contracts/auth-api.yaml exactly. tests/unit/auth.test.ts: 13/13 passing against dedicated Postgres db jobtrack_test_lane_b (docker jobtrack-dev-postgres on :5434, DB created and migrated by me, separate from shared jobtrack dev DB). Manually curl-verified all 3 routes incl. cookie shape and identical 401 message. npx tsc --noEmit clean for all owned files. Full npx vitest run: 9 pre-existing failing suites are WP01's known SQLite-vs-Postgres schema mismatch (unrelated files, out of scope). No new npm dependency; package.json untouched.
+- 2026-08-05T15:05:30Z – claude:sonnet:reviewer-renata:reviewer – shell_pid=58315 – Started review via action command
+- 2026-08-05T15:09:09Z – user – shell_pid=58315 – Review passed: crypto.scrypt hashing w/ per-password random salt + timingSafeEqual verified in code and independently re-run (13/13 tests green against a fresh reviewer-owned Postgres db); authentifier() confirmed byte-identical null on unknown-identifiant vs wrong-password, with the unknown path performing a real dummy scrypt derivation (same N/r/p/keylen as the genuine path) so both branches cost the same, not a short-circuit; no sensitive field ever returned/logged; session tokens are randomBytes(32); cookie httpOnly+sameSite=lax; logout is idempotent (204 unconditionally); commit 4476b2e touches exactly the 5 owned files, package.json untouched; tsc --noEmit clean on all WP02 files (pre-existing errors are in WP01-owned candidature fixtures, out of scope). All anti-pattern checklist items PASS.
