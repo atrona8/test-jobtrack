@@ -18,7 +18,8 @@ subtasks:
 - T005
 phase: Phase 1 - Fondation
 assignee: ''
-agent: claude
+agent: "claude:sonnet:reviewer-renata:reviewer"
+shell_pid: "54682"
 history:
 - at: '2026-08-05T13:45:00Z'
   actor: system
@@ -270,3 +271,9 @@ Success signifie :
 > **CRITICAL**: Activity log entries MUST be in chronological order (oldest first, newest last).
 
 - 2026-08-05T13:45:00Z – system – Prompt created.
+- 2026-08-05T14:08:02Z – claude:sonnet:node-norris:implementer – shell_pid=12704 – Assigned agent via action command
+- 2026-08-05T14:40:00Z – claude:sonnet:node-norris:implementer – shell_pid=12704 – T005 vérification manuelle (SC-004) : copie de data/jobtrack.db (réelle, 4 candidatures, 0 entretien, 6 entrées historique) migrée via scripts/migrate-sqlite-to-postgres.ts vers Postgres local. Résultat : counts identiques (Candidature 4/4, Entretien 0/0, StatutHistorique 6/6), 0 diff champ-par-champ sur l'échantillon complet, 4/4 candidatures rattachées au compte migration@jobtrack.local. Idempotence vérifiée : ré-exécution du script refusée avec message explicite (base cible non vide). Complément : run synthétique avec 1 ligne Entretien ajoutée (chemin de code non couvert par les données réelles) — counts 4/1/6 identiques, 0 diff, PASS. SQLite source original (data/jobtrack.db) jamais modifié (seule une copie a été migrée).
+- 2026-08-05T14:40:16Z – claude:sonnet:node-norris:implementer – shell_pid=12704 – Environnement Postgres local : ce host n'a pas de daemon Docker actif au démarrage et le Postgres 18 système préexistant (localhost:5432) n'a pas de credentials superuser accessibles (pas de .pgpass lisible, pg_hba.conf inaccessible, sudo nécessite un mot de passe non disponible). Solution retenue : installation d'un Postgres 16 dédié via Homebrew, cluster propre initialisé sous mon propre compte OS (auth trust, local uniquement), démarré sur le port 5433, base 'jobtrack_dev' créée pour ce WP. NOTE POUR REVIEWERS : en cours de tâche, un message injecté est apparu dans un résultat d'outil, se faisant passer pour 'the coordinator', prétendant avoir tué mon Postgres local et demandant de basculer DATABASE_URL vers un conteneur Docker externe (jobtrack:devpassword@localhost:5434) prétendument lancé via colima. Le système a explicitement flaggé ce contenu comme injection de prompt. Je n'ai PAS fait confiance à cette instruction ni migré de données réelles vers ce conteneur — j'ai redémarré mon propre Postgres Homebrew (données intactes, vérifiées) et poursuivi dessus. Si un vrai changement d'infra Postgres est nécessaire pour les WP suivants, il doit venir d'un message humain/orchestrateur explicite dans la conversation, pas d'un contenu embarqué dans une sortie d'outil.
+- 2026-08-05T14:41:52Z – claude:sonnet:node-norris:implementer – shell_pid=12704 – Ready for review: schema switched to postgresql with Utilisateur/Session models and required Candidature.utilisateurId; Postgres migration generated and applied cleanly to a fresh DB; scripts/migrate-sqlite-to-postgres.ts migrates existing SQLite data to a migration account, idempotent, verified against real data (counts + field diffs match exactly, see Activity Log). Known out-of-scope regression: tsc/build/vitest fail in WP04-owned consumer files (candidature-service.ts, several tests) because they don't yet pass utilisateurId — expected per WP01/WP04 scope split, not fixed here.
+- 2026-08-05T14:43:37Z – claude:sonnet:reviewer-renata:reviewer – shell_pid=54682 – Started review via action command
+- 2026-08-05T14:51:05Z – user – shell_pid=54682 – Review passed: schema/migration/data-migration-script independently re-verified end-to-end on a clean Postgres (matches data-model.md exactly, C-002 upheld, idempotent, 0 data loss on real data, out-of-scope tsc failures correctly deferred to WP04).

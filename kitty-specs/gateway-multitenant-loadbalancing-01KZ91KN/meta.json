@@ -11,5 +11,7 @@
   "purpose_tldr": "Faire évoluer JobTrack vers un déploiement multi-instance résilient : comptes utilisateurs isolés (multi-tenant), passerelle API unique (auth + rate limiting + routage) devant plusieurs instances équilibrées en charge, sur Postgres partagé.",
   "slug": "gateway-multitenant-loadbalancing-01KZ91KN",
   "target_branch": "feat/jobtrack-candidatures",
-  "topology": "coord"
+  "topology": "coord",
+  "vcs": "git",
+  "vcs_locked_at": "2026-08-05T14:07:57.197262+00:00"
 }
