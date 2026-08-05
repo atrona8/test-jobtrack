@@ -12,11 +12,11 @@
 | T003 | Script de migration des données existantes (compte de migration) | WP01 | | [D] |
 | T004 | Config d'environnement Postgres (`.env.example`, `DATABASE_URL`) | WP01 | [D] |
 | T005 | Vérification manuelle : aucune perte de donnée post-migration (quickstart Scénario 7) | WP01 | | [D] |
-| T006 | `src/lib/auth.ts` — hachage, création de compte, vérification, sessions | WP02 | |
-| T007 | Route `POST /api/auth/register` | WP02 | |
-| T008 | Route `POST /api/auth/login` | WP02 | |
-| T009 | Route `POST /api/auth/logout` | WP02 | |
-| T010 | Tests unitaires `auth.ts` | WP02 | [P] |
+| T006 | `src/lib/auth.ts` — hachage, création de compte, vérification, sessions | WP02 | | [D] |
+| T007 | Route `POST /api/auth/register` | WP02 | | [D] |
+| T008 | Route `POST /api/auth/login` | WP02 | | [D] |
+| T009 | Route `POST /api/auth/logout` | WP02 | | [D] |
+| T010 | Tests unitaires `auth.ts` | WP02 | [D] |
 | T011 | Page d'inscription | WP03 | |
 | T012 | Page de connexion | WP03 | |
 | T013 | Lien déconnexion + état connecté dans la NavBar existante | WP03 | |
