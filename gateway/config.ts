@@ -43,12 +43,27 @@ export const RATE_LIMIT_WINDOW_MS: number = Number.parseInt(
 );
 
 /**
+ * Préfixes publics : tout chemin commençant par l'un de ces préfixes est
+ * public, sans session valide (comparaison par préfixe, pas exacte — voir
+ * `gateway/server.ts`).
+ *
+ * `/_next/` : assets statiques générés par Next.js (CSS, JS, fonts) —
+ * nécessaires pour que /inscription et /connexion s'affichent correctement
+ * pour un visiteur non authentifié (bug découvert manuellement le
+ * 2026-08-06 : sans cette entrée, chaque asset de ces deux pages recevait
+ * un 401, page rendue sans style). Ne contiennent aucune donnée utilisateur
+ * — servir ce préfixe sans session ne constitue pas une fuite.
+ */
+export const PREFIXES_PUBLICS: readonly string[] = ["/_next/"];
+
+/**
  * Routes publiques : accessibles sans session valide (FR-007). Liste
  * exhaustive et unique dans tout `gateway/` — `server.ts` ne doit jamais
  * coder cette liste en dur ailleurs.
  *
  * Comparaison exacte contre `req.url` (sans query string, voir
- * `gateway/server.ts`).
+ * `gateway/server.ts`). Pour une comparaison par préfixe, voir
+ * `PREFIXES_PUBLICS` ci-dessus.
  */
 export const ROUTES_PUBLIQUES: readonly string[] = [
   "/api/auth/register",
@@ -56,4 +71,5 @@ export const ROUTES_PUBLIQUES: readonly string[] = [
   "/inscription",
   "/connexion",
   "/api/health",
+  "/favicon.ico",
 ];

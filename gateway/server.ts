@@ -10,7 +10,12 @@
 // standard, testable indépendamment via Vitest (voir `tests/unit/gateway/`).
 import http from "node:http";
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { APP_INSTANCE_URLS, GATEWAY_PORT, ROUTES_PUBLIQUES } from "./config";
+import {
+  APP_INSTANCE_URLS,
+  GATEWAY_PORT,
+  PREFIXES_PUBLICS,
+  ROUTES_PUBLIQUES,
+} from "./config";
 import { verifierSessionRequete } from "./auth-check";
 import { verifierEtIncrementer } from "./rate-limiter";
 import {
@@ -46,7 +51,20 @@ function extrairePathname(url: string | undefined): string {
 }
 
 function estRoutePublique(pathname: string): boolean {
-  return ROUTES_PUBLIQUES.includes(pathname);
+  return (
+    ROUTES_PUBLIQUES.includes(pathname) ||
+    PREFIXES_PUBLICS.some((prefixe) => pathname.startsWith(prefixe))
+  );
+}
+
+/**
+ * Une requête de navigation de page (pas un appel API) : le navigateur
+ * attend du HTML/une redirection, pas un corps texte brut. `/api/` reste
+ * exclu pour ne jamais changer le contrat des appels programmatiques
+ * (toujours un code de statut, jamais une redirection surprise).
+ */
+function estRequetePage(pathname: string): boolean {
+  return !pathname.startsWith("/api/");
 }
 
 function repondre(res: ServerResponse, statut: number, corps: string): void {
@@ -58,6 +76,21 @@ function repondre(res: ServerResponse, statut: number, corps: string): void {
     "Content-Length": Buffer.byteLength(corps),
   });
   res.end(corps);
+}
+
+/**
+ * Un visiteur non authentifié qui navigue vers une page protégée (y
+ * compris `/`, qui n'a pas de page d'accueil publique dédiée) est redirigé
+ * vers `/connexion` plutôt que de recevoir un `401` en texte brut — celle-ci
+ * fait office de page d'accueil de fait pour un visiteur anonyme (avec un
+ * lien vers `/inscription`).
+ */
+function rediriger(res: ServerResponse, emplacement: string): void {
+  if (res.headersSent) {
+    return;
+  }
+  res.writeHead(302, { Location: emplacement });
+  res.end();
 }
 
 function adresseIp(req: IncomingMessage): string {
@@ -148,10 +181,20 @@ async function traiterRequete(
   if (!publique) {
     // Route protégée : la session est vérifiée AVANT toute autre étape.
     // Échec → 401 immédiat, la requête n'est jamais transmise à une
-    // instance (FR-006).
+    // instance (FR-006). Pour un appel API (`/api/...`), le contrat reste
+    // un `401` (FR-006 au sens strict — les appelants programmatiques
+    // attendent un code de statut, jamais une redirection surprise). Pour
+    // une navigation de page (ex: `/`, qui n'a pas de page d'accueil
+    // publique dédiée), on redirige vers `/connexion` plutôt que d'afficher
+    // un `401` en texte brut au visiteur — la requête n'atteint toujours
+    // aucune instance dans les deux cas.
     utilisateurId = await verifierSessionRequete(req);
     if (!utilisateurId) {
-      repondre(res, 401, "Non authentifié.");
+      if (estRequetePage(pathname)) {
+        rediriger(res, "/connexion");
+      } else {
+        repondre(res, 401, "Non authentifié.");
+      }
       return;
     }
   }
