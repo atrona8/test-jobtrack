@@ -17,7 +17,7 @@ subtasks:
 - T014
 phase: Phase 1 - Fondation
 assignee: ''
-agent: "claude"
+agent: "claude:sonnet:reviewer-renata:reviewer"
 agent_profile: frontend-freddy
 authoritative_surface: src/app/inscription/
 create_intent:
@@ -35,6 +35,7 @@ owned_files:
 execution_mode: code_change
 role: implementer
 tags: []
+shell_pid: "61595"
 history:
 - at: '2026-08-05T13:45:00Z'
   actor: system
@@ -238,3 +239,7 @@ Success signifie :
 > **CRITICAL**: Activity log entries MUST be in chronological order (oldest first, newest last).
 
 - 2026-08-05T13:45:00Z – system – Prompt created.
+- 2026-08-05T15:11:02Z – claude:sonnet:frontend-freddy:implementer – shell_pid=59013 – Assigned agent via action command
+- 2026-08-05T15:19:42Z – claude:sonnet:frontend-freddy:implementer – shell_pid=59013 – Ready for review: /inscription and /connexion pages built (T011/T012), calling POST /api/auth/register and /login respectively, redirecting to /candidatures on success and surfacing the exact API error message on 409/401/400. NavBar (T013) gets an additive 'Se déconnecter' button calling POST /api/auth/logout then redirecting to /connexion (no-op-safe, idempotent). CSS modules (T014) mirror candidatures.module.css conventions, mobile-first, no fixed widths. Verified: npx tsc --noEmit and npm run build clean for all 4 touched/created files (a pre-existing unrelated TS error in src/lib/candidature-service.ts + several test files, about a required Prisma 'utilisateur' relation, reproduces identically on the base branch before this WP's changes -- out of WP03 scope, not touched). Manually smoke-tested against a live dev server + dedicated throwaway Postgres DB: register/login/logout/duplicate-409/wrong-password-401/missing-field-400 all match contracts/auth-api.yaml exactly, login 401 message identical for unknown-identifiant vs wrong-password (no information leak).
+- 2026-08-05T15:20:39Z – claude:sonnet:reviewer-renata:reviewer – shell_pid=61595 – Started review via action command
+- 2026-08-05T15:25:55Z – user – shell_pid=61595 – Review passed: verified live against dev server + throwaway Postgres DB — 401 message byte-identical for unknown-id vs wrong-password, cookie httpOnly, no localStorage/sessionStorage, NavBar additive (all 4 existing links + logout render correctly), commit touches only the 5 owned files, tsc clean on owned files.

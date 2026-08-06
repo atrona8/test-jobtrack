@@ -22,7 +22,7 @@ subtasks:
 - T024
 phase: Phase 2 - Passerelle
 assignee: ''
-agent: "claude"
+agent: "claude:sonnet:reviewer-renata:reviewer"
 agent_profile: node-norris
 authoritative_surface: gateway/
 create_intent:
@@ -42,6 +42,7 @@ owned_files:
 execution_mode: code_change
 role: implementer
 tags: []
+shell_pid: "64941"
 history:
 - at: '2026-08-05T13:45:00Z'
   actor: system
@@ -269,3 +270,7 @@ Success signifie, exactement conforme à `contracts/gateway-behavior.md` :
 > **CRITICAL**: Activity log entries MUST be in chronological order (oldest first, newest last).
 
 - 2026-08-05T13:45:00Z – system – Prompt created.
+- 2026-08-05T15:12:11Z – claude:sonnet:node-norris:implementer – shell_pid=59561 – Assigned agent via action command
+- 2026-08-05T15:29:36Z – claude:sonnet:node-norris:implementer – shell_pid=59561 – Ready for review: gateway/ built (config, auth-check, rate-limiter, server) with instance-selection TODO(WP06). 12 new unit tests passing (auth-check + rate-limiter against dedicated jobtrack_test_lane_e Postgres DB). tsc --noEmit clean for gateway/ (pre-existing unrelated errors elsewhere from other in-progress WPs). Manual curl verification against a running Next instance (DB=lane_e) + gateway confirmed: protected route w/o cookie -> 401 with zero trace in app log; public route (/connexion) passed through untouched; burst beyond RATE_LIMIT_MAX -> fast 429. No new npm dependency. Only gateway/ and tests/unit/gateway/ committed.
+- 2026-08-05T15:30:24Z – claude:sonnet:reviewer-renata:reviewer – shell_pid=64941 – Started review via action command
+- 2026-08-05T15:40:47Z – user – shell_pid=64941 – Review passed: auth-check runs before rate-limit before proxy (both can reject pre-proxy, per contract), public-route list lives only in config.ts, zero new npm deps, TODO(WP06) clearly marked twice, 12/12 tests genuinely pass against Postgres, tsc clean for gateway/; @/ alias in src/lib/auth.ts is a reasonable WP06/build-tooling concern, not a WP05 gap.
