@@ -1,19 +1,24 @@
 import { execSync } from "node:child_process";
-import { existsSync, mkdirSync, rmSync } from "node:fs";
-import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { NextRequest } from "next/server";
+import type { PrismaClient } from "@prisma/client";
 
 // Black-box integration tests over the actual Next.js route handlers
 // (src/app/api/candidatures/**), driven exactly as documented in
-// contracts/candidatures-api.yaml. No import from candidature-service.ts
-// and no direct database access — only the route handlers' request/response
-// contract is exercised here (DIRECTIVE_036).
+// contracts/candidatures-api.yaml. No import from candidature-service.ts —
+// only the route handlers' request/response contract is exercised here
+// (DIRECTIVE_036). One direct Prisma call is made in `beforeAll` purely to
+// seed the fixed test utilisateur every request authenticates as (WP04
+// requires routes to read `X-Utilisateur-Id`) — this is fixture setup, not
+// a test of business logic, so it does not violate DIRECTIVE_036.
 //
-// Runs against a throwaway SQLite database, never data/jobtrack.db.
+// Runs against a dedicated Postgres database — never the development
+// database. `prisma/schema.prisma` now targets `postgresql` only
+// (gateway-multitenant-loadbalancing-01KZ91KN/WP01).
 
-const testDbPath = path.join(process.cwd(), "data", "test-candidatures-api.db");
-const testDbUrl = `file:${testDbPath}`;
+const testDatabaseUrl =
+  process.env.CANDIDATURES_API_TEST_DATABASE_URL ??
+  "postgresql://jobtrack:devpassword@localhost:5434/jobtrack_test_lane_d_candidatures_api";
 
 type CollectionRoute = typeof import("../../src/app/api/candidatures/route");
 type ItemRoute = typeof import("../../src/app/api/candidatures/[id]/route");
@@ -24,11 +29,13 @@ let collectionRoute: CollectionRoute;
 let itemRoute: ItemRoute;
 let statutRoute: StatutRoute;
 let archiveRoute: ArchiveRoute;
+let prisma: PrismaClient;
+let utilisateurId: string;
 
 function jsonRequest(url: string, method: string, body?: unknown) {
   return new NextRequest(url, {
     method,
-    headers: { "content-type": "application/json" },
+    headers: { "content-type": "application/json", "X-Utilisateur-Id": utilisateurId },
     body: body === undefined ? undefined : JSON.stringify(body),
   });
 }
@@ -38,30 +45,42 @@ function context(id: string) {
 }
 
 beforeAll(async () => {
-  mkdirSync(path.dirname(testDbPath), { recursive: true });
-  if (existsSync(testDbPath)) {
-    rmSync(testDbPath);
-  }
-
-  execSync("npx prisma db push --skip-generate", {
-    env: { ...process.env, DATABASE_URL: testDbUrl },
+  execSync("npx prisma db push --skip-generate --accept-data-loss", {
+    env: { ...process.env, DATABASE_URL: testDatabaseUrl },
     stdio: "inherit",
   });
 
-  process.env.DATABASE_URL = testDbUrl;
+  process.env.DATABASE_URL = testDatabaseUrl;
 
   collectionRoute = await import("../../src/app/api/candidatures/route");
   itemRoute = await import("../../src/app/api/candidatures/[id]/route");
   statutRoute = await import("../../src/app/api/candidatures/[id]/statut/route");
   archiveRoute = await import("../../src/app/api/candidatures/[id]/archive/route");
+  ({ prisma } = await import("../../src/lib/db"));
+
+  // Idempotent: a previous run that crashed before its own afterAll ran
+  // can leave this fixed identifiant behind — clear it first.
+  await prisma.statutHistorique.deleteMany();
+  await prisma.entretien.deleteMany();
+  await prisma.utilisateur.deleteMany();
+
+  const utilisateur = await prisma.utilisateur.create({
+    data: {
+      identifiant: "candidatures-api.test@jobtrack.local",
+      motDePasseHash: "n/a",
+      motDePasseSel: "n/a",
+    },
+  });
+  utilisateurId = utilisateur.id;
 });
 
 afterAll(async () => {
-  const { prisma } = await import("../../src/lib/db");
+  // StatutHistorique/Entretien don't cascade from Utilisateur (only
+  // Candidature does) — clear them first to avoid a foreign key violation.
+  await prisma.statutHistorique.deleteMany();
+  await prisma.entretien.deleteMany();
+  await prisma.utilisateur.deleteMany();
   await prisma.$disconnect();
-  if (existsSync(testDbPath)) {
-    rmSync(testDbPath);
-  }
 });
 
 describe("POST /api/candidatures", () => {
@@ -338,5 +357,28 @@ describe("POST /api/candidatures/{id}/statut", () => {
     );
 
     expect(response.status).toBe(404);
+  });
+});
+
+describe("X-Utilisateur-Id defensiveness (WP04, T017)", () => {
+  it("returns 401 on GET /api/candidatures when the header is absent", async () => {
+    const response = await collectionRoute.GET(
+      new NextRequest("http://localhost/api/candidatures", {
+        method: "GET",
+        headers: { "content-type": "application/json" },
+      })
+    );
+    expect(response.status).toBe(401);
+  });
+
+  it("returns 401 on POST /api/candidatures when the header is absent", async () => {
+    const response = await collectionRoute.POST(
+      new NextRequest("http://localhost/api/candidatures", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ entreprise: "NoHeaderCo", poste: "Dev" }),
+      })
+    );
+    expect(response.status).toBe(401);
   });
 });

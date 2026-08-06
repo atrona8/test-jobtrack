@@ -18,6 +18,11 @@ interface RouteContext {
 // CandidatureDetail (with historique) so the UI needs no extra round-trip,
 // same as the .../statut route.
 export async function POST(request: NextRequest, { params }: RouteContext) {
+  const utilisateurId = request.headers.get("X-Utilisateur-Id");
+  if (!utilisateurId) {
+    return NextResponse.json({ error: "Non authentifié." }, { status: 401 });
+  }
+
   const { id: rawId } = await params;
   const id = parseCandidatureId(rawId);
   if (id === null) {
@@ -44,11 +49,11 @@ export async function POST(request: NextRequest, { params }: RouteContext) {
 
   try {
     if (archivee) {
-      await archiverCandidature(id);
+      await archiverCandidature(utilisateurId, id);
     } else {
-      await desarchiverCandidature(id);
+      await desarchiverCandidature(utilisateurId, id);
     }
-    const candidature = await obtenirCandidatureDetail(id);
+    const candidature = await obtenirCandidatureDetail(utilisateurId, id);
     return NextResponse.json(serializeCandidatureDetail(candidature));
   } catch (error) {
     if (error instanceof NotFoundError) {

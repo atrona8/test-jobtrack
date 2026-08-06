@@ -17,6 +17,11 @@ interface RouteContext {
 // the CandidatureDetail (with refreshed historique) so the UI needs no
 // extra round-trip (NFR-003).
 export async function POST(request: NextRequest, { params }: RouteContext) {
+  const utilisateurId = request.headers.get("X-Utilisateur-Id");
+  if (!utilisateurId) {
+    return NextResponse.json({ error: "Non authentifié." }, { status: 401 });
+  }
+
   const { id: rawId } = await params;
   const id = parseCandidatureId(rawId);
   if (id === null) {
@@ -36,8 +41,8 @@ export async function POST(request: NextRequest, { params }: RouteContext) {
   const statut = (body as { statut?: unknown } | null)?.statut;
 
   try {
-    await changerStatut(id, statut);
-    const candidature = await obtenirCandidatureDetail(id);
+    await changerStatut(utilisateurId, id, statut);
+    const candidature = await obtenirCandidatureDetail(utilisateurId, id);
     return NextResponse.json(serializeCandidatureDetail(candidature));
   } catch (error) {
     if (error instanceof ValidationError) {

@@ -31,13 +31,13 @@
 | T022 | `gateway/rate-limiter.ts` | WP05 | [D] |
 | T023 | `gateway/server.ts` (routage public/protégé, orchestration) | WP05 | | [D] |
 | T024 | Tests unitaires `auth-check.ts` + `rate-limiter.ts` | WP05 | [D] |
-| T025 | `gateway/load-balancer.ts` (round-robin, registre de santé) | WP06 | | [D] |
-| T026 | Contrôle de santé périodique + filet de sécurité passif | WP06 | | [D] |
-| T027 | Route `GET /api/health` (application) | WP06 | [D] |
-| T028 | `Dockerfile` | WP06 | [D] |
-| T029 | `docker-compose.yml` (N instances + gateway + postgres) | WP06 | | [D] |
-| T030 | Tests unitaires `load-balancer.ts` | WP06 | [D] |
-| T031 | Vérification manuelle complète — quickstart.md Scénarios 1 à 6 | WP06 | | [D] |
+| T025 | `gateway/load-balancer.ts` (round-robin, registre de santé) | WP06 | |
+| T026 | Contrôle de santé périodique + filet de sécurité passif | WP06 | |
+| T027 | Route `GET /api/health` (application) | WP06 | [P] |
+| T028 | `Dockerfile` | WP06 | [P] |
+| T029 | `docker-compose.yml` (N instances + gateway + postgres) | WP06 | |
+| T030 | Tests unitaires `load-balancer.ts` | WP06 | [P] |
+| T031 | Vérification manuelle complète — quickstart.md Scénarios 1 à 6 | WP06 | |
 
 ## Work Packages
 

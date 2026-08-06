@@ -1,7 +1,6 @@
 import { execSync } from "node:child_process";
-import { existsSync, mkdirSync, rmSync } from "node:fs";
-import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import type { PrismaClient } from "@prisma/client";
 import type {
   ValidationError as ValidationErrorType,
   creerEntretien as CreerEntretienFn,
@@ -13,13 +12,27 @@ import type {
 import type { creerCandidature as CreerCandidatureFn } from "../../src/lib/candidature-service";
 
 // Exercises the business rules in entretien-service.ts directly (no HTTP
-// layer), against a throwaway SQLite database — never the development
-// database at data/jobtrack.db. Same convention as
-// tests/unit/candidature-service.test.ts.
+// layer), against a dedicated Postgres database — never the development
+// database. Unlike this file's original SQLite-based setup,
+// `prisma/schema.prisma` now targets `postgresql` only
+// (gateway-multitenant-loadbalancing-01KZ91KN/WP01), so this suite talks to
+// a real Postgres instance, following the pattern established by
+// tests/unit/auth.test.ts.
+//
+// entretien-service.ts's functions now require `utilisateurId` as their
+// first parameter — added as part of WP04 alongside candidature-service.ts
+// and dashboard-service.ts, even though entretien-service.ts is not in
+// WP04's owned_files list, because the entretiens API routes WP04 does own
+// call straight into this file, and FR-003/FR-004 of that mission require
+// entretiens to be isolated by compte too (see WP04's Activity Log for the
+// full rationale). This file is not about multi-tenant isolation itself
+// (see tests/unit/isolation-multitenant.test.ts for that), so a single
+// fixed test utilisateur is created once and reused throughout.
+const testDatabaseUrl =
+  process.env.ENTRETIEN_SERVICE_TEST_DATABASE_URL ??
+  "postgresql://jobtrack:devpassword@localhost:5434/jobtrack_test_lane_d_entretien_service";
 
-const testDbPath = path.join(process.cwd(), "data", "test-entretien-service.db");
-const testDbUrl = `file:${testDbPath}`;
-
+let prisma: PrismaClient;
 let creerEntretien: typeof CreerEntretienFn;
 let listerEntretiensAVenir: typeof ListerEntretiensAVenirFn;
 let listerEntretiensPourCandidature: typeof ListerEntretiensPourCandidatureFn;
@@ -28,18 +41,15 @@ let supprimerEntretien: typeof SupprimerEntretienFn;
 let ValidationError: typeof ValidationErrorType;
 let creerCandidature: typeof CreerCandidatureFn;
 
-beforeAll(async () => {
-  mkdirSync(path.dirname(testDbPath), { recursive: true });
-  if (existsSync(testDbPath)) {
-    rmSync(testDbPath);
-  }
+let utilisateurId: string;
 
-  execSync("npx prisma db push --skip-generate", {
-    env: { ...process.env, DATABASE_URL: testDbUrl },
+beforeAll(async () => {
+  execSync("npx prisma db push --skip-generate --accept-data-loss", {
+    env: { ...process.env, DATABASE_URL: testDatabaseUrl },
     stdio: "inherit",
   });
 
-  process.env.DATABASE_URL = testDbUrl;
+  process.env.DATABASE_URL = testDatabaseUrl;
 
   ({
     creerEntretien,
@@ -50,25 +60,43 @@ beforeAll(async () => {
     ValidationError,
   } = await import("../../src/lib/entretien-service"));
   ({ creerCandidature } = await import("../../src/lib/candidature-service"));
+  ({ prisma } = await import("../../src/lib/db"));
+
+  // Idempotent: a previous run that crashed before its own afterAll ran
+  // can leave this fixed identifiant behind — clear it first so beforeAll
+  // never fails on a stale unique constraint.
+  await prisma.entretien.deleteMany();
+  await prisma.statutHistorique.deleteMany();
+  await prisma.utilisateur.deleteMany();
+
+  const utilisateur = await prisma.utilisateur.create({
+    data: {
+      identifiant: "entretien-service.test@jobtrack.local",
+      motDePasseHash: "n/a",
+      motDePasseSel: "n/a",
+    },
+  });
+  utilisateurId = utilisateur.id;
 });
 
 afterAll(async () => {
-  const { prisma } = await import("../../src/lib/db");
+  // StatutHistorique/Entretien don't cascade from Utilisateur (only
+  // Candidature does) — clear them first to avoid a foreign key violation.
+  await prisma.entretien.deleteMany();
+  await prisma.statutHistorique.deleteMany();
+  await prisma.utilisateur.deleteMany();
   await prisma.$disconnect();
-  if (existsSync(testDbPath)) {
-    rmSync(testDbPath);
-  }
 });
 
 async function creerCandidatureDeTest(entreprise: string) {
-  return creerCandidature({ entreprise, poste: "Développeur" });
+  return creerCandidature(utilisateurId, { entreprise, poste: "Développeur" });
 }
 
 describe("creerEntretien", () => {
   it("creates a VISIO entretien with a lien and transitions the candidature to ENTRETIEN_PLANIFIE (FR-001, FR-004)", async () => {
     const candidature = await creerCandidatureDeTest("Acme Corp");
 
-    const entretien = await creerEntretien({
+    const entretien = await creerEntretien(utilisateurId, {
       candidatureId: candidature.id,
       dateHeure: new Date("2099-01-01T10:00:00.000Z"),
       mode: "VISIO",
@@ -80,7 +108,7 @@ describe("creerEntretien", () => {
     expect(entretien.adresse).toBeNull();
 
     const { obtenirCandidatureDetail } = await import("../../src/lib/candidature-service");
-    const detail = await obtenirCandidatureDetail(candidature.id);
+    const detail = await obtenirCandidatureDetail(utilisateurId, candidature.id);
     expect(detail.statutActif).toBe("ENTRETIEN_PLANIFIE");
   });
 
@@ -88,7 +116,7 @@ describe("creerEntretien", () => {
     const candidature = await creerCandidatureDeTest("NoLienCo");
 
     await expect(
-      creerEntretien({
+      creerEntretien(utilisateurId, {
         candidatureId: candidature.id,
         dateHeure: new Date("2099-01-01T10:00:00.000Z"),
         mode: "VISIO",
@@ -100,7 +128,7 @@ describe("creerEntretien", () => {
     const candidature = await creerCandidatureDeTest("NoAdresseCo");
 
     await expect(
-      creerEntretien({
+      creerEntretien(utilisateurId, {
         candidatureId: candidature.id,
         dateHeure: new Date("2099-01-01T10:00:00.000Z"),
         mode: "PRESENTIEL",
@@ -113,17 +141,28 @@ describe("creerEntretien", () => {
     const { changerStatut, obtenirCandidatureDetail } = await import(
       "../../src/lib/candidature-service"
     );
-    await changerStatut(candidature.id, "REFUSE");
+    await changerStatut(utilisateurId, candidature.id, "REFUSE");
 
-    await creerEntretien({
+    await creerEntretien(utilisateurId, {
       candidatureId: candidature.id,
       dateHeure: new Date("2099-01-01T10:00:00.000Z"),
       mode: "PRESENTIEL",
       adresse: "1 rue de Test",
     });
 
-    const detail = await obtenirCandidatureDetail(candidature.id);
+    const detail = await obtenirCandidatureDetail(utilisateurId, candidature.id);
     expect(detail.statutActif).toBe("ENTRETIEN_PLANIFIE");
+  });
+
+  it("throws a not-found error when candidatureId does not belong to utilisateurId", async () => {
+    await expect(
+      creerEntretien(utilisateurId, {
+        candidatureId: 999_999,
+        dateHeure: new Date("2099-01-01T10:00:00.000Z"),
+        mode: "VISIO",
+        lien: "https://meet.example.com/ghost",
+      })
+    ).rejects.toThrow();
   });
 });
 
@@ -133,7 +172,7 @@ describe("listerEntretiensAVenir", () => {
     const candidatureB = await creerCandidatureDeTest("UpcomingCoB");
 
     // Past — must not appear.
-    await creerEntretien({
+    await creerEntretien(utilisateurId, {
       candidatureId: candidatureA.id,
       dateHeure: new Date("2000-01-01T10:00:00.000Z"),
       mode: "VISIO",
@@ -145,20 +184,20 @@ describe("listerEntretiensAVenir", () => {
     const later = new Date("2099-06-01T10:00:00.000Z");
     const sooner = new Date("2099-02-01T10:00:00.000Z");
 
-    await creerEntretien({
+    await creerEntretien(utilisateurId, {
       candidatureId: candidatureA.id,
       dateHeure: later,
       mode: "VISIO",
       lien: "https://later.example.com",
     });
-    await creerEntretien({
+    await creerEntretien(utilisateurId, {
       candidatureId: candidatureB.id,
       dateHeure: sooner,
       mode: "PRESENTIEL",
       adresse: "2 rue Sooner",
     });
 
-    const upcoming = await listerEntretiensAVenir();
+    const upcoming = await listerEntretiensAVenir(utilisateurId);
     const dates = upcoming.map((e) => e.dateHeure.toISOString());
 
     expect(dates).not.toContain(new Date("2000-01-01T10:00:00.000Z").toISOString());
@@ -172,20 +211,20 @@ describe("listerEntretiensPourCandidature", () => {
   it("includes both past and future entretiens for the same candidature (FR-007)", async () => {
     const candidature = await creerCandidatureDeTest("HistoryCo");
 
-    await creerEntretien({
+    await creerEntretien(utilisateurId, {
       candidatureId: candidature.id,
       dateHeure: new Date("2000-01-01T10:00:00.000Z"),
       mode: "VISIO",
       lien: "https://past.example.com",
     });
-    await creerEntretien({
+    await creerEntretien(utilisateurId, {
       candidatureId: candidature.id,
       dateHeure: new Date("2099-01-01T10:00:00.000Z"),
       mode: "PRESENTIEL",
       adresse: "3 rue Future",
     });
 
-    const tous = await listerEntretiensPourCandidature(candidature.id);
+    const tous = await listerEntretiensPourCandidature(utilisateurId, candidature.id);
     expect(tous).toHaveLength(2);
   });
 });
@@ -196,9 +235,9 @@ describe("supprimerEntretien", () => {
     const { changerStatut, obtenirCandidatureDetail } = await import(
       "../../src/lib/candidature-service"
     );
-    await changerStatut(candidature.id, "REPONSE_RECUE");
+    await changerStatut(utilisateurId, candidature.id, "REPONSE_RECUE");
 
-    const entretien = await creerEntretien({
+    const entretien = await creerEntretien(utilisateurId, {
       candidatureId: candidature.id,
       dateHeure: new Date("2099-01-01T10:00:00.000Z"),
       mode: "VISIO",
@@ -207,14 +246,14 @@ describe("supprimerEntretien", () => {
 
     // creerEntretien already moved status to ENTRETIEN_PLANIFIE; move it
     // somewhere else manually to prove deletion doesn't revert or touch it.
-    await changerStatut(candidature.id, "OFFRE_RECUE");
+    await changerStatut(utilisateurId, candidature.id, "OFFRE_RECUE");
 
-    await supprimerEntretien(entretien.id);
+    await supprimerEntretien(utilisateurId, entretien.id);
 
-    const restants = await listerEntretiensPourCandidature(candidature.id);
+    const restants = await listerEntretiensPourCandidature(utilisateurId, candidature.id);
     expect(restants).toHaveLength(0);
 
-    const detail = await obtenirCandidatureDetail(candidature.id);
+    const detail = await obtenirCandidatureDetail(utilisateurId, candidature.id);
     expect(detail.statutActif).toBe("OFFRE_RECUE");
   });
 });
@@ -223,14 +262,14 @@ describe("modifierEntretien", () => {
   it("switching VISIO -> PRESENTIEL sets adresse and explicitly clears the stale lien to null (regression guard, analysis-report.md I1)", async () => {
     const candidature = await creerCandidatureDeTest("SwitchModeCo");
 
-    const entretien = await creerEntretien({
+    const entretien = await creerEntretien(utilisateurId, {
       candidatureId: candidature.id,
       dateHeure: new Date("2099-01-01T10:00:00.000Z"),
       mode: "VISIO",
       lien: "https://meet.example.com/stale",
     });
 
-    const modifie = await modifierEntretien(entretien.id, {
+    const modifie = await modifierEntretien(utilisateurId, entretien.id, {
       mode: "PRESENTIEL",
       adresse: "4 rue Nouvelle",
     });
@@ -239,7 +278,6 @@ describe("modifierEntretien", () => {
     expect(modifie.adresse).toBe("4 rue Nouvelle");
     expect(modifie.lien).toBeNull();
 
-    const { prisma } = await import("../../src/lib/db");
     const relu = await prisma.entretien.findUniqueOrThrow({ where: { id: entretien.id } });
     expect(relu.lien).toBeNull();
     expect(relu.adresse).toBe("4 rue Nouvelle");
@@ -248,7 +286,7 @@ describe("modifierEntretien", () => {
   it("rejects a modification that would violate the XOR rule on the merged state (FR-002)", async () => {
     const candidature = await creerCandidatureDeTest("BadModifCo");
 
-    const entretien = await creerEntretien({
+    const entretien = await creerEntretien(utilisateurId, {
       candidatureId: candidature.id,
       dateHeure: new Date("2099-01-01T10:00:00.000Z"),
       mode: "VISIO",
@@ -258,7 +296,7 @@ describe("modifierEntretien", () => {
     // Switching to PRESENTIEL without providing an adresse must fail even
     // though no field individually looks wrong in isolation.
     await expect(
-      modifierEntretien(entretien.id, { mode: "PRESENTIEL" })
+      modifierEntretien(utilisateurId, entretien.id, { mode: "PRESENTIEL" })
     ).rejects.toThrow(ValidationError);
   });
 });

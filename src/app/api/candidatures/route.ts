@@ -21,11 +21,17 @@ import {
 // (candidature-service.ts) which returns everything when called with no
 // arguments.
 export async function GET(request: NextRequest) {
+  const utilisateurId = request.headers.get("X-Utilisateur-Id");
+  if (!utilisateurId) {
+    return NextResponse.json({ error: "Non authentifié." }, { status: 401 });
+  }
+
   const archiveeParam = request.nextUrl.searchParams.get("archivee");
   const archivee =
     archiveeParam === "true" ? true : archiveeParam === "false" ? false : undefined;
 
   const candidatures = await listerCandidatures(
+    utilisateurId,
     archivee === undefined ? { archivee: false } : { archivee }
   );
   return NextResponse.json(candidatures.map(serializeCandidatureDetail));
@@ -33,6 +39,11 @@ export async function GET(request: NextRequest) {
 
 // POST /api/candidatures — create a candidature (FR-001, FR-002, FR-003).
 export async function POST(request: NextRequest) {
+  const utilisateurId = request.headers.get("X-Utilisateur-Id");
+  if (!utilisateurId) {
+    return NextResponse.json({ error: "Non authentifié." }, { status: 401 });
+  }
+
   let body: unknown;
   try {
     body = await request.json();
@@ -52,7 +63,8 @@ export async function POST(request: NextRequest) {
 
   try {
     const candidature = await creerCandidature(
-      body as Parameters<typeof creerCandidature>[0]
+      utilisateurId,
+      body as Parameters<typeof creerCandidature>[1]
     );
     return NextResponse.json(serializeCandidature(candidature), {
       status: 201,

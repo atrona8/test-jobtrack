@@ -88,7 +88,10 @@ function estChaineNonVide(value: unknown): value is string {
  * candidature's history is never empty (keeps FR-010 consistent from the
  * very first record).
  */
-export async function creerCandidature(input: CreerCandidatureInput) {
+export async function creerCandidature(
+  utilisateurId: string,
+  input: CreerCandidatureInput
+) {
   if (!estChaineNonVide(input?.entreprise) || !estChaineNonVide(input?.poste)) {
     throw new ValidationError(
       "Les champs 'entreprise' et 'poste' sont obligatoires."
@@ -98,6 +101,7 @@ export async function creerCandidature(input: CreerCandidatureInput) {
   return prisma.$transaction(async (tx) => {
     const candidature = await tx.candidature.create({
       data: {
+        utilisateurId,
         entreprise: input.entreprise.trim(),
         poste: input.poste.trim(),
         dateCandidature: toDate(input.dateCandidature) ?? null,
@@ -128,10 +132,11 @@ export async function creerCandidature(input: CreerCandidatureInput) {
  * statutActif — that is exclusively the job of changerStatut.
  */
 export async function mettreAJourCandidature(
+  utilisateurId: string,
   id: number,
   updates: MettreAJourCandidatureInput
 ) {
-  const existing = await prisma.candidature.findUnique({ where: { id } });
+  const existing = await prisma.candidature.findUnique({ where: { id, utilisateurId } });
   if (!existing) {
     throw new NotFoundError(`Candidature ${id} introuvable.`);
   }
@@ -144,7 +149,7 @@ export async function mettreAJourCandidature(
   }
 
   return prisma.candidature.update({
-    where: { id },
+    where: { id, utilisateurId },
     data: {
       ...(updates.entreprise !== undefined && { entreprise: updates.entreprise.trim() }),
       ...(updates.poste !== undefined && { poste: updates.poste.trim() }),
@@ -169,12 +174,16 @@ export async function mettreAJourCandidature(
  * single Prisma transaction (research.md — atomicité): either both writes
  * land or neither does, so statutActif and the history can never diverge.
  */
-export async function changerStatut(id: number, nouveauStatut: unknown) {
+export async function changerStatut(
+  utilisateurId: string,
+  id: number,
+  nouveauStatut: unknown
+) {
   if (!estStatutValide(nouveauStatut)) {
     throw new ValidationError(`Statut invalide: ${String(nouveauStatut)}`);
   }
 
-  const existing = await prisma.candidature.findUnique({ where: { id } });
+  const existing = await prisma.candidature.findUnique({ where: { id, utilisateurId } });
   if (!existing) {
     throw new NotFoundError(`Candidature ${id} introuvable.`);
   }
@@ -183,7 +192,7 @@ export async function changerStatut(id: number, nouveauStatut: unknown) {
 
   const [candidature] = await prisma.$transaction([
     prisma.candidature.update({
-      where: { id },
+      where: { id, utilisateurId },
       data: { statutActif: nouveauStatut },
     }),
     prisma.statutHistorique.create({
@@ -207,13 +216,13 @@ export async function changerStatut(id: number, nouveauStatut: unknown) {
  * Works regardless of statutActif; never touches statutActif,
  * historique, or entretiens (C-002, NFR-002).
  */
-export async function archiverCandidature(id: number) {
-  const existing = await prisma.candidature.findUnique({ where: { id } });
+export async function archiverCandidature(utilisateurId: string, id: number) {
+  const existing = await prisma.candidature.findUnique({ where: { id, utilisateurId } });
   if (!existing) {
     throw new NotFoundError(`Candidature ${id} introuvable.`);
   }
   return prisma.candidature.update({
-    where: { id },
+    where: { id, utilisateurId },
     data: { archivee: true },
   });
 }
@@ -221,13 +230,13 @@ export async function archiverCandidature(id: number) {
 /**
  * Reverses archiverCandidature (FR-006). Symmetric operation.
  */
-export async function desarchiverCandidature(id: number) {
-  const existing = await prisma.candidature.findUnique({ where: { id } });
+export async function desarchiverCandidature(utilisateurId: string, id: number) {
+  const existing = await prisma.candidature.findUnique({ where: { id, utilisateurId } });
   if (!existing) {
     throw new NotFoundError(`Candidature ${id} introuvable.`);
   }
   return prisma.candidature.update({
-    where: { id },
+    where: { id, utilisateurId },
     data: { archivee: false },
   });
 }
@@ -249,9 +258,15 @@ export interface ListerCandidaturesOptions {
 // `options.archivee` is an optional filter (WP02's API route layer decides
 // the default; calling this with no arguments must keep returning both
 // archived and active candidatures — see research.md).
-export async function listerCandidatures(options?: ListerCandidaturesOptions) {
+export async function listerCandidatures(
+  utilisateurId: string,
+  options?: ListerCandidaturesOptions
+) {
   return prisma.candidature.findMany({
-    where: options?.archivee !== undefined ? { archivee: options.archivee } : undefined,
+    where: {
+      utilisateurId,
+      ...(options?.archivee !== undefined ? { archivee: options.archivee } : {}),
+    },
     orderBy: { creeLe: "desc" },
     include: {
       historique: { orderBy: [{ changeLe: "asc" }, { id: "asc" }] },
@@ -260,9 +275,9 @@ export async function listerCandidatures(options?: ListerCandidaturesOptions) {
 }
 
 /** Candidature + full chronological historique (FR-010). */
-export async function obtenirCandidatureDetail(id: number) {
+export async function obtenirCandidatureDetail(utilisateurId: string, id: number) {
   const candidature = await prisma.candidature.findUnique({
-    where: { id },
+    where: { id, utilisateurId },
     include: {
       historique: { orderBy: [{ changeLe: "asc" }, { id: "asc" }] },
     },

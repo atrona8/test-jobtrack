@@ -1,20 +1,24 @@
 import { execSync } from "node:child_process";
-import { existsSync, mkdirSync, rmSync } from "node:fs";
-import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { NextRequest } from "next/server";
+import type { PrismaClient } from "@prisma/client";
 
 // Black-box integration tests over the actual Next.js route handlers
 // (src/app/api/entretiens/**), driven exactly as documented in
-// contracts/entretiens-api.yaml. No import from entretien-service.ts and no
-// direct database access — only the route handlers' request/response
-// contract is exercised here, mirroring
-// tests/integration/candidatures-api.test.ts's own DIRECTIVE_036 convention.
+// contracts/entretiens-api.yaml. No import from entretien-service.ts —
+// only the route handlers' request/response contract is exercised here,
+// mirroring tests/integration/candidatures-api.test.ts's own DIRECTIVE_036
+// convention (one direct Prisma call in `beforeAll` seeds the fixed test
+// utilisateur every request authenticates as; that is fixture setup, not a
+// test of business logic).
 //
-// Runs against a throwaway SQLite database, never data/jobtrack.db.
+// Runs against a dedicated Postgres database — never the development
+// database. `prisma/schema.prisma` now targets `postgresql` only
+// (gateway-multitenant-loadbalancing-01KZ91KN/WP01).
 
-const testDbPath = path.join(process.cwd(), "data", "test-entretiens-api.db");
-const testDbUrl = `file:${testDbPath}`;
+const testDatabaseUrl =
+  process.env.ENTRETIENS_API_TEST_DATABASE_URL ??
+  "postgresql://jobtrack:devpassword@localhost:5434/jobtrack_test_lane_d_entretiens_api";
 
 type EntretiensCollectionRoute = typeof import("../../src/app/api/entretiens/route");
 type EntretiensItemRoute = typeof import("../../src/app/api/entretiens/[id]/route");
@@ -25,11 +29,13 @@ let entretiensCollectionRoute: EntretiensCollectionRoute;
 let entretiensItemRoute: EntretiensItemRoute;
 let candidaturesCollectionRoute: CandidaturesCollectionRoute;
 let candidaturesItemRoute: CandidaturesItemRoute;
+let prisma: PrismaClient;
+let utilisateurId: string;
 
 function jsonRequest(url: string, method: string, body?: unknown) {
   return new NextRequest(url, {
     method,
-    headers: { "content-type": "application/json" },
+    headers: { "content-type": "application/json", "X-Utilisateur-Id": utilisateurId },
     body: body === undefined ? undefined : JSON.stringify(body),
   });
 }
@@ -50,30 +56,42 @@ async function creerCandidatureViaApi(entreprise: string) {
 }
 
 beforeAll(async () => {
-  mkdirSync(path.dirname(testDbPath), { recursive: true });
-  if (existsSync(testDbPath)) {
-    rmSync(testDbPath);
-  }
-
-  execSync("npx prisma db push --skip-generate", {
-    env: { ...process.env, DATABASE_URL: testDbUrl },
+  execSync("npx prisma db push --skip-generate --accept-data-loss", {
+    env: { ...process.env, DATABASE_URL: testDatabaseUrl },
     stdio: "inherit",
   });
 
-  process.env.DATABASE_URL = testDbUrl;
+  process.env.DATABASE_URL = testDatabaseUrl;
 
   entretiensCollectionRoute = await import("../../src/app/api/entretiens/route");
   entretiensItemRoute = await import("../../src/app/api/entretiens/[id]/route");
   candidaturesCollectionRoute = await import("../../src/app/api/candidatures/route");
   candidaturesItemRoute = await import("../../src/app/api/candidatures/[id]/route");
+  ({ prisma } = await import("../../src/lib/db"));
+
+  // Idempotent: a previous run that crashed before its own afterAll ran
+  // can leave this fixed identifiant behind — clear it first.
+  await prisma.entretien.deleteMany();
+  await prisma.statutHistorique.deleteMany();
+  await prisma.utilisateur.deleteMany();
+
+  const utilisateur = await prisma.utilisateur.create({
+    data: {
+      identifiant: "entretiens-api.test@jobtrack.local",
+      motDePasseHash: "n/a",
+      motDePasseSel: "n/a",
+    },
+  });
+  utilisateurId = utilisateur.id;
 });
 
 afterAll(async () => {
-  const { prisma } = await import("../../src/lib/db");
+  // StatutHistorique/Entretien don't cascade from Utilisateur (only
+  // Candidature does) — clear them first to avoid a foreign key violation.
+  await prisma.entretien.deleteMany();
+  await prisma.statutHistorique.deleteMany();
+  await prisma.utilisateur.deleteMany();
   await prisma.$disconnect();
-  if (existsSync(testDbPath)) {
-    rmSync(testDbPath);
-  }
 });
 
 describe("POST /api/entretiens", () => {

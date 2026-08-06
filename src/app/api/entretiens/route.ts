@@ -13,6 +13,11 @@ import {
 // provided, returns all entretiens (past and future) for that single
 // candidature instead (FR-007).
 export async function GET(request: NextRequest) {
+  const utilisateurId = request.headers.get("X-Utilisateur-Id");
+  if (!utilisateurId) {
+    return NextResponse.json({ error: "Non authentifié." }, { status: 401 });
+  }
+
   const candidatureIdParam = request.nextUrl.searchParams.get("candidatureId");
 
   if (candidatureIdParam !== null) {
@@ -24,17 +29,22 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    const entretiens = await listerEntretiensPourCandidature(candidatureId);
+    const entretiens = await listerEntretiensPourCandidature(utilisateurId, candidatureId);
     return NextResponse.json(entretiens.map(serializeEntretien));
   }
 
-  const entretiens = await listerEntretiensAVenir();
+  const entretiens = await listerEntretiensAVenir(utilisateurId);
   return NextResponse.json(entretiens.map(serializeEntretienAvecCandidature));
 }
 
 // POST /api/entretiens — create an entretien for a candidature (FR-001,
 // FR-002, FR-003, FR-004).
 export async function POST(request: NextRequest) {
+  const utilisateurId = request.headers.get("X-Utilisateur-Id");
+  if (!utilisateurId) {
+    return NextResponse.json({ error: "Non authentifié." }, { status: 401 });
+  }
+
   let body: unknown;
   try {
     body = await request.json();
@@ -54,7 +64,8 @@ export async function POST(request: NextRequest) {
 
   try {
     const entretien = await creerEntretien(
-      body as Parameters<typeof creerEntretien>[0]
+      utilisateurId,
+      body as Parameters<typeof creerEntretien>[1]
     );
     return NextResponse.json(serializeEntretien(entretien), { status: 201 });
   } catch (error) {

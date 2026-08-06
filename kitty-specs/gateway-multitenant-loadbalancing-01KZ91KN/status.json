@@ -1,20 +1,63 @@
 {
-  "event_count": 0,
-  "last_event_id": null,
-  "materialized_at": "",
-  "mission_number": "",
-  "mission_slug": "",
+  "event_count": 47,
+  "last_event_id": "01KZBM6S6S8EWVR2KPMM36JS19",
+  "materialized_at": "2026-08-06T13:29:06.009550+00:00",
+  "mission_number": "7",
+  "mission_slug": "gateway-multitenant-loadbalancing-01KZ91KN",
   "mission_type": "software-dev",
   "summary": {
     "approved": 0,
     "blocked": 0,
     "canceled": 0,
     "claimed": 0,
-    "done": 0,
+    "done": 6,
     "for_review": 0,
     "in_progress": 0,
     "in_review": 0,
     "planned": 0
   },
-  "work_packages": {}
+  "work_packages": {
+    "WP01": {
+      "actor": "merge",
+      "force_count": 0,
+      "lane": "done",
+      "last_event_id": "01KZBM6DZD2PMMVD83DDW7XG3M",
+      "last_transition_at": "2026-08-06T13:28:54.509532+00:00"
+    },
+    "WP02": {
+      "actor": "merge",
+      "force_count": 0,
+      "lane": "done",
+      "last_event_id": "01KZBM6GDJ3PEA8PQ2F30QBME7",
+      "last_transition_at": "2026-08-06T13:28:57.010256+00:00"
+    },
+    "WP03": {
+      "actor": "merge",
+      "force_count": 0,
+      "lane": "done",
+      "last_event_id": "01KZBM6JMKEQM0DEZ56ZCBS6FR",
+      "last_transition_at": "2026-08-06T13:28:59.283102+00:00"
+    },
+    "WP04": {
+      "actor": "merge",
+      "force_count": 0,
+      "lane": "done",
+      "last_event_id": "01KZBM6MT9MNSP13CXFF0BJV2Z",
+      "last_transition_at": "2026-08-06T13:29:01.513603+00:00"
+    },
+    "WP05": {
+      "actor": "merge",
+      "force_count": 0,
+      "lane": "done",
+      "last_event_id": "01KZBM6PZPNMFKM1MD8V12JARD",
+      "last_transition_at": "2026-08-06T13:29:03.734747+00:00"
+    },
+    "WP06": {
+      "actor": "merge",
+      "force_count": 1,
+      "lane": "done",
+      "last_event_id": "01KZBM6S6S8EWVR2KPMM36JS19",
+      "last_transition_at": "2026-08-06T13:29:06.009550+00:00"
+    }
+  }
 }

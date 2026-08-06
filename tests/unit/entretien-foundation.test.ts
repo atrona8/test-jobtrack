@@ -1,6 +1,4 @@
 import { execSync } from "node:child_process";
-import { existsSync, mkdirSync, rmSync } from "node:fs";
-import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { PrismaClient } from "@prisma/client";
 
@@ -8,47 +6,58 @@ import type { PrismaClient } from "@prisma/client";
 // an Entretien created via Prisma Client, linked to an existing Candidature,
 // must be retrievable via `candidature.entretiens` (FR-003).
 //
-// It runs against a throwaway SQLite file (not `data/jobtrack.db`) so it
-// never touches the development database, following the same pattern as
-// `tests/unit/foundation.test.ts` from the candidatures-01KY7EF3 mission.
+// It runs against a dedicated Postgres database — never the development
+// database. `prisma/schema.prisma` now targets `postgresql` only
+// (gateway-multitenant-loadbalancing-01KZ91KN/WP01), so this suite talks to
+// a real Postgres instance, following the pattern established by
+// tests/unit/auth.test.ts. The Candidature it creates now also requires the
+// mandatory `utilisateurId` field (WP01/WP04).
 
-const testDbPath = path.join(process.cwd(), "data", "test-entretien-foundation.db");
-const testDbUrl = `file:${testDbPath}`;
+const testDatabaseUrl =
+  process.env.ENTRETIEN_FOUNDATION_TEST_DATABASE_URL ??
+  "postgresql://jobtrack:devpassword@localhost:5434/jobtrack_test_lane_d_entretien_foundation";
 
 let prisma: PrismaClient;
 
-beforeAll(() => {
-  mkdirSync(path.dirname(testDbPath), { recursive: true });
-  if (existsSync(testDbPath)) {
-    rmSync(testDbPath);
-  }
-
-  // Materialize the schema into the throwaway database before any client
-  // connects to it.
-  execSync("npx prisma db push --skip-generate", {
-    env: { ...process.env, DATABASE_URL: testDbUrl },
+beforeAll(async () => {
+  execSync("npx prisma db push --skip-generate --accept-data-loss", {
+    env: { ...process.env, DATABASE_URL: testDatabaseUrl },
     stdio: "inherit",
   });
 
-  // Set the env var before importing the shared client singleton so the
-  // PrismaClient constructed inside src/lib/db.ts points at the throwaway
-  // database instead of the development one.
-  process.env.DATABASE_URL = testDbUrl;
+  process.env.DATABASE_URL = testDatabaseUrl;
 });
 
 afterAll(async () => {
+  // StatutHistorique/Entretien don't cascade from Utilisateur (only
+  // Candidature does) — clear them first to avoid a foreign key violation.
+  await prisma?.entretien.deleteMany();
+  await prisma?.statutHistorique.deleteMany();
+  await prisma?.utilisateur.deleteMany();
   await prisma?.$disconnect();
-  if (existsSync(testDbPath)) {
-    rmSync(testDbPath);
-  }
 });
 
 describe("Entretien foundation", () => {
   it("creates an Entretien linked to a Candidature and retrieves it via candidature.entretiens", async () => {
     ({ prisma } = await import("../../src/lib/db"));
 
+    // Idempotent: a previous run that crashed before its own afterAll ran
+    // can leave this fixed identifiant behind — clear it first.
+    await prisma.entretien.deleteMany();
+    await prisma.statutHistorique.deleteMany();
+    await prisma.utilisateur.deleteMany();
+
+    const utilisateur = await prisma.utilisateur.create({
+      data: {
+        identifiant: "entretien-foundation.test@jobtrack.local",
+        motDePasseHash: "n/a",
+        motDePasseSel: "n/a",
+      },
+    });
+
     const candidature = await prisma.candidature.create({
       data: {
+        utilisateurId: utilisateur.id,
         entreprise: "Acme Corp",
         poste: "Développeur",
       },

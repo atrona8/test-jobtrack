@@ -14,6 +14,11 @@ interface RouteContext {
 
 // PATCH /api/entretiens/{id} — modify an existing entretien (FR-009).
 export async function PATCH(request: NextRequest, { params }: RouteContext) {
+  const utilisateurId = request.headers.get("X-Utilisateur-Id");
+  if (!utilisateurId) {
+    return NextResponse.json({ error: "Non authentifié." }, { status: 401 });
+  }
+
   const { id: rawId } = await params;
   const id = parseEntretienId(rawId);
   if (id === null) {
@@ -39,8 +44,9 @@ export async function PATCH(request: NextRequest, { params }: RouteContext) {
 
   try {
     const entretien = await modifierEntretien(
+      utilisateurId,
       id,
-      body as Parameters<typeof modifierEntretien>[1]
+      body as Parameters<typeof modifierEntretien>[2]
     );
     return NextResponse.json(serializeEntretien(entretien));
   } catch (error) {
@@ -56,7 +62,12 @@ export async function PATCH(request: NextRequest, { params }: RouteContext) {
 
 // DELETE /api/entretiens/{id} — delete an entretien (FR-009). Never touches
 // the associated candidature's status (see spec.md Assumptions).
-export async function DELETE(_request: NextRequest, { params }: RouteContext) {
+export async function DELETE(request: NextRequest, { params }: RouteContext) {
+  const utilisateurId = request.headers.get("X-Utilisateur-Id");
+  if (!utilisateurId) {
+    return NextResponse.json({ error: "Non authentifié." }, { status: 401 });
+  }
+
   const { id: rawId } = await params;
   const id = parseEntretienId(rawId);
   if (id === null) {
@@ -64,7 +75,7 @@ export async function DELETE(_request: NextRequest, { params }: RouteContext) {
   }
 
   try {
-    await supprimerEntretien(id);
+    await supprimerEntretien(utilisateurId, id);
     return new NextResponse(null, { status: 204 });
   } catch (error) {
     if (error instanceof NotFoundError) {

@@ -110,7 +110,17 @@ function validerCoherenceModeLieu(
  * and are intentionally not wrapped in a shared transaction — changerStatut
  * manages its own atomicity for the status+history write.
  */
-export async function creerEntretien(input: CreerEntretienInput) {
+// utilisateurId scoping (gateway-multitenant-loadbalancing-01KZ91KN, WP04):
+// entretien-service.ts is not in WP04's exact T015/T016 function list (only
+// candidature-service.ts and dashboard-service.ts are), but FR-003/FR-004 of
+// that mission explicitly require entretiens to be isolated by compte, and
+// data-model.md's "Contrat interne" section is explicit that Entretien must
+// be filtered via the `candidature: { utilisateurId }` relation. WP04 also
+// owns src/app/api/entretiens/** and must not read X-Utilisateur-Id only to
+// discard it. No other work package in this mission owns this file, so this
+// scoping was added here as part of WP04 — see WP04's Activity Log (T018
+// audit) for the full rationale.
+export async function creerEntretien(utilisateurId: string, input: CreerEntretienInput) {
   if (!estModeValide(input?.mode)) {
     throw new ValidationError(`Mode d'entretien invalide: ${String(input?.mode)}`);
   }
@@ -123,6 +133,16 @@ export async function creerEntretien(input: CreerEntretienInput) {
 
   validerCoherenceModeLieu(input.mode, input.lien, input.adresse);
 
+  // Verify, in this same query, that the target candidature belongs to
+  // utilisateurId before creating an entretien attached to it — never trust
+  // a candidatureId supplied by the caller without a scoped ownership check.
+  const candidature = await prisma.candidature.findUnique({
+    where: { id: input.candidatureId, utilisateurId },
+  });
+  if (!candidature) {
+    throw new NotFoundError(`Candidature ${input.candidatureId} introuvable.`);
+  }
+
   const entretien = await prisma.entretien.create({
     data: {
       candidatureId: input.candidatureId,
@@ -134,7 +154,7 @@ export async function creerEntretien(input: CreerEntretienInput) {
   });
 
   // FR-004 side-effect — unconditional, including from terminal statuses.
-  await changerStatut(input.candidatureId, "ENTRETIEN_PLANIFIE");
+  await changerStatut(utilisateurId, input.candidatureId, "ENTRETIEN_PLANIFIE");
 
   return entretien;
 }
@@ -150,9 +170,9 @@ export async function creerEntretien(input: CreerEntretienInput) {
  * is computed against `new Date()` at query time — no persisted flag —
  * consistent with the derived-value approach from relances-candidatures.
  */
-export async function listerEntretiensAVenir() {
+export async function listerEntretiensAVenir(utilisateurId: string) {
   return prisma.entretien.findMany({
-    where: { dateHeure: { gt: new Date() } },
+    where: { dateHeure: { gt: new Date() }, candidature: { utilisateurId } },
     orderBy: { dateHeure: "asc" },
     include: {
       candidature: {
@@ -166,9 +186,12 @@ export async function listerEntretiensAVenir() {
  * All entretiens (past and future) for a single candidature (FR-007), sorted
  * ascending by dateHeure — backs the candidature detail's entretien history.
  */
-export async function listerEntretiensPourCandidature(candidatureId: number) {
+export async function listerEntretiensPourCandidature(
+  utilisateurId: string,
+  candidatureId: number
+) {
   return prisma.entretien.findMany({
-    where: { candidatureId },
+    where: { candidatureId, candidature: { utilisateurId } },
     orderBy: { dateHeure: "asc" },
   });
 }
@@ -190,8 +213,14 @@ export async function listerEntretiensPourCandidature(candidatureId: number) {
  * value persisted alongside the new `adresse`, silently violating the XOR
  * invariant in the database (analysis-report.md finding I1).
  */
-export async function modifierEntretien(id: number, changes: ModifierEntretienInput) {
-  const existing = await prisma.entretien.findUnique({ where: { id } });
+export async function modifierEntretien(
+  utilisateurId: string,
+  id: number,
+  changes: ModifierEntretienInput
+) {
+  const existing = await prisma.entretien.findFirst({
+    where: { id, candidature: { utilisateurId } },
+  });
   if (!existing) {
     throw new NotFoundError(`Entretien ${id} introuvable.`);
   }
@@ -220,7 +249,7 @@ export async function modifierEntretien(id: number, changes: ModifierEntretienIn
   validerCoherenceModeLieu(modeResultant, lienResultant, adresseResultant);
 
   return prisma.entretien.update({
-    where: { id },
+    where: { id, candidature: { utilisateurId } },
     data: {
       ...(changes.dateHeure !== undefined && { dateHeure: toDate(changes.dateHeure) }),
       mode: modeResultant,
@@ -245,13 +274,15 @@ export async function modifierEntretien(id: number, changes: ModifierEntretienIn
  * touch the candidature's status in any way — per spec.md Assumptions,
  * deletion never automatically reverts the candidature's status.
  */
-export async function supprimerEntretien(id: number) {
-  const existing = await prisma.entretien.findUnique({ where: { id } });
+export async function supprimerEntretien(utilisateurId: string, id: number) {
+  const existing = await prisma.entretien.findFirst({
+    where: { id, candidature: { utilisateurId } },
+  });
   if (!existing) {
     throw new NotFoundError(`Entretien ${id} introuvable.`);
   }
 
-  await prisma.entretien.delete({ where: { id } });
+  await prisma.entretien.delete({ where: { id, candidature: { utilisateurId } } });
 }
 
 // ---------------------------------------------------------------------------

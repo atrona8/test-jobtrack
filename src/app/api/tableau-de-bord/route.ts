@@ -19,6 +19,11 @@ const PERIODE_DEFAUT: PeriodeJours = 30;
 // validates the `periode` query param (7/30/90, default 30), delegates
 // everything else to WP01's service (src/lib/dashboard-service.ts).
 export async function GET(request: NextRequest) {
+  const utilisateurId = request.headers.get("X-Utilisateur-Id");
+  if (!utilisateurId) {
+    return NextResponse.json({ error: "Non authentifié." }, { status: 401 });
+  }
+
   const periodeParam = request.nextUrl.searchParams.get("periode");
 
   let periode: PeriodeJours = PERIODE_DEFAUT;
@@ -33,6 +38,6 @@ export async function GET(request: NextRequest) {
     periode = parsed;
   }
 
-  const tableauDeBord = await obtenirTableauDeBord(periode);
+  const tableauDeBord = await obtenirTableauDeBord(utilisateurId, periode);
   return NextResponse.json(tableauDeBord);
 }

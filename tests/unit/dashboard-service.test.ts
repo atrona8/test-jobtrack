@@ -1,6 +1,4 @@
 import { execSync } from "node:child_process";
-import { existsSync, mkdirSync, rmSync } from "node:fs";
-import path from "node:path";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import type {
   calculerTauxReponse as CalculerTauxReponseFn,
@@ -13,12 +11,22 @@ import type {
 import type { PrismaClient, Statut } from "@prisma/client";
 
 // Exercises every calculation rule in dashboard-service.ts directly against
-// Prisma data (no HTTP, no rendered page) — same throwaway-SQLite-database
-// convention as tests/unit/entretien-service.test.ts, never the development
-// database at data/jobtrack.db.
-
-const testDbPath = path.join(process.cwd(), "data", "test-dashboard-service.db");
-const testDbUrl = `file:${testDbPath}`;
+// Prisma data (no HTTP, no rendered page), against a dedicated Postgres
+// database — never the development database. Unlike this file's original
+// SQLite-based setup, `prisma/schema.prisma` now targets `postgresql` only
+// (gateway-multitenant-loadbalancing-01KZ91KN/WP01), so this suite talks to
+// a real Postgres instance, following the pattern established by
+// tests/unit/auth.test.ts.
+//
+// Every function under test now requires `utilisateurId` as its first
+// parameter (WP04, T016) — this file is not about multi-tenant isolation
+// itself (see tests/unit/isolation-multitenant.test.ts for that), so a
+// single fixed test utilisateur is created once and every seeded row is
+// attached to it, keeping every existing assertion's original intent
+// (aggregation math) unchanged.
+const testDatabaseUrl =
+  process.env.DASHBOARD_SERVICE_TEST_DATABASE_URL ??
+  "postgresql://jobtrack:devpassword@localhost:5434/jobtrack_test_lane_d_dashboard_service";
 
 const JOUR_MS = 24 * 60 * 60 * 1000;
 
@@ -30,18 +38,15 @@ let obtenirVueAujourdhui: typeof ObtenirVueAujourdhuiFn;
 let obtenirTableauDeBord: typeof ObtenirTableauDeBordFn;
 let estPeriodeValide: typeof EstPeriodeValideFn;
 
-beforeAll(async () => {
-  mkdirSync(path.dirname(testDbPath), { recursive: true });
-  if (existsSync(testDbPath)) {
-    rmSync(testDbPath);
-  }
+let utilisateurId: string;
 
-  execSync("npx prisma db push --skip-generate", {
-    env: { ...process.env, DATABASE_URL: testDbUrl },
+beforeAll(async () => {
+  execSync("npx prisma db push --skip-generate --accept-data-loss", {
+    env: { ...process.env, DATABASE_URL: testDatabaseUrl },
     stdio: "inherit",
   });
 
-  process.env.DATABASE_URL = testDbUrl;
+  process.env.DATABASE_URL = testDatabaseUrl;
 
   ({ prisma } = await import("../../src/lib/db"));
   ({
@@ -52,28 +57,58 @@ beforeAll(async () => {
     obtenirTableauDeBord,
     estPeriodeValide,
   } = await import("../../src/lib/dashboard-service"));
+
+  // Idempotent: a previous run that crashed before its own afterAll ran
+  // (e.g. mid-suite failure) can leave this fixed identifiant behind —
+  // clear it first so beforeAll never fails on a stale unique constraint.
+  await prisma.entretien.deleteMany();
+  await prisma.statutHistorique.deleteMany();
+  await prisma.utilisateur.deleteMany();
+
+  const utilisateur = await prisma.utilisateur.create({
+    data: {
+      identifiant: "dashboard-service.test@jobtrack.local",
+      motDePasseHash: "n/a",
+      motDePasseSel: "n/a",
+    },
+  });
+  utilisateurId = utilisateur.id;
 });
 
 afterAll(async () => {
+  // StatutHistorique/Entretien don't cascade from Utilisateur (only
+  // Candidature does) — clear them first to avoid a foreign key violation.
+  await prisma.entretien.deleteMany();
+  await prisma.statutHistorique.deleteMany();
+  await prisma.utilisateur.deleteMany();
   await prisma.$disconnect();
-  if (existsSync(testDbPath)) {
-    rmSync(testDbPath);
-  }
 });
 
-// dashboard-service.ts's functions aggregate over ALL rows (no per-test
-// filter) — start every test from an empty database so results only ever
-// reflect the rows that test itself created.
+// dashboard-service.ts's functions aggregate over ALL rows belonging to
+// utilisateurId (no per-test filter beyond that) — start every test from an
+// empty database so results only ever reflect the rows that test itself
+// created. Re-creates the test utilisateur too (Candidature.utilisateurId
+// is NOT NULL, onDelete: Cascade — deleting it cascades the candidatures;
+// StatutHistorique/Entretien don't cascade further, so clear them first).
 beforeEach(async () => {
   await prisma.entretien.deleteMany();
   await prisma.statutHistorique.deleteMany();
-  await prisma.candidature.deleteMany();
+  await prisma.utilisateur.deleteMany();
+  const utilisateur = await prisma.utilisateur.create({
+    data: {
+      identifiant: "dashboard-service.test@jobtrack.local",
+      motDePasseHash: "n/a",
+      motDePasseSel: "n/a",
+    },
+  });
+  utilisateurId = utilisateur.id;
 });
 
 /**
  * Creates a candidature with a specific `statutActif` and a matching
  * initial `StatutHistorique` entry, bypassing candidature-service so the
- * test controls `changeLe`/`dateCandidature` precisely.
+ * test controls `changeLe`/`dateCandidature` precisely. Always attached to
+ * the shared test utilisateur (`utilisateurId`).
  */
 async function creerCandidatureBrute(options: {
   entreprise: string;
@@ -85,6 +120,7 @@ async function creerCandidatureBrute(options: {
 }) {
   const candidature = await prisma.candidature.create({
     data: {
+      utilisateurId,
       entreprise: options.entreprise,
       poste: "Développeur",
       statutActif: options.statutActif as Statut,
@@ -143,7 +179,7 @@ describe("compterCandidaturesActives (FR-001)", () => {
       await creerCandidatureBrute({ entreprise: `Co-${statutActif}`, statutActif });
     }
 
-    const total = await compterCandidaturesActives();
+    const total = await compterCandidaturesActives(utilisateurId);
     // 7 statuses total, minus REFUSE and SANS_REPONSE = 5 active.
     expect(total).toBe(5);
   });
@@ -154,7 +190,7 @@ describe("compterCandidaturesActives (FR-001)", () => {
       statutActif: "OFFRE_RECUE",
     });
 
-    const avant = await compterCandidaturesActives();
+    const avant = await compterCandidaturesActives(utilisateurId);
     expect(avant).toBe(1);
 
     await prisma.candidature.update({
@@ -162,7 +198,7 @@ describe("compterCandidaturesActives (FR-001)", () => {
       data: { archivee: true },
     });
 
-    const apres = await compterCandidaturesActives();
+    const apres = await compterCandidaturesActives(utilisateurId);
     expect(apres).toBe(avant - 1);
   });
 });
@@ -181,7 +217,7 @@ describe("calculerTauxReponse (FR-002, FR-003, FR-004)", () => {
       historique: [{ statut: "CANDIDATURE_ENVOYEE", changeLe: debut }],
     });
 
-    const resultat = await calculerTauxReponse(periodeJours, maintenant);
+    const resultat = await calculerTauxReponse(utilisateurId, periodeJours, maintenant);
     expect(resultat.denominateur).toBe(1);
     expect(resultat.numerateur).toBe(0);
     expect(resultat.valeur).toBe(0);
@@ -190,7 +226,7 @@ describe("calculerTauxReponse (FR-002, FR-003, FR-004)", () => {
     await prisma.candidature.deleteMany();
 
     // Zero candidatures in the period -> valeur must be null, never NaN/Infinity.
-    const resultatVide = await calculerTauxReponse(periodeJours, maintenant);
+    const resultatVide = await calculerTauxReponse(utilisateurId, periodeJours, maintenant);
     expect(resultatVide.denominateur).toBe(0);
     expect(resultatVide.valeur).toBeNull();
     expect(Number.isNaN(resultatVide.valeur)).toBe(false);
@@ -243,7 +279,7 @@ describe("calculerTauxReponse (FR-002, FR-003, FR-004)", () => {
       ],
     });
 
-    const resultat = await calculerTauxReponse(periodeJours, maintenant);
+    const resultat = await calculerTauxReponse(utilisateurId, periodeJours, maintenant);
     expect(resultat.denominateur).toBe(2);
     expect(resultat.numerateur).toBe(1);
     expect(resultat.valeur).toBe(0.5);
@@ -262,7 +298,7 @@ describe("calculerTauxReponse (FR-002, FR-003, FR-004)", () => {
       historique: [{ statut: "CANDIDATURE_ENVOYEE", changeLe: creeLeDansPeriode }],
     });
 
-    const resultat = await calculerTauxReponse(periodeJours, maintenant);
+    const resultat = await calculerTauxReponse(utilisateurId, periodeJours, maintenant);
     expect(resultat.denominateur).toBe(1);
   });
 });
@@ -326,7 +362,7 @@ describe("compterEntretiensCetteSemaine (FR-006, semaine ISO)", () => {
     // Excluded: the previous Sunday.
     await creerEntretienBrut({ candidatureId: c4.id, dateHeure: dimanchePrecedent });
 
-    const total = await compterEntretiensCetteSemaine(maintenant);
+    const total = await compterEntretiensCetteSemaine(utilisateurId, maintenant);
     expect(total).toBe(2);
   }
 
@@ -359,7 +395,7 @@ describe("compterEntretiensCetteSemaine (FR-006, semaine ISO)", () => {
 
     await creerEntretienBrut({ candidatureId: archivee.id, dateHeure: maintenant });
 
-    const total = await compterEntretiensCetteSemaine(maintenant);
+    const total = await compterEntretiensCetteSemaine(utilisateurId, maintenant);
     expect(total).toBe(1);
   });
 });
@@ -409,7 +445,7 @@ describe("obtenirVueAujourdhui (FR-007)", () => {
       dateHeure: new Date("2026-03-16T00:30:00.000Z"),
     });
 
-    const vue = await obtenirVueAujourdhui(maintenant);
+    const vue = await obtenirVueAujourdhui(utilisateurId, maintenant);
 
     expect(vue.candidaturesARelancer).toHaveLength(1);
     expect(vue.candidaturesARelancer[0].id).toBe(aRelancer.id);
@@ -458,7 +494,7 @@ describe("obtenirTableauDeBord (composition)", () => {
 
     await creerEntretienBrut({ candidatureId: active.id, dateHeure: new Date() });
 
-    const tableau = await obtenirTableauDeBord(30);
+    const tableau = await obtenirTableauDeBord(utilisateurId, 30);
 
     // candidaturesActives excludes only the REFUSE one.
     expect(tableau.candidaturesActives).toBe(2);

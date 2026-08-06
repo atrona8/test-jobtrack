@@ -2,227 +2,148 @@
   "mission_slug": "gateway-multitenant-loadbalancing-01KZ91KN",
   "mission_number": "",
   "mission_type": "software-dev",
-  "overall_verdict": "pass",
+  "overall_verdict": "pending",
   "criteria": [
     {
       "criterion_id": "FR-001",
-      "description": "Le système DOIT permettre à un utilisateur de créer un compte (identifiant + mot de passe).",
+      "description": "Verify FR-001 is satisfied",
       "proof_type": "automated_test",
-      "evidence": "tests/unit/auth.test.ts (WP02) — creerCompte : succès, refus d'un identifiant déjà utilisé (insensible à la casse) ; POST /api/auth/register vérifié manuellement (201, cookie posé) ; page /inscription (WP03) vérifiée manuellement bout en bout.",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata:reviewer",
-      "verified_at": "2026-08-06T00:00:00Z",
-      "notes": "Vérifié indépendamment en revue WP02 et WP03 (13/13 puis re-vérification live par le reviewer)."
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "TODO: replace with a real acceptance criterion"
     },
     {
       "criterion_id": "FR-002",
-      "description": "Le système DOIT permettre à un utilisateur de se connecter et d'ouvrir une session associée à son compte.",
+      "description": "Verify FR-002 is satisfied",
       "proof_type": "automated_test",
-      "evidence": "tests/unit/auth.test.ts (authentifier, creerSession, validerSession) ; POST /api/auth/login vérifié manuellement (200, session valide, 401 sur mauvais identifiant/mot de passe avec message identique dans les deux cas) ; page /connexion (WP03) vérifiée manuellement.",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata:reviewer",
-      "verified_at": "2026-08-06T00:00:00Z",
-      "notes": "Mécanisme anti-timing-attack (crypto.timingSafeEqual + dérivation factice sur identifiant inconnu) vérifié explicitement en revue WP02."
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "TODO: replace with a real acceptance criterion"
     },
     {
       "criterion_id": "FR-003",
-      "description": "Le système DOIT isoler les données (candidatures, entretiens, historique de statuts) par compte — aucun compte ne peut consulter ou modifier les données d'un autre compte.",
+      "description": "Verify FR-003 is satisfied",
       "proof_type": "automated_test",
-      "evidence": "tests/unit/isolation-multitenant.test.ts (WP04) — 14 fonctions candidature-service.ts/dashboard-service.ts + 5 fonctions entretien-service.ts testées avec deux comptes réels distincts, cas adversariaux à filtres/statuts identiques. Audit T018 documenté fonction par fonction dans l'Activity Log de WP04.",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata:reviewer",
-      "verified_at": "2026-08-06T00:00:00Z",
-      "notes": "SC-001 (0% de fuite) — grep exhaustif des clauses where confirmant utilisateurId systématiquement présent, aucune clause where: { id } isolée trouvée."
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "TODO: replace with a real acceptance criterion"
     },
     {
       "criterion_id": "FR-004",
-      "description": "Toutes les routes API existantes portant sur les candidatures, entretiens et tableau de bord DOIVENT être restreintes aux données du compte authentifié.",
+      "description": "Verify FR-004 is satisfied",
       "proof_type": "automated_test",
-      "evidence": "7 routes API (candidatures, entretiens, tableau-de-bord) lisent X-Utilisateur-Id et renvoient 401 si absent (WP04) ; tests/unit/isolation-multitenant.test.ts couvre le passage bout en bout du header au service.",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata:reviewer",
-      "verified_at": "2026-08-06T00:00:00Z",
-      "notes": "Vérifié en revue WP04, y compris l'extension justifiée à entretien-service.ts (hors owned_files littéral mais nécessaire, aucune autre WP n'en revendique la propriété)."
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "TODO: replace with a real acceptance criterion"
     },
     {
       "criterion_id": "FR-005",
-      "description": "La passerelle API DOIT être le point d'entrée unique de toute requête externe vers l'application.",
-      "proof_type": "manual_verification",
-      "evidence": "docker-compose.yml (WP06) : seul le service gateway publie un port vers l'hôte, confirmé par docker compose ps et lecture du YAML en revue WP05 et WP06.",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata:reviewer",
-      "verified_at": "2026-08-06T00:00:00Z",
-      "notes": "Vérifié à deux reprises (WP05 sur le code de la passerelle, WP06 sur la topologie docker-compose réelle)."
+      "description": "Verify FR-005 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "TODO: replace with a real acceptance criterion"
     },
     {
       "criterion_id": "FR-006",
-      "description": "La passerelle DOIT rejeter toute requête vers une route protégée qui ne porte pas une session valide, avant qu'elle n'atteigne une instance applicative.",
+      "description": "Verify FR-006 is satisfied",
       "proof_type": "automated_test",
-      "evidence": "tests/unit/gateway/auth-check.test.ts (WP05) ; gateway/server.ts traiterRequete() — vérifié en lecture de code et en direct (curl sans cookie → 401, zéro trace dans les logs/RX réseau d'une instance applicative) en revue WP05 et WP06 (Scénario 3 quickstart.md).",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata:reviewer",
-      "verified_at": "2026-08-06T00:00:00Z",
-      "notes": ""
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "TODO: replace with a real acceptance criterion"
     },
     {
       "criterion_id": "FR-007",
-      "description": "La passerelle DOIT laisser passer sans session les requêtes vers les routes publiques (inscription, connexion).",
+      "description": "Verify FR-007 is satisfied",
       "proof_type": "automated_test",
-      "evidence": "gateway/config.ts ROUTES_PUBLIQUES ; vérifié en direct (requête sans cookie vers /api/auth/register, /api/auth/login transmise normalement) en revue WP05.",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata:reviewer",
-      "verified_at": "2026-08-06T00:00:00Z",
-      "notes": ""
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "TODO: replace with a real acceptance criterion"
     },
     {
       "criterion_id": "FR-008",
-      "description": "La passerelle DOIT appliquer une limitation de débit (rate limiting) par compte ou par IP, avec un seuil n'affectant pas un usage normal mono-utilisateur.",
+      "description": "Verify FR-008 is satisfied",
       "proof_type": "automated_test",
-      "evidence": "tests/unit/gateway/rate-limiter.test.ts (WP05) ; Scénario 6 quickstart.md exécuté réellement en WP06 : 120 requêtes acceptées, 121e+ refusées en 429 (5-8ms), fenêtre réinitialisée après 60s.",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata:reviewer",
-      "verified_at": "2026-08-06T00:00:00Z",
-      "notes": "SC-005 (refus < 1s) largement respecté (5-8ms mesurés)."
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "TODO: replace with a real acceptance criterion"
     },
     {
       "criterion_id": "FR-009",
-      "description": "Le répartiteur de charge DOIT distribuer les requêtes authentifiées entre N instances applicatives identiques.",
+      "description": "Verify FR-009 is satisfied",
       "proof_type": "automated_test",
-      "evidence": "tests/unit/gateway/load-balancer.test.ts (WP06, 5 tests round-robin) ; Scénario 3 quickstart.md exécuté réellement : delta RX réseau strictement identique sur les 3 instances après une rafale de 30 requêtes.",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata:reviewer",
-      "verified_at": "2026-08-06T00:00:00Z",
-      "notes": ""
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "TODO: replace with a real acceptance criterion"
     },
     {
       "criterion_id": "FR-010",
-      "description": "Le système DOIT détecter qu'une instance est devenue indisponible (contrôle de santé périodique) et cesser de lui router du trafic.",
+      "description": "Verify FR-010 is satisfied",
       "proof_type": "automated_test",
-      "evidence": "gateway/load-balancer.ts demarrerControleDeSante() (3s interval, 2 échecs consécutifs) + filet de sécurité passif (AbortSignal.timeout ajouté en cycle 2 de revue) ; vérifié en direct via un vrai docker compose stop/start.",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata:reviewer",
-      "verified_at": "2026-08-06T00:00:00Z",
-      "notes": "Cycle 1 de revue a détecté puis fait corriger l'absence de timeout explicite sur la requête proxy sortante — voir NFR-002 pour le détail du cycle de correction."
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "TODO: replace with a real acceptance criterion"
     },
     {
       "criterion_id": "FR-011",
-      "description": "La perte d'une instance NE DOIT PAS interrompre le service tant qu'au moins une instance reste saine.",
-      "proof_type": "manual_verification",
-      "evidence": "Scénario 4 quickstart.md exécuté réellement à 3 reprises indépendantes (implémenteur cycle 1, implémenteur cycle 2, reviewer cycle 2) : 150/150 puis 90/90 puis 100/100 requêtes à 200 pendant un vrai cycle arrêt/redémarrage d'instance, zéro échec visible côté client.",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata:reviewer",
-      "verified_at": "2026-08-06T00:00:00Z",
-      "notes": "Voir NFR-002 pour le détail des mesures de latence."
+      "description": "Verify FR-011 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "TODO: replace with a real acceptance criterion"
     },
     {
       "criterion_id": "FR-012",
-      "description": "Une instance redevenue saine DOIT recommencer à recevoir du trafic.",
-      "proof_type": "manual_verification",
-      "evidence": "Scénario 4 quickstart.md : après docker compose start, reprise du trafic vers l'instance confirmée (RX bytes recommencent à croître dans les secondes suivant le healthcheck docker 'healthy').",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata:reviewer",
-      "verified_at": "2026-08-06T00:00:00Z",
-      "notes": ""
+      "description": "Verify FR-012 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "TODO: replace with a real acceptance criterion"
     },
     {
       "criterion_id": "FR-013",
-      "description": "Le stockage DOIT être migré de SQLite vers Postgres, sans perte des données existantes.",
+      "description": "Verify FR-013 is satisfied",
       "proof_type": "automated_test",
-      "evidence": "scripts/migrate-sqlite-to-postgres.ts (WP01) ; migration re-dérivée intégralement par le reviewer depuis une base Postgres vierge (pas seulement re-vérification des chiffres de l'implémenteur) : mêmes comptes exacts (4 Candidature / 0 Entretien / 6 StatutHistorique), comparaison champ par champ contre data/jobtrack.db source, 0 écart.",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata:reviewer",
-      "verified_at": "2026-08-06T00:00:00Z",
-      "notes": "SC-004 pleinement satisfait — vérification indépendante la plus rigoureuse de toute la mission (re-exécution complète, pas juste relecture)."
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "TODO: replace with a real acceptance criterion"
     },
     {
       "criterion_id": "FR-014",
-      "description": "Plusieurs instances DOIVENT pouvoir écrire simultanément sur la base Postgres partagée sans corruption ni perte de données.",
-      "proof_type": "manual_verification",
-      "evidence": "Choix architectural Postgres (research.md Décision 1) — garanti par construction (multi-writer natif) ; 3 instances applicatives simultanées dans docker-compose.yml (WP06) opérant sur la même base sans incident pendant les Scénarios 1-6 de quickstart.md.",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata:reviewer",
-      "verified_at": "2026-08-06T00:00:00Z",
-      "notes": "Pas de test de contention concurrente extrême dédié (hors périmètre exprès de cette mission, usage mono-utilisateur-par-compte) — la garantie repose sur les propriétés transactionnelles standard de Postgres."
-    },
-    {
-      "criterion_id": "NFR-001",
-      "description": "La simulation multi-instance DOIT pouvoir être démarrée et validée sur une machine de développement macOS ou Linux, via une seule commande d'orchestration locale.",
-      "proof_type": "manual_verification",
-      "evidence": "docker compose up --build exécuté réellement à plusieurs reprises sur macOS (Colima) par l'implémenteur et le reviewer, démarrant Postgres + gateway + 3 instances en une seule commande.",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata:reviewer",
-      "verified_at": "2026-08-06T00:00:00Z",
-      "notes": "Contrainte de ressources découverte en cours de route (VM Docker à 2Go RAM insuffisante pour construire 3 images Next.js en parallèle, OOM) — corrigée en ajustant la configuration Colima (6Go), pas un défaut de la mission elle-même ; documenté pour tout futur opérateur reproduisant l'environnement."
-    },
-    {
-      "criterion_id": "NFR-002",
-      "description": "Le basculement du trafic loin d'une instance devenue indisponible DOIT prendre moins de 10 secondes après sa panne.",
-      "proof_type": "manual_verification",
-      "evidence": "Mesuré en direct à 3 reprises indépendantes : cycle 1 implémenteur ~1.24s (chiffre non reproduit, voir ci-dessous) ; cycle 1 reviewer (re-test indépendant) 5-6s réels (révélant l'absence de timeout explicite sur la requête proxy) ; cycle 2 implémenteur après correctif (AbortSignal.timeout(2000)) 2.73s ; cycle 2 reviewer (re-test indépendant final) 2.005s sur 100/100 requêtes.",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata:reviewer",
-      "verified_at": "2026-08-06T00:00:00Z",
-      "notes": "Historique complet volontairement conservé : la première mesure de l'implémenteur (~1.24s) ne s'est pas reproduite sous re-test indépendant (5-6s réels, gouvernés par les valeurs TCP par défaut de l'OS, pas par une garantie du code) — bloqué en revue cycle 1, corrigé avec un timeout explicite, re-vérifié à 2.005-2.73s de façon reproductible sur 2 mesures indépendantes après correctif. Le mécanisme est désormais déterministe (contrôlé par le code), plus par hasard environnemental."
-    },
-    {
-      "criterion_id": "NFR-003",
-      "description": "Le seuil de limitation de débit DOIT rester strictement supérieur au rythme de requêtes d'un usage normal mono-utilisateur.",
+      "description": "Verify FR-014 is satisfied",
       "proof_type": "automated_test",
-      "evidence": "Seuil 120 requêtes/minute (gateway/config.ts), tests/unit/gateway/rate-limiter.test.ts, vérifié en direct (Scénario 6 quickstart.md).",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata:reviewer",
-      "verified_at": "2026-08-06T00:00:00Z",
-      "notes": "Très au-dessus d'un usage personnel réel (quelques dizaines de requêtes/minute maximum, cf. spec.md)."
-    },
-    {
-      "criterion_id": "NFR-004",
-      "description": "La latence additionnelle introduite par le passage à travers la passerelle DOIT rester imperceptible pour l'utilisateur (moins de 100ms ajoutés par rapport à un accès direct à une instance).",
-      "proof_type": "manual_verification",
-      "evidence": "Garantie architecturale (proxy en streaming, pas de bufferisation, gateway/server.ts) ; aucune mesure chiffrée A/B directe vs. accès direct n'a été réalisée dans cette mission.",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata:reviewer",
-      "verified_at": "2026-08-06T00:00:00Z",
-      "notes": "Écart de couverture déjà signalé dans analysis-report.md (finding initial du plan) — accepté comme non bloquant, satisfait par construction plutôt que mesuré explicitement. Amélioration possible en suivi : mesure A/B directe si jamais un doute émerge en production."
-    },
-    {
-      "criterion_id": "C-001",
-      "description": "La simulation de validation de cette mission DOIT rester exécutable sur macOS et Linux en environnement de développement, sans dépendance à un service cloud managé.",
-      "proof_type": "manual_verification",
-      "evidence": "docker-compose.yml auto-suffisant (Postgres + gateway + N instances, aucun service cloud externe) ; exécuté réellement sur macOS via Colima.",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata:reviewer",
-      "verified_at": "2026-08-06T00:00:00Z",
-      "notes": ""
-    },
-    {
-      "criterion_id": "C-002",
-      "description": "Le modèle métier existant (Candidature, Entretien, HistoriqueStatut et leurs règles) reste fonctionnellement inchangé.",
-      "proof_type": "automated_test",
-      "evidence": "Diff WP01/WP04 vérifié champ par champ contre l'état pré-mission : aucune règle métier modifiée au-delà de l'ajout du rattachement utilisateurId et du scoping associé.",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata:reviewer",
-      "verified_at": "2026-08-06T00:00:00Z",
-      "notes": ""
-    },
-    {
-      "criterion_id": "C-003",
-      "description": "Cette mission revient explicitement sur la décision \"hors périmètre : multi-utilisateur avec partage\" documentée dans docs/01-product-overview.md.",
-      "proof_type": "manual_verification",
-      "evidence": "Signalé explicitement dans spec.md comme décision assumée ; docs/01-product-overview.md reste à mettre à jour après merge (action de suivi documentaire, hors du code lui-même).",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet",
-      "verified_at": "2026-08-06T00:00:00Z",
-      "notes": "Action de suivi : mettre à jour docs/01-product-overview.md et docs/06-docs-status.md après merge, cohérent avec EVALUATION-skill-gestion-docs.md rédigé plus tôt dans cette session sur ce type exact d'écart à éviter."
-    },
-    {
-      "criterion_id": "C-004",
-      "description": "Aucun fournisseur d'authentification externe n'est requis — authentification par identifiant/mot de passe uniquement.",
-      "proof_type": "automated_test",
-      "evidence": "src/lib/auth.ts n'introduit aucune dépendance OAuth/SSO ; package.json/package-lock.json diff vide sur toute la mission (vérifié WP par WP).",
-      "pass_fail": "pass",
-      "verified_by": "claude:sonnet:reviewer-renata:reviewer",
-      "verified_at": "2026-08-06T00:00:00Z",
-      "notes": "Aucune nouvelle dépendance npm ajoutée sur l'ensemble des 6 WP de cette mission."
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "TODO: replace with a real acceptance criterion"
     }
-  ]
+  ],
+  "negative_invariants": []
 }

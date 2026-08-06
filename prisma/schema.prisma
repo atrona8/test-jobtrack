@@ -6,7 +6,7 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
@@ -20,6 +20,25 @@ enum Statut {
   SANS_REPONSE
 }
 
+model Utilisateur {
+  id              String        @id @default(cuid())
+  identifiant     String        @unique
+  motDePasseHash  String
+  motDePasseSel   String
+  creeLe          DateTime      @default(now())
+  candidatures    Candidature[]
+  sessions        Session[]
+}
+
+model Session {
+  id            String      @id @default(cuid())
+  token         String      @unique
+  utilisateurId String
+  utilisateur   Utilisateur @relation(fields: [utilisateurId], references: [id], onDelete: Cascade)
+  expireLe      DateTime
+  creeLe        DateTime    @default(now())
+}
+
 model Candidature {
   id              Int                @id @default(autoincrement())
   entreprise      String
@@ -31,6 +50,8 @@ model Candidature {
   statutActif     Statut             @default(CANDIDATURE_ENVOYEE)
   archivee        Boolean            @default(false)
   creeLe          DateTime           @default(now())
+  utilisateurId   String
+  utilisateur     Utilisateur        @relation(fields: [utilisateurId], references: [id], onDelete: Cascade)
   historique      StatutHistorique[]
   entretiens      Entretien[]
 }

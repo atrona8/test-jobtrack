@@ -29,9 +29,9 @@ const STATUTS_INACTIFS: Statut[] = ["REFUSE", "SANS_REPONSE"];
  * still appear in "cette semaine" or "Aujourd'hui" — intentional, not a
  * gap to fix.
  */
-export async function compterCandidaturesActives(): Promise<number> {
+export async function compterCandidaturesActives(utilisateurId: string): Promise<number> {
   return prisma.candidature.count({
-    where: { statutActif: { notIn: STATUTS_INACTIFS }, archivee: false },
+    where: { utilisateurId, statutActif: { notIn: STATUTS_INACTIFS }, archivee: false },
   });
 }
 
@@ -65,12 +65,14 @@ export interface TauxReponseResult {
  * time — keep this parameter.
  */
 export async function calculerTauxReponse(
+  utilisateurId: string,
   periodeJours: PeriodeJours,
   maintenant: Date = new Date()
 ): Promise<TauxReponseResult> {
   const debut = debutPeriode(periodeJours, maintenant);
 
   const candidatures = await prisma.candidature.findMany({
+    where: { utilisateurId },
     select: {
       dateCandidature: true,
       creeLe: true,
@@ -126,12 +128,13 @@ function finSemaineIso(debut: Date): Date {
  * rule 5.
  */
 export async function compterEntretiensCetteSemaine(
+  utilisateurId: string,
   maintenant: Date = new Date()
 ): Promise<number> {
   const debut = debutSemaineIso(maintenant);
   const fin = finSemaineIso(debut);
   return prisma.entretien.count({
-    where: { dateHeure: { gte: debut, lte: fin } },
+    where: { dateHeure: { gte: debut, lte: fin }, candidature: { utilisateurId } },
   });
 }
 
@@ -144,10 +147,11 @@ export async function compterEntretiensCetteSemaine(
  * Reuses `estARelancer` as-is — never reimplements the 10-day threshold
  * logic (research.md).
  */
-export async function listerCandidaturesARelancer(): Promise<
+export async function listerCandidaturesARelancer(utilisateurId: string): Promise<
   Array<{ id: number; entreprise: string; poste: string }>
 > {
   const candidatures = await prisma.candidature.findMany({
+    where: { utilisateurId },
     select: {
       id: true,
       entreprise: true,
@@ -184,9 +188,11 @@ export interface EntretienDuJour {
  * informatif même après l'heure de l'entretien"), data-model.md rule 7.
  */
 export async function listerEntretiensDuJour(
+  utilisateurId: string,
   maintenant: Date = new Date()
 ): Promise<EntretienDuJour[]> {
   const entretiens = await prisma.entretien.findMany({
+    where: { candidature: { utilisateurId } },
     include: { candidature: { select: { entreprise: true, poste: true } } },
   });
   return entretiens
@@ -214,11 +220,12 @@ export interface VueAujourdhui {
  * (T005) must call it rather than re-inline its logic.
  */
 export async function obtenirVueAujourdhui(
+  utilisateurId: string,
   maintenant: Date = new Date()
 ): Promise<VueAujourdhui> {
   const [candidaturesARelancer, entretiensDuJour] = await Promise.all([
-    listerCandidaturesARelancer(),
-    listerEntretiensDuJour(maintenant),
+    listerCandidaturesARelancer(utilisateurId),
+    listerEntretiensDuJour(utilisateurId, maintenant),
   ]);
   return { candidaturesARelancer, entretiensDuJour };
 }
@@ -243,15 +250,16 @@ export interface TableauDeBord {
  * typed as accepting only a valid `PeriodeJours`.
  */
 export async function obtenirTableauDeBord(
+  utilisateurId: string,
   periodeJours: PeriodeJours
 ): Promise<TableauDeBord> {
   const maintenant = new Date();
   const [candidaturesActives, tauxReponse, entretiensCetteSemaine, aujourdhui] =
     await Promise.all([
-      compterCandidaturesActives(),
-      calculerTauxReponse(periodeJours, maintenant),
-      compterEntretiensCetteSemaine(maintenant),
-      obtenirVueAujourdhui(maintenant),
+      compterCandidaturesActives(utilisateurId),
+      calculerTauxReponse(utilisateurId, periodeJours, maintenant),
+      compterEntretiensCetteSemaine(utilisateurId, maintenant),
+      obtenirVueAujourdhui(utilisateurId, maintenant),
     ]);
 
   return {

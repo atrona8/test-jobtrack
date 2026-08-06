@@ -15,7 +15,12 @@ interface RouteContext {
 
 // GET /api/candidatures/{id} — candidature + full chronological historique
 // (FR-010).
-export async function GET(_request: NextRequest, { params }: RouteContext) {
+export async function GET(request: NextRequest, { params }: RouteContext) {
+  const utilisateurId = request.headers.get("X-Utilisateur-Id");
+  if (!utilisateurId) {
+    return NextResponse.json({ error: "Non authentifié." }, { status: 401 });
+  }
+
   const { id: rawId } = await params;
   const id = parseCandidatureId(rawId);
   if (id === null) {
@@ -23,7 +28,7 @@ export async function GET(_request: NextRequest, { params }: RouteContext) {
   }
 
   try {
-    const candidature = await obtenirCandidatureDetail(id);
+    const candidature = await obtenirCandidatureDetail(utilisateurId, id);
     return NextResponse.json(serializeCandidatureDetail(candidature));
   } catch (error) {
     if (error instanceof NotFoundError) {
@@ -35,6 +40,11 @@ export async function GET(_request: NextRequest, { params }: RouteContext) {
 
 // PATCH /api/candidatures/{id} — update optional fields (FR-011).
 export async function PATCH(request: NextRequest, { params }: RouteContext) {
+  const utilisateurId = request.headers.get("X-Utilisateur-Id");
+  if (!utilisateurId) {
+    return NextResponse.json({ error: "Non authentifié." }, { status: 401 });
+  }
+
   const { id: rawId } = await params;
   const id = parseCandidatureId(rawId);
   if (id === null) {
@@ -60,8 +70,9 @@ export async function PATCH(request: NextRequest, { params }: RouteContext) {
 
   try {
     const candidature = await mettreAJourCandidature(
+      utilisateurId,
       id,
-      body as Parameters<typeof mettreAJourCandidature>[1]
+      body as Parameters<typeof mettreAJourCandidature>[2]
     );
     return NextResponse.json(serializeCandidature(candidature));
   } catch (error) {

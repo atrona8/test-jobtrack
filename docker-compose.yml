@@ -1,0 +1,115 @@
+# docker-compose.yml — Simulation locale HA (WP06, T029)
+#
+# Démarrer TOUT (Postgres + passerelle + N=3 instances applicatives
+# identiques) en une seule commande, sur macOS et Linux (NFR-001) :
+#   docker compose up --build
+#
+# Simuler la panne d'une instance (quickstart.md, Scénario 4 — HA/SC-002) :
+#   docker compose stop app-2
+# La relancer :
+#   docker compose start app-2
+# Couper TOUTES les instances applicatives (Edge Case — la passerelle doit
+# répondre 503, jamais bloquer silencieusement) :
+#   docker compose stop app-1 app-2 app-3
+#
+# Consulter les logs d'une ou plusieurs instances pour observer la rotation
+# round-robin (Scénario 3) :
+#   docker compose logs -f app-1 app-2 app-3
+#
+# Seule la passerelle publie un port vers l'hôte (http://localhost:8080) —
+# app-1/app-2/app-3 ne sont volontairement PAS exposées : tout le trafic
+# externe doit obligatoirement transiter par la passerelle
+# (FR-005/FR-006, contracts/gateway-behavior.md § "Routage", point 1).
+#
+# Ce Postgres est propre à cette simulation (pas de port publié, volume
+# nommé dédié) — indépendant de toute autre base Postgres locale utilisée
+# ailleurs sur la machine (ex. une base de dev sur un autre port) : la
+# stack est entièrement auto-contenue, `docker compose up --build` ne
+# suppose aucune infrastructure préexistante.
+
+x-app-instance: &app-instance
+  build:
+    context: .
+    dockerfile: Dockerfile
+  command: ["app"]
+  environment:
+    DATABASE_URL: postgresql://jobtrack:jobtrack@postgres:5432/jobtrack
+    NODE_ENV: production
+  depends_on:
+    postgres:
+      condition: service_healthy
+  healthcheck:
+    test: ["CMD", "wget", "--spider", "-q", "http://localhost:3000/api/health"]
+    interval: 3s
+    timeout: 2s
+    retries: 3
+    start_period: 10s
+  restart: unless-stopped
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: jobtrack
+      POSTGRES_PASSWORD: jobtrack
+      POSTGRES_DB: jobtrack
+    volumes:
+      - jobtrack-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U jobtrack -d jobtrack"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+    # Pas de port publié vers l'hôte : ce Postgres est interne à la
+    # simulation docker-compose (voir en-tête de fichier).
+
+  # N=3 instances applicatives identiques (>= 2 requis, 3 recommandé pour
+  # rendre le débit du Scénario 5 plus parlant — research.md Décision 8 /
+  # WP06). Même `build:`, même image — voir Dockerfile. Aucun `ports:` sur
+  # aucune des trois : jamais exposées directement à l'hôte.
+  app-1:
+    <<: *app-instance
+  app-2:
+    <<: *app-instance
+  app-3:
+    <<: *app-instance
+
+  gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["gateway"]
+    environment:
+      # Résolution DNS interne du réseau compose par défaut — chaque nom de
+      # service (app-1/app-2/app-3) est joignable par son nom (research.md
+      # Décision 8), pas besoin de configuration réseau custom.
+      APP_INSTANCE_URLS: "http://app-1:3000,http://app-2:3000,http://app-3:3000"
+      GATEWAY_PORT: "8080"
+      # La passerelle valide les sessions directement via Prisma/Postgres
+      # (gateway/auth-check.ts -> src/lib/auth.ts, même code source que
+      # l'application — voir gateway/auth-check.ts), d'où le besoin de
+      # DATABASE_URL ici aussi, pas seulement sur les instances app-*.
+      DATABASE_URL: postgresql://jobtrack:jobtrack@postgres:5432/jobtrack
+      NODE_ENV: production
+    ports:
+      # Seul service de toute la stack à publier un port vers l'hôte.
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      app-1:
+        condition: service_started
+      app-2:
+        condition: service_started
+      app-3:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:8080/api/health"]
+      interval: 3s
+      timeout: 2s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+
+volumes:
+  jobtrack-postgres-data:
