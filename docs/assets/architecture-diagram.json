@@ -5,32 +5,126 @@
   "style": 1,
   "quality_profile": "standard",
   "width": 960,
-  "height": 760,
+  "height": 960,
   "title": "Architecture globale — JobTrack",
-  "subtitle": "application Next.js unique (IHM + API), Prisma + SQLite",
-  "containers": [
-    { "id": "app", "x": 280, "y": 210, "width": 400, "height": 230, "label": "JobTrack" }
-  ],
+  "subtitle": "Passerelle API + N instances Next.js identiques, Prisma + PostgreSQL",
+  "containers": [],
   "nodes": [
-    { "id": "chercheur", "kind": "user_avatar", "x": 410, "y": 110, "width": 140, "height": 60, "label": "Chercheur d'emploi", "fill": "#eff6ff", "stroke": "#2563eb", "flat": true },
-    { "id": "ihm", "kind": "rect", "x": 340, "y": 240, "width": 280, "height": 70, "label": "IHM Web", "sublabel": "Next.js App Router (RSC)", "fill": "#ffffff", "stroke": "#d1d5db", "flat": true },
-    { "id": "api", "kind": "double_rect", "x": 340, "y": 340, "width": 280, "height": 70, "label": "Routes API", "sublabel": "Next.js Route Handlers", "fill": "#ffffff", "stroke": "#6b7280" },
-    { "id": "db", "kind": "cylinder", "x": 380, "y": 500, "width": 200, "height": 120, "label": "Base de données", "sublabel": "SQLite via Prisma", "fill": "#f0fdf4", "stroke": "#16a34a" }
+    {
+      "id": "chercheur",
+      "kind": "user_avatar",
+      "x": 410,
+      "y": 100,
+      "width": 140,
+      "height": 60,
+      "label": "Chercheur d'emploi",
+      "fill": "#eff6ff",
+      "stroke": "#2563eb",
+      "flat": true
+    },
+    {
+      "id": "gateway",
+      "kind": "double_rect",
+      "x": 330,
+      "y": 210,
+      "width": 300,
+      "height": 70,
+      "label": "Passerelle API",
+      "sublabel": "Node.js — auth, rate limit, routage, LB",
+      "fill": "#fff7ed",
+      "stroke": "#c2410c"
+    },
+    {
+      "id": "ihm",
+      "kind": "rect",
+      "x": 320,
+      "y": 350,
+      "width": 320,
+      "height": 70,
+      "label": "IHM Web",
+      "sublabel": "Next.js App Router (RSC) — ×3 instances identiques",
+      "fill": "#ffffff",
+      "stroke": "#d1d5db",
+      "flat": true
+    },
+    {
+      "id": "api",
+      "kind": "double_rect",
+      "x": 320,
+      "y": 450,
+      "width": 320,
+      "height": 70,
+      "label": "Routes API",
+      "sublabel": "Next.js Route Handlers",
+      "fill": "#ffffff",
+      "stroke": "#6b7280"
+    },
+    {
+      "id": "db",
+      "kind": "cylinder",
+      "x": 380,
+      "y": 610,
+      "width": 200,
+      "height": 120,
+      "label": "Base de données",
+      "sublabel": "PostgreSQL via Prisma",
+      "fill": "#f0fdf4",
+      "stroke": "#16a34a"
+    }
   ],
   "arrows": [
-    { "id": "utilise", "source": "chercheur", "target": "ihm", "source_port": "bottom", "target_port": "top", "flow": "control", "label": "Utilise (HTTPS)" },
-    { "id": "appelle", "source": "ihm", "target": "api", "source_port": "bottom", "target_port": "top", "flow": "control", "label": "Appelle (fetch interne)" },
-    { "id": "persiste", "source": "api", "target": "db", "source_port": "bottom", "target_port": "top", "flow": "data", "label": "Lit / écrit (Prisma Client)" }
+    {
+      "id": "utilise",
+      "source": "chercheur",
+      "target": "gateway",
+      "source_port": "bottom",
+      "target_port": "top",
+      "flow": "control",
+      "label": "Utilise (HTTPS)"
+    },
+    {
+      "id": "route",
+      "source": "gateway",
+      "target": "ihm",
+      "source_port": "bottom",
+      "target_port": "top",
+      "flow": "control",
+      "label": "Route (round-robin + healthcheck)"
+    },
+    {
+      "id": "appelle",
+      "source": "ihm",
+      "target": "api",
+      "source_port": "bottom",
+      "target_port": "top",
+      "flow": "control",
+      "label": "Appelle (fetch interne)"
+    },
+    {
+      "id": "persiste",
+      "source": "api",
+      "target": "db",
+      "source_port": "bottom",
+      "target_port": "top",
+      "flow": "data",
+      "label": "Lit / écrit (Prisma Client)"
+    }
   ],
   "legend_orientation": "horizontal",
   "legend_x": 48,
-  "legend_y": 670,
+  "legend_y": 830,
   "legend_locked": true,
   "legend": [
-    { "flow": "control", "label": "requête / appel" },
-    { "flow": "data", "label": "accès base de données (Prisma)" }
+    {
+      "flow": "control",
+      "label": "requête / appel"
+    },
+    {
+      "flow": "data",
+      "label": "accès base de données (Prisma)"
+    }
   ],
-  "footer": "Style 1 · Flat Icon · Déploiement unique, sans infrastructure séparée",
+  "footer": "Style 1 · Flat Icon · Seule la passerelle est exposée hors du réseau interne.",
   "footer_x": 48,
-  "footer_y": 720
+  "footer_y": 890
 }

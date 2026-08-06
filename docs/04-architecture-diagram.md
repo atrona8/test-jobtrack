@@ -3,10 +3,14 @@
 > Statut de complétude : voir `06-docs-status.md`. Notation C4 "Conteneur"
 > (niveau 2).
 >
-> Stack choisie et implémentée par la mission candidatures-01KY7EF3 (mergée) :
-> application Next.js unique (App Router, TypeScript) servant à la fois l'IHM
-> et l'API applicative, Prisma + SQLite pour la persistance. Un seul
-> déployable — cohérent avec la contrainte de déploiement simple du PRD.
+> Stack initiale (mission candidatures-01KY7EF3) : application Next.js unique
+> (App Router, TypeScript) servant à la fois l'IHM et l'API applicative,
+> Prisma + SQLite. **Depuis la mission gateway-multitenant-loadbalancing-01KZ91KN**,
+> l'architecture est multi-instance : une passerelle API (Node.js, hors de
+> l'application Next.js) fait office de point d'entrée unique — authentification,
+> rate limiting et répartition de charge — devant N instances identiques de
+> l'application, sur PostgreSQL partagé (remplace SQLite, nécessaire pour des
+> écritures concurrentes sûres depuis plusieurs instances).
 
 ## Vue d'ensemble (synthèse de toutes les missions mergées)
 
@@ -27,19 +31,23 @@ C4Container
 
     Person(chercheur, "Chercheur d'emploi")
 
-    Container_Boundary(systeme, "JobTrack (application Next.js unique)") {
-        Container(ihm, "IHM Web", "Next.js App Router (React Server Components)", "Interface responsive mobile + desktop")
-        Container(api, "Routes API", "Next.js Route Handlers (TypeScript)", "Candidatures, statuts ; futur: relances agrégées, entretiens, tableau de bord")
-        ContainerDb(db, "Base de données", "SQLite (fichier) via Prisma", "Candidatures, historique des statuts")
+    Container_Boundary(systeme, "JobTrack") {
+        Container(gateway, "Passerelle API", "Node.js (processus autonome, hors de l'app Next.js)", "Point d'entrée unique : authentification, rate limiting, routage, répartition de charge")
+        Container(ihm, "IHM Web", "Next.js App Router (React Server Components) — N instances identiques", "Interface responsive mobile + desktop")
+        Container(api, "Routes API", "Next.js Route Handlers (TypeScript) — N instances identiques", "Candidatures, statuts, entretiens, tableau de bord, auth")
+        ContainerDb(db, "Base de données", "PostgreSQL via Prisma", "Candidatures, historique des statuts, comptes utilisateurs, sessions")
     }
 
-    Rel(chercheur, ihm, "Utilise", "HTTPS")
+    Rel(chercheur, gateway, "Utilise", "HTTPS")
+    Rel(gateway, ihm, "Route", "round-robin + contrôle de santé")
     Rel(ihm, api, "Appelle", "HTTP/REST (fetch interne Next.js)")
     Rel(api, db, "Lit/écrit", "Prisma Client")
+    Rel(gateway, db, "Valide la session", "Prisma Client")
 ```
 
-Contrainte respectée : déploiement simple, un seul processus Node.js à
-héberger (pas d'infrastructure compliquée) — voir `PRD.md` section 5.
+Seule la passerelle est exposée hors du réseau interne (aucune instance
+applicative ne publie de port directement) — voir
+`kitty-specs/gateway-multitenant-loadbalancing-01KZ91KN/contracts/gateway-behavior.md`.
 
 ## Détail par mission
 
@@ -50,7 +58,8 @@ héberger (pas d'infrastructure compliquée) — voir `PRD.md` section 5.
 | entretiens-01KYJ0QN (mergée) | Routes API, Base de données (nouvelle table `Entretien`), IHM (nouvelle page + extension détail candidature) — aucun nouveau conteneur | `kitty-specs/entretiens-01KYJ0QN/docs/architecture-notes.md` |
 | tableau-de-bord-01KYJ716 (mergée) | Routes API (nouveau service d'agrégation), IHM (remplace la page d'accueil) — aucun nouveau conteneur, aucune nouvelle donnée persistée | `kitty-specs/tableau-de-bord-01KYJ716/docs/architecture-notes.md` |
 | archivage-candidatures-01KYM5C6 (mergée) | Base de données (nouveau champ `archivee` sur `Candidature`), Routes API (nouvelle route d'action), IHM (extension liste + détail) — aucun nouveau conteneur | `kitty-specs/archivage-candidatures-01KYM5C6/docs/architecture-notes.md` |
-| recherche-filtre-candidatures-01KYQ1HX (en cours — plan finalisé) | IHM uniquement (nouveau module pur de filtrage + extension de la page liste) — aucun nouveau conteneur, aucune route API ni schéma de base de données touché | `kitty-specs/recherche-filtre-candidatures-01KYQ1HX/docs/architecture-notes.md` |
+| recherche-filtre-candidatures-01KYQ1HX (mergée) | IHM uniquement (nouveau module pur de filtrage + extension de la page liste) — aucun nouveau conteneur, aucune route API ni schéma de base de données touché | `kitty-specs/recherche-filtre-candidatures-01KYQ1HX/docs/architecture-notes.md` |
+| gateway-multitenant-loadbalancing-01KZ91KN (mergée) | **Nouveau conteneur** Passerelle API ; Base de données migrée SQLite→PostgreSQL (nouvelles tables `Utilisateur`/`Session`, `Candidature` gagne `utilisateurId`) ; IHM/Routes API répliquées en N instances identiques | `kitty-specs/gateway-multitenant-loadbalancing-01KZ91KN/docs/architecture-notes.md` |
 
 ## Décisions d'architecture notables
 (Une ligne par décision structurante, avec la mission qui l'a motivée — évite de

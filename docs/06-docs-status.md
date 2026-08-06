@@ -9,9 +9,9 @@
 | Document | Nécessaire ? | Justification | Complet ? | Ce qui manque | Dernière mission ayant motivé une MAJ | Date | Validé par |
 |---|---|---|---|---|---|---|---|
 | 01-product-overview.md | Oui | Utile même pour un projet solo pour garder la vision et le périmètre à jour | Partiel | 5 domaines ✅ implémentés (candidatures, relances, entretiens, tableau-de-bord, archivage) ; 1 domaine 🚧 en cours (Recherche/filtre, plan finalisé) ; 1 domaine reste 📋 planifié (Export CSV) | recherche-filtre-candidatures-01KYQ1HX (plan) | 2026-07-29 | atrona8@gmail.com le 2026-07-29 |
-| 02-use-case-diagram.md | Oui | Confirmé malgré un seul acteur en v1 | Partiel | UC1-UC7 + UC9-UC10 couverts (5 missions mergées) ; UC8 en cours (recherche-filtre-candidatures-01KYQ1HX, plan finalisé). Diagramme régénéré via `/illustre` le 2026-07-30, remplace le repli Mermaid (conservé en repli sous le diagramme) | recherche-filtre-candidatures-01KYQ1HX (plan) | 2026-07-30 | atrona8@gmail.com le 2026-07-29 |
-| 03-context-diagram.md | Oui | Confirmé malgré l'absence de système externe en v1 — utile pour tracer que ça reste vrai | Non | Reflète déjà l'absence de système externe ; à revalider si ça change (aucune mission à date n'introduit d'intégration externe) | Initialisation | 2026-07-23 | atrona8@gmail.com |
-| 04-architecture-diagram.md | Oui | Confirmé, stack maintenant réelle (plus un placeholder) | Partiel | 5 missions mergées documentées et vérifiées (81/81 tests, tsc, build passants) ; recherche-filtre-candidatures-01KYQ1HX en cours (plan finalisé, décisions à reconfirmer après review). Diagramme régénéré via `fireworks-tech-graph` (style 1) le 2026-07-30, remplace le repli Mermaid (conservé en repli sous le diagramme) | recherche-filtre-candidatures-01KYQ1HX (plan) | 2026-07-30 | atrona8@gmail.com le 2026-07-29 |
+| 02-use-case-diagram.md | Oui | Le multi-comptes (gateway-multitenant-loadbalancing-01KZ91KN) ne change pas la nature du besoin | Oui | UC0-UC4 tous couverts, 7 missions mergées. UC0 (créer un compte / se connecter) ajouté le 2026-08-06. Diagramme resté en repli Mermaid comme rendu principal (préférence utilisateur explicite, voir `.docmeta/preferences-utilisateur.md` — pas de régénération `/illustre` pour ce type de diagramme) | gateway-multitenant-loadbalancing-01KZ91KN (post-merge) | 2026-08-06 | atrona8@gmail.com le 2026-08-06 |
+| 03-context-diagram.md | Oui | Confirmé malgré l'absence de système externe | Oui | Reflète l'absence de système externe et le passage au multi-comptes (description du rôle mise à jour, aucun nouvel acteur/système externe) | gateway-multitenant-loadbalancing-01KZ91KN (post-merge) | 2026-08-06 | atrona8@gmail.com le 2026-08-06 |
+| 04-architecture-diagram.md | Oui | Confirmé, changement architectural majeur (passerelle + multi-instance + Postgres) | Oui | 7 missions mergées documentées et vérifiées. Diagramme régénéré via `fireworks-tech-graph` (style 1) le 2026-08-06 : nouveau conteneur Passerelle API, migration SQLite→PostgreSQL, réplication N instances — remplace le repli Mermaid (conservé en repli sous le diagramme, également mis à jour) | gateway-multitenant-loadbalancing-01KZ91KN (post-merge) | 2026-08-06 | atrona8@gmail.com le 2026-08-06 |
 | 05-sequence-diagrams.md | Oui | Confirmé pour les 2 flux critiques du PRD | Oui | Les 2 flux critiques du PRD sont mergés et vérifiés (candidatures-01KY7EF3, tableau-de-bord-01KYJ716) ; archivage-candidatures-01KYM5C6 ne touche pas un flux critique global (documenté localement uniquement). Les 2 diagrammes régénérés via `/illustre` le 2026-07-30, remplacent le repli Mermaid (conservé en repli sous chaque diagramme) | tableau-de-bord-01KYJ716 (review) | 2026-07-30 | atrona8@gmail.com |
 
 ## Documents locaux par mission
@@ -23,7 +23,8 @@
 | entretiens-01KYJ0QN (mergée) | Oui / Complet | Oui / Complet (décision de conception mode-switch null-clearing ajoutée, issue de `/spec-kitty.analyze`) | Oui / Complet (diagramme corrigé : Client Component confirmé, pas Server Component comme supposé au plan) |
 | tableau-de-bord-01KYJ716 (mergée) | Oui / Complet (implémentation conforme au plan, aucun écart) | Oui / Complet (2 décisions supplémentaires ajoutées, issues de `/spec-kitty.analyze` : export explicite de `obtenirVueAujourdhui()`, `dynamic = "force-dynamic"` pour NFR-002) | Oui / Complet (le diagramme global 05 confirmé conforme au code produit — Client Component, pas de Server Component, comme planifié) |
 | archivage-candidatures-01KYM5C6 (mergée) | Oui / Complet (implémentation conforme au plan, aucun écart) | Oui / Complet (1 cycle de review sur WP01 documenté — gap de test, pas de conception) | Oui / Complet (touche `dashboard-service.ts` d'une autre mission, pas de flux global critique nouveau — vérifié bout en bout) |
-| recherche-filtre-candidatures-01KYQ1HX (en cours — plan finalisé) | Oui / Partiel (plan uniquement, à vérifier après implémentation) — diagramme UC8 en repli Mermaid par défaut d'outil (`excalidraw-diagram-skill` et `/illustre` absents de cet environnement, cf. `.docmeta/diagram-style-routing.md`) | Oui / Partiel (plan uniquement, à vérifier après implémentation) | Jugé non nécessaire (filtrage en mémoire côté client sur un flux de récupération déjà existant, aucune nouvelle interaction inter-composants) |
+| recherche-filtre-candidatures-01KYQ1HX (mergée) | Oui / Complet (implémentation conforme au plan, aucun écart) | Oui / Complet | Jugé non nécessaire (filtrage en mémoire côté client sur un flux de récupération déjà existant, aucune nouvelle interaction inter-composants) |
+| gateway-multitenant-loadbalancing-01KZ91KN (mergée) | Oui / Complet (UC0 créer un compte / se connecter, Mermaid, préférence utilisateur pour ce type de diagramme) | Oui / Complet (nouveau conteneur Passerelle API, migration Postgres, réplication N instances, décisions documentées) | Oui / Complet (2 nouveaux flux transverses : authentification via la passerelle, bascule haute disponibilité) |
 
 ## Légende
 - **Nécessaire ?** : Oui / Non / Non applicable à cette mission
@@ -56,6 +57,7 @@
 | 2026-07-29 | /spec-kitty.plan | recherche-filtre-candidatures-01KYQ1HX | B-plan | 01,02,04 + docs locaux (use-case, architecture-notes ; sequence jugé non nécessaire — filtrage en mémoire côté client, aucune nouvelle interaction inter-composants) — 05 non impacté (aucun nouveau flux transverse) | Mis à jour |
 | 2026-07-30 | Hors mission — demande explicite de l'utilisateur (régénération d'outil de diagramme, pas de mission spec-kitty en cours) | — | — | 04 : diagramme régénéré via `fireworks-tech-graph` (skill maintenant installé), remplace le repli Mermaid comme rendu principal ; repli Mermaid conservé sous le diagramme, cf. `.docmeta/diagram-style-routing.md` | Mis à jour |
 | 2026-07-30 | Hors mission — demande explicite de l'utilisateur (régénération des diagrammes non-C4 restants via `/illustre`, pas de mission spec-kitty en cours) | — | — | 02, 05 (2 flux) + docs locaux use-case/sequence de candidatures-01KY7EF3, relances-candidatures-01KYHV1Q, entretiens-01KYJ0QN, tableau-de-bord-01KYJ716, archivage-candidatures-01KYM5C6, recherche-filtre-candidatures-01KYQ1HX : diagrammes régénérés via `/illustre`, remplacent le repli Mermaid comme rendu principal ; repli Mermaid conservé sous chaque diagramme. Vue documentation de l'app (`/documentation`) également restreinte pour ne montrer que le sous-dossier `docs/` de chaque mission (spec.md/plan.md/tasks.md/etc. exclus, jugés artefacts de workflow spec-kitty plutôt que documentation) | Mis à jour |
+| 2026-08-06 | /spec-kitty.review équivalent (via `spec-kitty-implement-review`, addendum post-merge appliqué manuellement — le déclencheur automatique du skill n'a pas réagi, mission pilotée par boucle WP plutôt que par les slash-commands littérales, voir `EVALUATION-skill-gestion-docs.md`) | gateway-multitenant-loadbalancing-01KZ91KN | B-review (rétroactif, post-merge) | 02, 03, 04 + nouveaux docs locaux (use-case, architecture-notes, sequence — n'existaient pas, créés à cette occasion) ; 04 régénéré via `fireworks-tech-graph` (nouveau conteneur Passerelle API, migration Postgres, N instances) ; 02/03 mis à jour en repli Mermaid uniquement (pas de régénération `/illustre` pour 02, préférence utilisateur ; 03 n'a pas de diagramme externe, Mermaid natif) ; table `recherche-filtre-candidatures-01KYQ1HX` corrigée de "en cours" à "mergée" (staleness détectée pendant ce passage) | Mis à jour |
 
 ### Statuts possibles en colonne "Résultat"
 - **Mis à jour** : le document a été modifié suite à ce prompt.
@@ -67,6 +69,14 @@
   confirmée.
 
 ### Missions en attente de doc-check (à surveiller)
-- recherche-filtre-candidatures-01KYQ1HX : addendum post-plan appliqué
-  (2026-07-29) ; addendum post-review restant à appliquer une fois
-  l'implémentation terminée, avant `/spec-kitty.accept`.
+- Aucune pour 02/03/04/docs locaux (à jour au 2026-08-06).
+- **01-product-overview.md et `docs/00-README-onboarding.md` restent en
+  attente** (hors périmètre de ce passage, qui portait spécifiquement sur les
+  diagrammes) : `01-product-overview.md` doit encore refléter le passage au
+  multi-utilisateur (C-003 de `kitty-specs/gateway-multitenant-loadbalancing-01KZ91KN/spec.md`
+  l'exige explicitement) et corriger le statut "en cours" de
+  recherche-filtre-candidatures-01KYQ1HX (mergée) ; `docs/00-README-onboarding.md`
+  décrit encore SQLite et un simple `npm run dev` qui ne suffit plus (la
+  passerelle doit tourner en parallèle, sans quoi toute route API répond
+  401) — voir la revue post-merge de gateway-multitenant-loadbalancing-01KZ91KN
+  (RISK-3) pour le détail.
