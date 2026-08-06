@@ -65,8 +65,14 @@ export default function ConnexionPage() {
 
       // Succès (200) — session ouverte côté API (cookie posé par la
       // réponse). L'utilisateur retrouve ses données (Acceptance Scenario 2).
+      // Pas de router.refresh() ici : /candidatures et la NavBar sont des
+      // Client Components qui récupèrent leurs propres données via
+      // useEffect (aucun rendu serveur dépendant de la session à
+      // rafraîchir) — router.refresh() juste après router.push() est un
+      // bug connu du App Router (la requête de refresh peut interrompre la
+      // navigation en cours), constaté manuellement : la connexion
+      // n'aboutissait à aucune navigation visible.
       router.push("/candidatures");
-      router.refresh();
     } catch {
       setError(
         "La connexion a échoué. Vérifiez votre connexion et réessayez."

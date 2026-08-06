@@ -59,6 +59,14 @@ COPY --from=builder /app/public ./public
 COPY --from=builder /app/prisma ./prisma
 COPY --from=builder /app/gateway ./gateway
 COPY --from=builder /app/src ./src
+# `/documentation` (src/lib/docs-explorer.ts) lit ces deux dossiers
+# directement sur le disque à chaque requête (pas de contenu bundlé par
+# `next build`) — sans cette copie, la page se rend sans erreur mais
+# entièrement vide dans le conteneur (bug constaté manuellement le
+# 2026-08-06 : `getDocumentGroups()` renvoie silencieusement `[]` quand le
+# dossier est absent, voir `docs-explorer.ts`).
+COPY --from=builder /app/docs ./docs
+COPY --from=builder /app/kitty-specs ./kitty-specs
 COPY --from=builder /app/package.json ./package.json
 COPY --from=builder /app/next.config.ts ./next.config.ts
 COPY --from=builder /app/tsconfig.json ./tsconfig.json

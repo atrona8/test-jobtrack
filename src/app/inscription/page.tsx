@@ -63,9 +63,9 @@ export default function InscriptionPage() {
       // Succès (201) — le compte est créé et la session ouverte côté API
       // (cookie posé par la réponse). L'utilisateur atterrit connecté avec
       // une liste de candidatures vide (User Story 1, Acceptance Scenario 1
-      // de spec.md).
+      // de spec.md). Pas de router.refresh() ici, voir connexion/page.tsx
+      // pour le raisonnement complet.
       router.push("/candidatures");
-      router.refresh();
     } catch {
       setError(
         "L'inscription a échoué. Vérifiez votre connexion et réessayez."
