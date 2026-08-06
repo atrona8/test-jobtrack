@@ -1,7 +1,7 @@
 # Description produit — orientée fonctionnelle
 
 > Statut de complétude : voir `06-docs-status.md`. Dernière mise à jour motivée par :
-> initialisation
+> gateway-multitenant-loadbalancing-01KZ91KN (post-merge)
 
 ## Vision
 
@@ -13,7 +13,7 @@ Excel devient illisible après une vingtaine de lignes.
 
 | Persona | Objectifs | Frustrations actuelles |
 |---|---|---|
-| Chercheur d'emploi actif (utilisateur unique en v1, pas très technique) | Suivre toutes ses candidatures en cours, ne rater aucune relance ni aucun entretien, comprendre en un coup d'œil son taux de réponse | Le tableur devient illisible après ~20 lignes ; oublie de relancer ; perd le fil du statut de chaque candidature ; a déjà raté un entretien faute d'avoir la date bien en vue |
+| Chercheur d'emploi actif (un compte par chercheur depuis gateway-multitenant-loadbalancing-01KZ91KN — mono-utilisateur *par compte*, pas très technique) | Suivre toutes ses candidatures en cours, ne rater aucune relance ni aucun entretien, comprendre en un coup d'œil son taux de réponse | Le tableur devient illisible après ~20 lignes ; oublie de relancer ; perd le fil du statut de chaque candidature ; a déjà raté un entretien faute d'avoir la date bien en vue |
 
 ## Périmètre fonctionnel actuel
 
@@ -71,15 +71,33 @@ chaque mission mergée, pas en avance sur l'implémentation)
   (correspondance partielle insensible à la casse), par statut
   (multi-sélection), ou par plage de dates de candidature ; filtres
   combinables, appliqués à l'intérieur de la vue actives/archivées existante.
-- Statut : 🚧 en cours (plan finalisé, implémentation à venir)
+- Statut : ✅ implémenté (mergé sur `feat/jobtrack-candidatures`)
 - Mission(s) associée(s) : recherche-filtre-candidatures-01KYQ1HX
 
+### Comptes multi-utilisateurs, passerelle API et haute disponibilité
+- Description : chaque chercheur d'emploi dispose désormais de son propre
+  compte (inscription/connexion, données isolées entre comptes — voir
+  `03-context-diagram.md`) ; l'application peut tourner sur plusieurs
+  instances identiques derrière une passerelle API (authentification, rate
+  limiting, routage) avec répartition de charge et bascule automatique en cas
+  de panne d'une instance (haute disponibilité — voir `04-architecture-diagram.md`).
+  Stockage migré vers PostgreSQL (nécessaire pour des écritures concurrentes
+  sûres depuis plusieurs instances).
+- Statut : ✅ implémenté (mergé sur `feat/jobtrack-candidatures`)
+- Mission(s) associée(s) : gateway-multitenant-loadbalancing-01KZ91KN
+
 ## Hors périmètre (confirmé)
-- Multi-utilisateur avec partage (v1 mono-utilisateur, ouverture future envisagée mais non spécifiée)
 - Intégration email automatique (parsing de mails de réponse)
 - Application mobile native (le web responsive suffit)
 - Génération de CV ou lettre de motivation
 - Import LinkedIn automatique
+
+> "Multi-utilisateur avec partage" figurait ici jusqu'à la mission
+> gateway-multitenant-loadbalancing-01KZ91KN (mergée), qui revient
+> explicitement sur cette décision (C-003 de son spec) : le produit admet
+> désormais plusieurs comptes, chacun avec ses propres données isolées (pas
+> de partage *entre* comptes, en revanche — un compte ne voit jamais les
+> données d'un autre).
 
 ## Glossaire métier
 (Recopié et tenu à jour depuis le PRD initial, complété au fil des missions si de
@@ -93,5 +111,5 @@ nouveaux termes apparaissent)
 
 ## Questions de nécessité/complétude posées lors de la dernière révision
 - Nécessaire pour ce projet ? Oui — confirmé par l'utilisateur.
-- Complet au vu de l'état actuel du système ? Partiel — 5 domaines sur 7 sont ✅ implémentés (candidatures-01KY7EF3, relances-candidatures-01KYHV1Q, entretiens-01KYJ0QN, tableau-de-bord-01KYJ716, archivage-candidatures-01KYM5C6, toutes mergées et vérifiées), 1 domaine 🚧 en cours (Recherche/filtre, plan finalisé), 1 domaine reste 📋 planifié (Export CSV).
-- Validé par : atrona8@gmail.com le 2026-07-29
+- Complet au vu de l'état actuel du système ? Partiel — 7 domaines sur 8 sont ✅ implémentés (candidatures-01KY7EF3, relances-candidatures-01KYHV1Q, entretiens-01KYJ0QN, tableau-de-bord-01KYJ716, archivage-candidatures-01KYM5C6, recherche-filtre-candidatures-01KYQ1HX, gateway-multitenant-loadbalancing-01KZ91KN, toutes mergées et vérifiées), 1 domaine reste 📋 planifié (Export CSV).
+- Validé par : atrona8@gmail.com le 2026-08-06

@@ -8,7 +8,7 @@
 
 | Document | Nécessaire ? | Justification | Complet ? | Ce qui manque | Dernière mission ayant motivé une MAJ | Date | Validé par |
 |---|---|---|---|---|---|---|---|
-| 01-product-overview.md | Oui | Utile même pour un projet solo pour garder la vision et le périmètre à jour | Partiel | 5 domaines ✅ implémentés (candidatures, relances, entretiens, tableau-de-bord, archivage) ; 1 domaine 🚧 en cours (Recherche/filtre, plan finalisé) ; 1 domaine reste 📋 planifié (Export CSV) | recherche-filtre-candidatures-01KYQ1HX (plan) | 2026-07-29 | atrona8@gmail.com le 2026-07-29 |
+| 01-product-overview.md | Oui | Utile même pour un projet solo pour garder la vision et le périmètre à jour | Partiel | 7 domaines ✅ implémentés (candidatures, relances, entretiens, tableau-de-bord, archivage, recherche/filtre, gateway multi-tenant/LB) ; 1 domaine reste 📋 planifié (Export CSV). "Hors périmètre" corrigé : multi-utilisateur retiré (C-003 de gateway-multitenant-loadbalancing-01KZ91KN) | gateway-multitenant-loadbalancing-01KZ91KN (post-merge) | 2026-08-06 | atrona8@gmail.com le 2026-08-06 |
 | 02-use-case-diagram.md | Oui | Le multi-comptes (gateway-multitenant-loadbalancing-01KZ91KN) ne change pas la nature du besoin | Oui | UC0-UC4 tous couverts, 7 missions mergées. UC0 (créer un compte / se connecter) ajouté le 2026-08-06. Diagramme resté en repli Mermaid comme rendu principal (préférence utilisateur explicite, voir `.docmeta/preferences-utilisateur.md` — pas de régénération `/illustre` pour ce type de diagramme) | gateway-multitenant-loadbalancing-01KZ91KN (post-merge) | 2026-08-06 | atrona8@gmail.com le 2026-08-06 |
 | 03-context-diagram.md | Oui | Confirmé malgré l'absence de système externe | Oui | Reflète l'absence de système externe et le passage au multi-comptes (description du rôle mise à jour, aucun nouvel acteur/système externe) | gateway-multitenant-loadbalancing-01KZ91KN (post-merge) | 2026-08-06 | atrona8@gmail.com le 2026-08-06 |
 | 04-architecture-diagram.md | Oui | Confirmé, changement architectural majeur (passerelle + multi-instance + Postgres) | Oui | 7 missions mergées documentées et vérifiées. Diagramme régénéré via `fireworks-tech-graph` (style 1) le 2026-08-06 : nouveau conteneur Passerelle API, migration SQLite→PostgreSQL, réplication N instances — remplace le repli Mermaid (conservé en repli sous le diagramme, également mis à jour) | gateway-multitenant-loadbalancing-01KZ91KN (post-merge) | 2026-08-06 | atrona8@gmail.com le 2026-08-06 |
@@ -69,14 +69,8 @@
   confirmée.
 
 ### Missions en attente de doc-check (à surveiller)
-- Aucune pour 02/03/04/docs locaux (à jour au 2026-08-06).
-- **01-product-overview.md et `docs/00-README-onboarding.md` restent en
-  attente** (hors périmètre de ce passage, qui portait spécifiquement sur les
-  diagrammes) : `01-product-overview.md` doit encore refléter le passage au
-  multi-utilisateur (C-003 de `kitty-specs/gateway-multitenant-loadbalancing-01KZ91KN/spec.md`
-  l'exige explicitement) et corriger le statut "en cours" de
-  recherche-filtre-candidatures-01KYQ1HX (mergée) ; `docs/00-README-onboarding.md`
-  décrit encore SQLite et un simple `npm run dev` qui ne suffit plus (la
-  passerelle doit tourner en parallèle, sans quoi toute route API répond
-  401) — voir la revue post-merge de gateway-multitenant-loadbalancing-01KZ91KN
-  (RISK-3) pour le détail.
+- Aucune. Les 3 items RISK-3 de la revue post-merge de
+  gateway-multitenant-loadbalancing-01KZ91KN sont désormais traités :
+  `docs/01-product-overview.md` (Hors périmètre corrigé, domaine gateway
+  ajouté), `docs/00-README-onboarding.md` (démarrage rapide documente
+  Postgres + passerelle obligatoire), et 02/03/04 (voir plus haut).

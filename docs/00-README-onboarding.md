@@ -11,10 +11,34 @@ validation. Ne présume pas qu'un document est fiable sans l'avoir vérifié.
 
 ## Démarrage rapide
 
+> Depuis la mission gateway-multitenant-loadbalancing-01KZ91KN (mergée), le
+> stockage est PostgreSQL (plus SQLite) et **toute route API exige d'être
+> appelée via la passerelle** (`gateway/`) — elle seule pose l'en-tête
+> `X-Utilisateur-Id` que chaque route exige. Lancer uniquement `npm run dev`
+> ne suffit plus : chaque page qui appelle `/api/candidatures`,
+> `/api/entretiens` ou `/api/tableau-de-bord` reçoit `401` sans la passerelle
+> en face.
+
+### Option A — Simulation complète via Docker (recommandé, reproduit la prod)
+
 ```bash
-npm install              # installe les dépendances (déclenche aussi `prisma generate`)
-npx prisma migrate deploy  # crée/actualise la base SQLite locale (data/jobtrack.db) si besoin
-npm run dev               # démarre le serveur de développement Next.js
+docker compose up --build   # Postgres + passerelle + 3 instances applicatives, une seule commande
+```
+
+Ouvrir `http://localhost:8080` (port de la passerelle — voir
+`docker-compose.yml` ; les instances applicatives elles-mêmes ne publient
+aucun port).
+
+### Option B — Développement local sans Docker
+
+```bash
+npm install                     # installe les dépendances (déclenche aussi `prisma generate`)
+# Démarrer/pointer vers un Postgres local, puis dans .env :
+#   DATABASE_URL="postgresql://user:password@localhost:5432/jobtrack" (voir .env.example)
+npx prisma migrate deploy       # applique le schéma sur cette base Postgres
+npm run dev                     # démarre l'instance applicative Next.js (ex: port 3000)
+# Dans un second terminal, démarrer la passerelle (nécessaire pour toute page/route à fonctionner) :
+#   APP_INSTANCE_URLS=http://localhost:3000 npx tsx gateway/server.ts
 ```
 
 Autres commandes utiles : `npm test` (suite de tests Vitest), `npm run build` /
