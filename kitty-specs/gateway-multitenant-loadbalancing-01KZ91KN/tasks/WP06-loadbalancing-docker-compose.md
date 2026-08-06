@@ -28,8 +28,8 @@ subtasks:
 - T031
 phase: Phase 3 - Haute disponibilité
 assignee: ''
-agent: "claude:sonnet:node-norris:implementer"
-shell_pid: "33422"
+agent: "claude:sonnet:reviewer-renata:reviewer"
+shell_pid: "38169"
 history:
 - at: '2026-08-05T13:45:00Z'
   actor: system
@@ -330,3 +330,6 @@ Success signifie :
 - 2026-08-06T11:38:23Z – user – shell_pid=29016 – Moved to planned
 - 2026-08-06T11:50:01Z – claude:sonnet:node-norris:implementer – shell_pid=33422 – Started implementation via action command
 - 2026-08-06T12:09:19Z – claude:sonnet:node-norris:implementer – shell_pid=33422 – Cycle 2 fix: added explicit outbound proxy timeout in gateway/server.ts proxyRequete() — signal: AbortSignal.timeout(2000) on the http.request() call (same TIMEOUT_SONDE_MS value/mechanism as load-balancer.ts's sonderSante() health probe, for consistency). Previously the passive safety net only reacted to hard socket errors (ECONNREFUSED), leaving a hung/unacknowledged connection to rely on OS/kernel TCP defaults (measured 5-6s in review cycle 1). Re-verified for real: docker compose up --build -d (all 5 services healthy), continuous traffic every 0.2s against GET /api/health through the gateway, real 'docker compose stop app-2' mid-stream followed by 'docker compose start app-2' ~6s later. Result: 90/90 requests returned 200 (zero client-visible failures), worst single-request latency during the failover window measured at 2.73s (down from the previous cycle's real 5-6s), latency back to baseline (~10ms) immediately after app-2 restarted. Failover time is now deterministically bounded by the explicit 2000ms timeout instead of resting on OS/kernel TCP retry defaults. docker compose down afterward. npx vitest run tests/unit/gateway (17/17), npx tsc --noEmit, and npm run build all clean. Commit bc0c84f, diff scoped to gateway/server.ts only (20 insertions, 1 deletion).
+- 2026-08-06T13:12:25Z – claude:sonnet:node-norris:implementer – shell_pid=33422 – Fixed: added explicit AbortSignal.timeout(2000) to gateway proxy request; re-verified real failover, worst latency now 2.73s (down from 5-6s in cycle 1), deterministic timeout not OS defaults
+- 2026-08-06T13:13:03Z – claude:sonnet:reviewer-renata:reviewer – shell_pid=38169 – Started review via action command
+- 2026-08-06T13:22:39Z – user – shell_pid=38169 – Review passed (cycle 2): AbortSignal.timeout(2000) on outbound http.request correctly wired into existing error/retry handler; live re-test (100 req @0.2s through real stop/start of app-2) measured worst-case latency 2.005s, 100/100 200s, well under NFR-002's 10s

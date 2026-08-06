@@ -1,3 +1,13 @@
+---
+cycle_number: 1
+wp_id: WP06
+mission_slug: gateway-multitenant-loadbalancing-01KZ91KN
+reviewer_agent: "claude:sonnet:reviewer-renata:reviewer"
+verdict: rejected
+reviewed_at: "2026-08-06T11:38:23Z"
+affected_files: []
+---
+
 **Issue 1 (blocking)**: The outbound proxy request in `gateway/server.ts`'s
 `proxyRequete()` (`http.request(cible, { method: req.method, headers: entetes }, ...)`)
 has **no explicit timeout** set (no `.setTimeout()`, no `AbortSignal`). The
