@@ -28,8 +28,8 @@ subtasks:
 - T031
 phase: Phase 3 - Haute disponibilité
 assignee: ''
-agent: "claude:sonnet:reviewer-renata:reviewer"
-shell_pid: "29016"
+agent: "claude:sonnet:node-norris:implementer"
+shell_pid: "33422"
 history:
 - at: '2026-08-05T13:45:00Z'
   actor: system
@@ -328,3 +328,5 @@ Success signifie :
 - 2026-08-06T10:59:11Z – claude:sonnet:node-norris:implementer – shell_pid=3834 – Prêt pour review : load-balancer round-robin + contrôle de santé branché dans server.ts (TODO WP05 remplacé), GET /api/health vérifie une vraie connexion Postgres, Dockerfile+docker-compose.yml (3 instances app + gateway, seule la passerelle exposée), 5 tests unitaires verts. Scénarios 1-6 de quickstart.md exécutés réellement via docker compose up --build : tous PASS, notamment Scénario 4 (HA) avec 150/150 requêtes à 200 sur tout le cycle arrêt/redémarrage d'une instance (bascule transparente, largement sous les 10s NFR-002) et Scénario 6 (rate limiting) pile au seuil documenté de 120/min. npx vitest run (146/146), npx tsc --noEmit et npm run build tous propres.
 - 2026-08-06T11:01:16Z – claude:sonnet:reviewer-renata:reviewer – shell_pid=29016 – Started review via action command
 - 2026-08-06T11:38:23Z – user – shell_pid=29016 – Moved to planned
+- 2026-08-06T11:50:01Z – claude:sonnet:node-norris:implementer – shell_pid=33422 – Started implementation via action command
+- 2026-08-06T12:09:19Z – claude:sonnet:node-norris:implementer – shell_pid=33422 – Cycle 2 fix: added explicit outbound proxy timeout in gateway/server.ts proxyRequete() — signal: AbortSignal.timeout(2000) on the http.request() call (same TIMEOUT_SONDE_MS value/mechanism as load-balancer.ts's sonderSante() health probe, for consistency). Previously the passive safety net only reacted to hard socket errors (ECONNREFUSED), leaving a hung/unacknowledged connection to rely on OS/kernel TCP defaults (measured 5-6s in review cycle 1). Re-verified for real: docker compose up --build -d (all 5 services healthy), continuous traffic every 0.2s against GET /api/health through the gateway, real 'docker compose stop app-2' mid-stream followed by 'docker compose start app-2' ~6s later. Result: 90/90 requests returned 200 (zero client-visible failures), worst single-request latency during the failover window measured at 2.73s (down from the previous cycle's real 5-6s), latency back to baseline (~10ms) immediately after app-2 restarted. Failover time is now deterministically bounded by the explicit 2000ms timeout instead of resting on OS/kernel TCP retry defaults. docker compose down afterward. npx vitest run tests/unit/gateway (17/17), npx tsc --noEmit, and npm run build all clean. Commit bc0c84f, diff scoped to gateway/server.ts only (20 insertions, 1 deletion).
