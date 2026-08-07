@@ -23,6 +23,14 @@ diagramme d'architecture globale ; les autres diagrammes du projet utilisent
 (entrée `generate-from-template.py architecture`) si le diagramme doit être
 mis à jour après une prochaine mission.
 
+> **Écart connu (2026-08-07)** : ce rendu SVG montre encore "IHM Web" et
+> "Routes API" comme deux boîtes séparées avec un badge "N instances" —
+> l'erreur de modélisation corrigée ci-dessous dans le repli Mermaid (voir
+> note "Correction 2026-08-07"). Non régénéré ici : cela nécessite de
+> repasser par `fireworks-tech-graph` sur `architecture-diagram.json`, une
+> action distincte de cette revue de conformité C4. Le repli Mermaid
+> ci-dessous est la source de vérité tant que le SVG n'est pas régénéré.
+
 ### Repli Mermaid (si le rendu de l'image ci-dessus est indisponible)
 
 ```mermaid
@@ -33,21 +41,71 @@ C4Container
 
     Container_Boundary(systeme, "JobTrack") {
         Container(gateway, "Passerelle API", "Node.js (processus autonome, hors de l'app Next.js)", "Point d'entrée unique : authentification, rate limiting, routage, répartition de charge")
-        Container(ihm, "IHM Web", "Next.js App Router (React Server Components) — N instances identiques", "Interface responsive mobile + desktop")
-        Container(api, "Routes API", "Next.js Route Handlers (TypeScript) — N instances identiques", "Candidatures, statuts, entretiens, tableau de bord, auth")
+        Container(app, "Application JobTrack", "Next.js App Router (React Server Components + Route Handlers)", "Sert à la fois l'IHM web et les routes API — candidatures, statuts, entretiens, tableau de bord, auth")
         ContainerDb(db, "Base de données", "PostgreSQL via Prisma", "Candidatures, historique des statuts, comptes utilisateurs, sessions")
     }
 
     Rel(chercheur, gateway, "Utilise", "HTTPS")
-    Rel(gateway, ihm, "Route", "round-robin + contrôle de santé")
-    Rel(ihm, api, "Appelle", "HTTP/REST (fetch interne Next.js)")
-    Rel(api, db, "Lit/écrit", "Prisma Client")
+    Rel(gateway, app, "Route", "HTTP interne, round-robin + contrôle de santé")
+    Rel(app, db, "Lit/écrit", "Prisma Client")
     Rel(gateway, db, "Valide la session", "Prisma Client")
 ```
+
+> Correction 2026-08-07 (revue via le skill `c4-architecture`) : la version
+> précédente de ce diagramme montrait "IHM Web" et "Routes API" comme deux
+> Containers distincts, chacun annoté "N instances identiques" — double
+> erreur de modélisation C4 (repérée par le guide
+> `references/common-mistakes.md` du skill) : (1) l'IHM et les routes API
+> sont le **même** processus Next.js déployable, pas deux conteneurs
+> indépendants — voir `command: ["app"]` dans `docker-compose.yml`,
+> `Container` doit correspondre à une unité déployable unique ; (2) le
+> nombre de réplicas est un détail de **déploiement**, pas d'architecture
+> logique — il ne doit pas apparaître dans un diagramme Container mais dans
+> un diagramme Deployment dédié (voir ci-dessous). Le fond (3 conteneurs
+> logiques : passerelle, application, base de données) reste inchangé.
 
 Seule la passerelle est exposée hors du réseau interne (aucune instance
 applicative ne publie de port directement) — voir
 `kitty-specs/gateway-multitenant-loadbalancing-01KZ91KN/contracts/gateway-behavior.md`.
+
+## Déploiement — simulation Docker Compose (niveau C4 "Déploiement")
+
+Le détail de réplication (N instances identiques derrière la passerelle,
+introduit par gateway-multitenant-loadbalancing-01KZ91KN pour simuler de la
+haute disponibilité) se lit ici plutôt que sur le diagramme Container
+ci-dessus, conformément à la notation C4 :
+
+```mermaid
+C4Deployment
+    title Déploiement — simulation Docker Compose (dev/démo HA)
+
+    Deployment_Node(hote, "Hôte Docker", "Docker Compose") {
+        Deployment_Node(gwNode, "Conteneur gateway", "Node.js (tsx), Alpine") {
+            Container(gateway, "Passerelle API", "Node.js", "Seul service publiant un port hôte (8080)")
+        }
+        Deployment_Node(appNodes, "3 conteneurs applicatifs identiques (app-1, app-2, app-3)", "Node.js/Next.js, même image Docker") {
+            Container(app1, "Instance app-1", "Next.js")
+            Container(app2, "Instance app-2", "Next.js")
+            Container(app3, "Instance app-3", "Next.js")
+        }
+        Deployment_Node(pgNode, "Conteneur postgres", "PostgreSQL 16 Alpine") {
+            ContainerDb(db, "Base de données", "PostgreSQL", "Volume nommé jobtrack-postgres-data, partagé par les 3 instances")
+        }
+    }
+
+    Rel(gateway, app1, "Route", "round-robin + health-check")
+    Rel(gateway, app2, "Route", "round-robin + health-check")
+    Rel(gateway, app3, "Route", "round-robin + health-check")
+    Rel(app1, db, "Lit/écrit", "Prisma Client")
+    Rel(app2, db, "Lit/écrit", "Prisma Client")
+    Rel(app3, db, "Lit/écrit", "Prisma Client")
+```
+
+Scénario de bascule HA (`docker compose stop app-2` puis `start app-2`) :
+voir `kitty-specs/gateway-multitenant-loadbalancing-01KZ91KN/quickstart.md`,
+Scénario 4 — la passerelle détecte l'instance en panne via son
+contrôle de santé et cesse de lui router du trafic, sans interruption
+perçue par le chercheur d'emploi.
 
 ## Détail par mission
 
@@ -83,5 +141,5 @@ devoir relire tout l'historique Git pour comprendre un choix)
 
 ## Questions de nécessité/complétude posées lors de la dernière révision
 - Nécessaire pour ce projet ? Oui — confirmé, la stack réelle est maintenant tracée.
-- Complet au vu de tous les conteneurs réellement déployés à ce jour ? Partiel — candidatures-01KY7EF3, relances-candidatures-01KYHV1Q, entretiens-01KYJ0QN, tableau-de-bord-01KYJ716 et archivage-candidatures-01KYM5C6 sont toutes mergées et vérifiées (81/81 tests, tsc, build passants) ; recherche-filtre-candidatures-01KYQ1HX est en cours (plan finalisé, implémentation à venir — décisions ci-dessus à reconfirmer après review).
-- Validé par : atrona8@gmail.com le 2026-07-29
+- Complet au vu de tous les conteneurs réellement déployés à ce jour ? Oui — les 7 missions listées dans "Détail par mission" ci-dessus sont toutes mergées et vérifiées. Diagramme Container corrigé le 2026-08-07 (revue via le skill `c4-architecture`, voir note sous le repli Mermaid) et diagramme Deployment ajouté pour séparer proprement architecture logique et détail de réplication.
+- Validé par : atrona8@gmail.com le 2026-08-07
