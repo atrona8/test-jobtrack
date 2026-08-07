@@ -22,8 +22,11 @@ flowchart LR
 ```
 
 ## Lien avec la synthèse globale
-Contribue à : `docs/02-use-case-diagram.md`, cas d'usage UC6 (et introduit
-UC10, la vue "Aujourd'hui", qui agrège UC4 et UC5 sans les réimplémenter).
+Contribue à : `docs/02-use-case-diagram.md`, cas d'usage UC4 Consulter le
+tableau de bord (agrège UC2 Suivre ses relances et UC3 Gérer ses entretiens
+sans les réimplémenter) — UC6/UC10 ci-dessus sont les ID détaillés propres à
+cette mission dans l'ancienne nomenclature globale à 10 cas d'usage,
+généralisée à 4 le 2026-08-05 (référence corrigée le 2026-08-07).
 
 ## Nécessaire pour cette mission ? Oui — correspond directement à FR-001 à FR-008 du spec.
 ## Complet ? Oui — mission mergée et vérifiée (60/60 tests, `tsc --noEmit`, `npm run build` passants) ; UC6 et UC10 implémentés conformément au plan, aucun écart.

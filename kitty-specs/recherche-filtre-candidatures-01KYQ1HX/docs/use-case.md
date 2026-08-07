@@ -22,9 +22,12 @@ plage de dates de candidature, tous combinables, à l'intérieur de la vue
 actives/archivées existante (UC7, mission archivage-candidatures-01KYM5C6).
 
 ## Lien avec la synthèse globale
-Contribue à : `docs/02-use-case-diagram.md`, cas d'usage UC8 (Recherche /
-filtrer les candidatures).
+Contribue à : `docs/02-use-case-diagram.md`, cas d'usage UC1 Gérer ses
+candidatures (recherche/filtre) — UC8 ci-dessus est l'ID détaillé propre à
+cette mission dans l'ancienne nomenclature globale à 10 cas d'usage,
+généralisée à 4 le 2026-08-05 (référence corrigée le 2026-08-07, voir
+`EVALUATION-skill-gestion-docs.md` §2.2/§4).
 
 ## Nécessaire pour cette mission ? Oui — correspond directement à FR-001 à FR-004 et FR-006 du spec.
-## Complet ? Partiel (plan uniquement) — sera vérifié/complété après implémentation et review (`/spec-kitty.review`), une fois l'implémentation réelle comparée au plan.
-## Validé par : atrona8@gmail.com le 2026-07-29
+## Complet ? Oui — mission mergée et vérifiée (95/95 tests, `tsc --noEmit`, `npm run build` passants) ; implémentation conforme au plan, aucun écart (voir `spec-kitty-mission-review` et `docs/06-docs-status.md`).
+## Validé par : atrona8@gmail.com le 2026-08-07

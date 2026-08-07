@@ -16,7 +16,10 @@ flowchart LR
 ```
 
 ## Lien avec la synthèse globale
-Contribue à : `docs/02-use-case-diagram.md`, cas d'usage UC4.
+Contribue à : `docs/02-use-case-diagram.md`, cas d'usage UC2 Suivre ses
+relances — UC4 ci-dessus est l'ID détaillé propre à cette mission dans
+l'ancienne nomenclature globale à 10 cas d'usage, généralisée à 4 le
+2026-08-05 (référence corrigée le 2026-08-07).
 
 ## Nécessaire pour cette mission ? Oui — correspond directement à FR-004/FR-005 du spec.
 ## Complet ? Oui — mission mergée, UC4 implémenté et vérifié (voir architecture-notes.md pour l'écart d'implémentation découvert et corrigé en review).

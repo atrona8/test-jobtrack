@@ -21,7 +21,10 @@ flowchart LR
 ```
 
 ## Lien avec la synthèse globale
-Contribue à : `docs/02-use-case-diagram.md`, cas d'usage UC1/UC2/UC3.
+Contribue à : `docs/02-use-case-diagram.md`, cas d'usage UC1 Gérer ses
+candidatures — UC1/UC2/UC3 ci-dessus sont les ID détaillés propres à cette
+mission dans l'ancienne nomenclature globale à 10 cas d'usage, généralisée à
+4 le 2026-08-05 (référence corrigée le 2026-08-07).
 
 ## Nécessaire pour cette mission ? Oui — mission cœur du produit (flux critique n°1 du PRD).
 ## Complet ? Oui — les 3 cas d'usage sont implémentés et vérifiés (15/15 tests, build OK) sur `feat/jobtrack-candidatures`.

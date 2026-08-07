@@ -23,8 +23,10 @@ dimension "archivage", suivant le même principe de regroupement que UC9
 (Ajouter/modifier/supprimer un entretien).
 
 ## Lien avec la synthèse globale
-Contribue à : `docs/02-use-case-diagram.md`, cas d'usage UC7 (déjà anticipé
-dans la vue d'ensemble depuis l'initialisation, jamais encore implémenté).
+Contribue à : `docs/02-use-case-diagram.md`, cas d'usage UC1 Gérer ses
+candidatures (archivage) — UC7 ci-dessus est l'ID détaillé propre à cette
+mission dans l'ancienne nomenclature globale à 10 cas d'usage, généralisée à
+4 le 2026-08-05 (référence corrigée le 2026-08-07).
 
 ## Nécessaire pour cette mission ? Oui — correspond directement à FR-001 à FR-008 du spec.
 ## Complet ? Oui — mission mergée et vérifiée (81/81 tests, `tsc --noEmit`, `npm run build` passants, vérification fonctionnelle bout en bout via l'API réelle) ; UC7 implémenté conformément au plan, aucun écart.

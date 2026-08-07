@@ -7,9 +7,11 @@ Mermaid). Chaque sous-dossier = un outil, avec ses commandes réellement
 exécutées, sa sortie brute, et un verdict argumenté — pas un résumé du
 document source.
 
-Branche : `exploration/outils-agent-ia-01` (créée à partir de
-`feat/jobtrack-candidatures`, jamais fusionnée automatiquement — décision de
-merge laissée à l'utilisateur).
+Développé sur une branche isolée (`exploration/outils-agent-ia-01`, créée à
+partir de `feat/jobtrack-candidatures`) pendant que ce travail était en
+cours, pour ne pas mélanger exploration et travail réel. Fusionnée dans
+`feat/jobtrack-candidatures` le 2026-08-07 une fois terminée — ce dossier
+fait maintenant partie de la branche de travail principale.
 
 ## Méthodologie
 

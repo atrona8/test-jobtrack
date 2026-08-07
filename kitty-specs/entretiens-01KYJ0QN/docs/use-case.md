@@ -20,9 +20,12 @@ flowchart LR
 ```
 
 ## Lien avec la synthèse globale
-Contribue à : `docs/02-use-case-diagram.md`, cas d'usage UC5 (et introduit une
-extension du cas d'usage UC2 existant : l'ajout d'un entretien déclenche
-automatiquement le changement de statut).
+Contribue à : `docs/02-use-case-diagram.md`, cas d'usage UC3 Gérer ses
+entretiens (et introduit une extension d'UC1 Gérer ses candidatures : l'ajout
+d'un entretien déclenche automatiquement le changement de statut) — UC5/UC9
+ci-dessus sont les ID détaillés propres à cette mission dans l'ancienne
+nomenclature globale à 10 cas d'usage, généralisée à 4 le 2026-08-05
+(référence corrigée le 2026-08-07).
 
 ## Nécessaire pour cette mission ? Oui — correspond directement à FR-001 à FR-009 du spec.
 ## Complet ? Oui — mission mergée, UC5/UC9 implémentés et vérifiés (page `/entretiens`, gestion complète des entretiens depuis le détail candidature, effet de bord sur le statut).

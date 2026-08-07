@@ -8,6 +8,11 @@
 > `recherche-filtre-candidatures-01KYQ1HX`). Il ne fait pas partie des 5
 > documents transverses suivis par `docs/06-docs-status.md` — c'est un rapport
 > d'audit du dispositif lui-même, pas un document produit par ce dispositif.
+> **Mis à jour le 2026-08-07** — voir §7 pour l'état actuel : le plan de
+> correction immédiat (§4) est appliqué, le plan structurel (§5) ne l'est
+> toujours pas, et le risque diagnostiqué au §3.1 s'est confirmé une
+> deuxième fois entretemps. Les sections 1-6 sont laissées telles quelles
+> (constat exact au 2026-08-05), ne pas les lire comme l'état actuel.
 
 **Méthode** : relecture de l'historique de session (missions successives,
 demandes explicites de l'utilisateur, décisions prises) + vérification directe
@@ -237,3 +242,77 @@ clairs) mais dans l'**absence de contrat entre les skills** qui orchestrent
 des missions et celui qui maintient la documentation — un angle mort typique
 d'un système à plusieurs skills indépendants sans point d'intégration
 explicite.
+
+## 7. Addendum — état au 2026-08-07 (mise à jour de cette évaluation)
+
+Cette section met à jour l'évaluation ci-dessus à la lumière de ce qui s'est
+passé depuis sa rédaction initiale (2026-08-05) — sans réécrire les sections
+1-6, qui restent le constat exact fait à ce moment-là.
+
+### 7.1 — Le plan de correction immédiat (§4) : appliqué, mais en deux temps
+
+- **Items 1-4** (bascule "en cours" → "mergée" dans `docs/01`, `02`, `04`, `06`
+  pour `recherche-filtre-candidatures-01KYQ1HX`) : faits le 2026-08-06, en
+  marge du post-merge de la 7ᵉ mission
+  (`gateway-multitenant-loadbalancing-01KZ91KN`) plutôt que dans la foulée
+  immédiate de cette évaluation — un délai de 24h entre le diagnostic et la
+  correction.
+- **Items 5-6** (référence croisée UC8 → nom de domaine, audit systématique
+  des 6 missions pour la même casse) : **pas faits avant aujourd'hui**. Vérifié
+  directement le 2026-08-07 : les 6 fichiers `kitty-specs/*/docs/use-case.md`
+  référençaient encore tous un UC-ID de l'ancienne nomenclature à 10 cas
+  d'usage (UC1/UC2/UC3, UC4, UC5, UC6/UC10, UC7, UC8) alors que
+  `docs/02-use-case-diagram.md` était généralisé à 4 cas d'usage (UC0-UC4)
+  depuis le 2026-08-05 — exactement l'écart prédit par cette évaluation,
+  resté ouvert 2 jours de plus qu'annoncé dans le plan de correction. Corrigé
+  dans le même passage que cet addendum (voir commit correspondant) : les 6
+  fichiers renvoient maintenant vers le bon cas d'usage généralisé, en gardant
+  leur nomenclature détaillée locale intacte (c'était toujours la bonne
+  approche du gabarit, seule la ligne de référence croisée était fausse).
+  `recherche-filtre-candidatures-01KYQ1HX/docs/{use-case,architecture-notes}.md`
+  passent aussi de "Partiel (plan uniquement)" à "Complet", cohérent avec
+  `docs/06-docs-status.md` qui l'affirmait déjà — une incohérence
+  doc-contre-doc de plus, elle aussi corrigée ici.
+
+### 7.2 — Le plan structurel (§5) : toujours pas appliqué, et le risque s'est confirmé une deuxième fois
+
+Aucun des `SKILL.md` (`spec-kitty-docs-maintain`,
+`spec-kitty-implement-review`) n'a été modifié depuis cette évaluation — le
+plan structurel du §5 reste entièrement à faire.
+
+Preuve empirique supplémentaire que ce n'était pas un risque théorique : la
+7ᵉ mission (`gateway-multitenant-loadbalancing-01KZ91KN`), elle aussi pilotée
+par la boucle WP de `spec-kitty-implement-review`, a subi **exactement** la
+panne diagnostiquée au §3.1 — le journal de `docs/06-docs-status.md` le
+documente noir sur blanc : *"le déclencheur automatique du skill n'a pas
+réagi, mission pilotée par boucle WP plutôt que par les slash-commands
+littérales"*, addendum post-merge appliqué manuellement. Deux missions sur
+deux ayant emprunté ce chemin d'orchestration ont nécessité un rattrapage
+manuel de la documentation. Le taux d'échec silencieux prédit au §3.1 n'est
+donc pas un cas isolé — c'est, à ce stade, **100% des missions pilotées par
+ce chemin**.
+
+### 7.3 — Nouveau point de centralisation, qui expose indirectement cette évaluation
+
+`EVALUATION.md` (racine du dépôt, créé le 2026-08-07 sur demande explicite de
+centralisation pour un évaluateur externe) lie maintenant vers ce document.
+Avant cet ajout, ce fichier n'était référencé nulle part dans le reste de la
+documentation du projet — un évaluateur tombant sur `docs/00-README-onboarding.md`
+n'aurait eu aucune raison de savoir qu'il existait. Ce n'était pas signalé
+comme un écart dans les sections 1-6 ci-dessus (l'angle mort n'était pas
+encore identifié à l'époque) mais c'en était un.
+
+### 7.4 — Verdict mis à jour
+
+Le diagnostic du §6 reste valide, mais avec une nuance à la baisse : ce
+n'est plus "5 missions sur 6 respectent le contrat, 1 y échappe" mais **"5
+missions sur 7 le respectent nativement ; les 2 qui empruntent le chemin
+WP-loop l'ont toutes les deux manqué, rattrapées seulement après coup, une
+fois via un audit ad hoc (§2.1) et une fois via le post-merge d'une mission
+suivante (§7.1)"**. Le risque structurel identifié au §3.1 n'est plus une
+hypothèse — c'est un défaut reproductible à 100% sur l'échantillon
+disponible. Le plan de correction structurel (§5) reste la seule action qui
+préviendrait la récurrence plutôt que de la rattraper ; tant qu'il n'est pas
+fait, chaque future mission pilotée par `spec-kitty-implement-review` doit
+être considérée comme nécessitant un doc-check manuel explicite avant merge,
+pas comme couverte automatiquement.

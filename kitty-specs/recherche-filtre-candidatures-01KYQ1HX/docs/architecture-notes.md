@@ -19,6 +19,6 @@
 Contribue à : `docs/04-architecture-diagram.md`, table "Décisions notables"
 (pas de nouveau conteneur, extension additive de l'IHM uniquement).
 
-## Nécessaire pour cette mission ? Oui — clôt UC8, déjà anticipé dans la synthèse globale depuis l'initialisation.
-## Complet ? Partiel (plan uniquement) — sera vérifié/complété après implémentation et review, en confirmant que l'implémentation réelle suit ce plan sans écart.
-## Validé par : atrona8@gmail.com le 2026-07-29
+## Nécessaire pour cette mission ? Oui — clôt UC1 (Gérer ses candidatures, volet recherche/filtre), déjà anticipé dans la synthèse globale depuis l'initialisation.
+## Complet ? Oui — mission mergée et vérifiée (95/95 tests, `tsc --noEmit`, `npm run build` passants) ; implémentation conforme au plan, aucun écart (voir `spec-kitty-mission-review`).
+## Validé par : atrona8@gmail.com le 2026-08-07
