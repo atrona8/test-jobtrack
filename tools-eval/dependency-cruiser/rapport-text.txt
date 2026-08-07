@@ -1,0 +1,9 @@
+
+  error lib-must-not-import-app: src/lib/dashboard-service.ts → src/app/candidatures/_lib/relance.ts
+    src/lib/ est la couche de logique métier pure ; elle ne doit jamais
+    dépendre de src/app/ (routes/pages), sous peine d'inverser la direction de
+    dépendance attendue.
+
+
+x 1 dependency violations (1 errors, 0 warnings). 59 modules, 99 dependencies cruised.
+
