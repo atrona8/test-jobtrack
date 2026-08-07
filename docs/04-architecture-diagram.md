@@ -23,14 +23,6 @@ diagramme d'architecture globale ; les autres diagrammes du projet utilisent
 (entrée `generate-from-template.py architecture`) si le diagramme doit être
 mis à jour après une prochaine mission.
 
-> **Écart connu (2026-08-07)** : ce rendu SVG montre encore "IHM Web" et
-> "Routes API" comme deux boîtes séparées avec un badge "N instances" —
-> l'erreur de modélisation corrigée ci-dessous dans le repli Mermaid (voir
-> note "Correction 2026-08-07"). Non régénéré ici : cela nécessite de
-> repasser par `fireworks-tech-graph` sur `architecture-diagram.json`, une
-> action distincte de cette revue de conformité C4. Le repli Mermaid
-> ci-dessous est la source de vérité tant que le SVG n'est pas régénéré.
-
 ### Repli Mermaid (si le rendu de l'image ci-dessus est indisponible)
 
 ```mermaid
