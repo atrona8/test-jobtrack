@@ -22,6 +22,37 @@ y compris une page `/documentation` qui expose en direct tous les documents
 de `docs/` et les docs locales de chaque mission (`kitty-specs/*/docs/`) —
 avec rendu Mermaid interactif.
 
+### Aperçu visuel de tous les diagrammes produits
+
+Rendus statiques (SVG/PNG) des diagrammes générés au fil du projet — chacun a
+aussi un repli Mermaid natif dans son document source (lien en légende), pour
+vérifier que les deux rendus restent cohérents entre eux.
+
+**Cas d'utilisation** — [`docs/02-use-case-diagram.md`](docs/02-use-case-diagram.md)
+
+![Diagramme de cas d'utilisation — JobTrack](docs/assets/use-case-diagram.svg)
+
+**Architecture globale (C4 Container)** — [`docs/04-architecture-diagram.md`](docs/04-architecture-diagram.md)
+
+![Architecture globale — JobTrack](docs/assets/architecture-diagram.svg)
+
+**Séquence — Ajout d'une candidature** — [`docs/05-sequence-diagrams.md`](docs/05-sequence-diagrams.md)
+
+![Séquence — Ajout d'une candidature](docs/assets/sequence-flow1-candidature.svg)
+
+**Séquence — Tableau de bord / vue Aujourd'hui** — [`docs/05-sequence-diagrams.md`](docs/05-sequence-diagrams.md)
+
+![Séquence — Tableau de bord](docs/assets/sequence-flow2-tableau-de-bord.svg)
+
+> Le diagramme de contexte C4 ([`docs/03-context-diagram.md`](docs/03-context-diagram.md))
+> n'a volontairement pas de rendu statique séparé — c'est un `C4Context`
+> Mermaid natif dès l'origine (voir `.docmeta/diagram-style-routing.md`),
+> aucun outil externe n'a jamais été utilisé dessus.
+>
+> Le diagramme de déploiement (`C4Deployment`, réplication ×3 derrière la
+> passerelle, ajouté le 2026-08-07) n'a lui aussi qu'un rendu Mermaid — voir
+> directement [`docs/04-architecture-diagram.md`](docs/04-architecture-diagram.md#déploiement--simulation-docker-compose-niveau-c4-déploiement).
+
 ## 2. Historique des missions (méthodologie Spec Kitty en action)
 
 7 missions spécifiées, planifiées, implémentées, revues et fusionnées via le
