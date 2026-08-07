@@ -3,6 +3,11 @@
 Bienvenue sur le projet. Ce document est le point d'entrée unique pour comprendre
 le système avant de plonger dans le code ou les missions Spec Kitty.
 
+> Vous évaluez ce projet (méthodologie, documentation, ou outils testés en
+> parallèle) plutôt que de développer dessus ? Partez plutôt de
+> [`EVALUATION.md`](../EVALUATION.md) à la racine du dépôt — index centralisé
+> vers tout ce qui est pertinent pour une évaluation.
+
 ## Avant de lire quoi que ce soit : vérifier la fraîcheur des docs
 
 Consulte d'abord [`06-docs-status.md`](./06-docs-status.md) — il indique, pour
