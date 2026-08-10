@@ -1,0 +1,632 @@
+openapi: 3.0.3
+info:
+  title: JobTrack — API
+  version: "1.0.0"
+  description: >
+    Spec OpenAPI unifiée, fusionnée le 2026-08-10 à partir des 5 contrats
+    écrits par mission (candidatures, entretiens, tableau-de-bord,
+    archivage, auth/gateway) — relances-candidatures-01KYHV1Q et
+    recherche-filtre-candidatures-01KYQ1HX n'ajoutent aucune route API
+    (calcul dérivé et filtrage entièrement côté client). Vérifiée contre
+    l'implémentation réelle au moment de la fusion (routes sous
+    `src/app/api/`, `prisma/schema.prisma`), pas seulement recopiée depuis
+    les contrats de plan — plusieurs écarts corrigés à cette occasion, voir
+    `docs/06-docs-status.md`.
+
+
+    Toutes les routes (sauf inscription/connexion/health) exigent une
+    session valide : un client externe s'authentifie via le cookie de
+    session `jobtrack_session` posé par `/api/auth/login` ou
+    `/api/auth/register`. En interne, la passerelle (`gateway/`) vérifie ce
+    cookie et transmet l'identité aux instances applicatives via l'en-tête
+    `X-Utilisateur-Id` — un client de cette API n'a jamais besoin de
+    connaître cet en-tête, il passe toujours par la passerelle.
+servers:
+  - url: /
+    description: Via la passerelle (port 8080 en local/Docker Compose)
+
+security:
+  - sessionCookie: []
+
+paths:
+  /api/auth/register:
+    post:
+      summary: Créer un compte (FR-001)
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [identifiant, motDePasse]
+              properties:
+                identifiant:
+                  type: string
+                motDePasse:
+                  type: string
+      responses:
+        "201":
+          description: Compte créé, session ouverte (cookie de session posé)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UtilisateurPublic"
+        "409":
+          description: Identifiant déjà utilisé (message générique, ne confirme pas l'existence du compte au-delà du refus)
+        "400":
+          description: Corps de requête invalide (champ manquant)
+
+  /api/auth/login:
+    post:
+      summary: Se connecter (FR-002)
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [identifiant, motDePasse]
+              properties:
+                identifiant:
+                  type: string
+                motDePasse:
+                  type: string
+      responses:
+        "200":
+          description: Session ouverte (cookie de session posé)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UtilisateurPublic"
+        "401":
+          description: >
+            Identifiant ou mot de passe incorrect — message générique,
+            ne précise jamais lequel des deux est en cause.
+
+  /api/auth/logout:
+    post:
+      summary: Se déconnecter (invalide la session courante)
+      description: >
+        Nécessite une session valide, contrairement à ce que l'ancien
+        contrat de plan affirmait ("les 3 routes auth sont publiques") —
+        vérifié dans gateway/config.ts (ROUTES_PUBLIQUES) : seules
+        register/login/health sont publiques, pas logout.
+      responses:
+        "204":
+          description: Session invalidée (ligne Session supprimée), cookie effacé
+
+  /api/health:
+    get:
+      summary: Contrôle de santé d'une instance applicative (FR-010)
+      security: []
+      description: >
+        Route publique, interrogée uniquement par le processus passerelle
+        (jamais exposée à l'utilisateur final via la passerelle elle-même).
+      responses:
+        "200":
+          description: Instance saine
+        "503":
+          description: Instance non saine (ex. connexion base de données indisponible)
+
+  /api/candidatures:
+    get:
+      summary: Lister les candidatures, filtrées par archivage (FR-003, FR-004 d'archivage-candidatures-01KYM5C6)
+      parameters:
+        - name: archivee
+          in: query
+          required: false
+          description: >
+            Absent ou "false" : candidatures actives uniquement (défaut).
+            "true" : candidatures archivées uniquement.
+          schema:
+            type: boolean
+            default: false
+      responses:
+        "200":
+          description: >
+            Liste des candidatures correspondant au filtre, avec historique
+            complet (même sérialisation que le détail — voir
+            serializeCandidatureDetail).
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CandidatureDetail"
+        "401":
+          description: Session absente ou invalide
+    post:
+      summary: Créer une candidature (FR-001, FR-002, FR-003)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CandidatureCreation"
+      responses:
+        "201":
+          description: Candidature créée avec le statut initial CANDIDATURE_ENVOYEE
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Candidature"
+        "400":
+          description: entreprise ou poste manquant (FR-001)
+
+  /api/candidatures/{id}:
+    get:
+      summary: Consulter une candidature (FR-010 — inclut l'historique)
+      parameters:
+        - $ref: "#/components/parameters/CandidatureId"
+      responses:
+        "200":
+          description: Détail de la candidature avec son historique de statuts
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CandidatureDetail"
+        "404":
+          description: Candidature introuvable
+    patch:
+      summary: Modifier les champs optionnels (FR-011)
+      parameters:
+        - $ref: "#/components/parameters/CandidatureId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CandidatureMiseAJour"
+      responses:
+        "200":
+          description: Candidature mise à jour
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Candidature"
+        "404":
+          description: Candidature introuvable
+
+  /api/candidatures/{id}/statut:
+    post:
+      summary: >
+        Changer le statut actif d'une candidature (FR-006, FR-007) — écrit
+        atomiquement une nouvelle entrée d'historique (FR-008, FR-009).
+      parameters:
+        - $ref: "#/components/parameters/CandidatureId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [statut]
+              properties:
+                statut:
+                  $ref: "#/components/schemas/Statut"
+      responses:
+        "200":
+          description: Nouveau statut actif appliqué, historique mis à jour
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CandidatureDetail"
+        "400":
+          description: Statut invalide (hors énumération)
+        "404":
+          description: Candidature introuvable
+
+  /api/candidatures/{id}/archive:
+    post:
+      summary: Archiver ou désarchiver une candidature (FR-001, FR-002, FR-006 d'archivage-candidatures-01KYM5C6)
+      description: Opération réversible, aucune suppression.
+      parameters:
+        - $ref: "#/components/parameters/CandidatureId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [archivee]
+              properties:
+                archivee:
+                  type: boolean
+                  description: "true pour archiver, false pour désarchiver"
+      responses:
+        "200":
+          description: Candidature mise à jour (archivee reflète la nouvelle valeur)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CandidatureDetail"
+        "400":
+          description: Corps de requête invalide (champ archivee manquant ou non booléen)
+        "404":
+          description: Candidature introuvable
+
+  /api/entretiens:
+    get:
+      summary: Lister les entretiens à venir, tous candidatures confondus (FR-005, FR-006, FR-008)
+      description: >
+        Retourne uniquement les entretiens dont dateHeure est future,
+        triés par dateHeure croissante, sauf si candidatureId est fourni.
+      parameters:
+        - name: candidatureId
+          in: query
+          required: false
+          description: >
+            Optionnel — si fourni, retourne tous les entretiens (passés et
+            à venir) de cette seule candidature au lieu du flux "à venir"
+            transverse.
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Liste des entretiens (filtrée selon les paramètres)
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/EntretienAvecCandidature"
+    post:
+      summary: Créer un entretien pour une candidature (FR-001, FR-002, FR-003, FR-004)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EntretienCreation"
+      responses:
+        "201":
+          description: >
+            Entretien créé ; le statut actif de la candidature associée est
+            automatiquement passé à ENTRETIEN_PLANIFIE (FR-004).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Entretien"
+        "400":
+          description: >
+            candidatureId invalide, dateHeure manquante, ou mode/lien/adresse
+            incohérent (FR-002 — exactement un des deux selon le mode)
+
+  /api/entretiens/{id}:
+    patch:
+      summary: Modifier un entretien existant (FR-009)
+      parameters:
+        - $ref: "#/components/parameters/EntretienId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EntretienModification"
+      responses:
+        "200":
+          description: Entretien modifié
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Entretien"
+        "400":
+          description: mode/lien/adresse incohérent (FR-002)
+        "404":
+          description: Entretien introuvable
+    delete:
+      summary: Supprimer un entretien (FR-009)
+      description: >
+        Ne modifie jamais automatiquement le statut de la candidature
+        associée.
+      parameters:
+        - $ref: "#/components/parameters/EntretienId"
+      responses:
+        "204":
+          description: Entretien supprimé
+        "404":
+          description: Entretien introuvable
+
+  /api/tableau-de-bord:
+    get:
+      summary: Obtenir le tableau de bord agrégé (FR-001 à FR-007)
+      description: Lecture seule, agrège candidatures/relances/entretiens. Aucune écriture.
+      parameters:
+        - name: periode
+          in: query
+          required: false
+          description: Période en jours pour le calcul du taux de réponse. Défaut 30.
+          schema:
+            type: integer
+            enum: [7, 30, 90]
+            default: 30
+      responses:
+        "200":
+          description: Tableau de bord agrégé pour la période demandée
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TableauDeBord"
+        "400":
+          description: Valeur de `periode` non reconnue (seules 7/30/90 sont acceptées)
+
+components:
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: jobtrack_session
+      description: >
+        Posé par /api/auth/login ou /api/auth/register. La passerelle le
+        vérifie et scope chaque requête à l'utilisateurId associé.
+
+  parameters:
+    CandidatureId:
+      name: id
+      in: path
+      required: true
+      description: Identifiant de candidature, toujours une chaîne au niveau API (voir Candidature.id)
+      schema:
+        type: string
+    EntretienId:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+
+  schemas:
+    UtilisateurPublic:
+      type: object
+      properties:
+        id:
+          type: string
+        identifiant:
+          type: string
+      description: >
+        Ne renvoie jamais motDePasseHash ni motDePasseSel — seules les
+        données non sensibles d'identité de compte.
+
+    Statut:
+      type: string
+      enum:
+        - CANDIDATURE_ENVOYEE
+        - REPONSE_RECUE
+        - ENTRETIEN_PLANIFIE
+        - ENTRETIEN_PASSE
+        - OFFRE_RECUE
+        - REFUSE
+        - SANS_REPONSE
+
+    CandidatureCreation:
+      type: object
+      required: [entreprise, poste]
+      properties:
+        entreprise:
+          type: string
+        poste:
+          type: string
+        dateCandidature:
+          type: string
+          format: date
+          nullable: true
+        lienOffre:
+          type: string
+          nullable: true
+        salaireVise:
+          type: string
+          nullable: true
+        notes:
+          type: string
+          nullable: true
+
+    CandidatureMiseAJour:
+      type: object
+      description: Tous les champs sont optionnels — mise à jour partielle
+      properties:
+        entreprise:
+          type: string
+        poste:
+          type: string
+        dateCandidature:
+          type: string
+          format: date
+          nullable: true
+        lienOffre:
+          type: string
+          nullable: true
+        salaireVise:
+          type: string
+          nullable: true
+        notes:
+          type: string
+          nullable: true
+
+    Candidature:
+      type: object
+      description: >
+        Schéma unifié le 2026-08-10 : fusion du schéma d'origine
+        (candidatures-01KY7EF3) et du champ `archivee` ajouté par
+        archivage-candidatures-01KYM5C6 — vérifié directement contre
+        `serializeCandidature()` dans src/lib/candidature-service.ts.
+      properties:
+        id:
+          type: string
+        entreprise:
+          type: string
+        poste:
+          type: string
+        dateCandidature:
+          type: string
+          format: date
+          nullable: true
+        lienOffre:
+          type: string
+          nullable: true
+        salaireVise:
+          type: string
+          nullable: true
+        notes:
+          type: string
+          nullable: true
+        statutActif:
+          $ref: "#/components/schemas/Statut"
+        archivee:
+          type: boolean
+        creeLe:
+          type: string
+          format: date-time
+
+    StatutHistoriqueEntree:
+      type: object
+      properties:
+        statut:
+          $ref: "#/components/schemas/Statut"
+        changeLe:
+          type: string
+          format: date-time
+
+    CandidatureDetail:
+      allOf:
+        - $ref: "#/components/schemas/Candidature"
+        - type: object
+          properties:
+            historique:
+              type: array
+              description: Ordre chronologique, jamais purgé (FR-009, FR-010)
+              items:
+                $ref: "#/components/schemas/StatutHistoriqueEntree"
+
+    ModeEntretien:
+      type: string
+      enum: [VISIO, PRESENTIEL]
+
+    Entretien:
+      type: object
+      properties:
+        id:
+          type: integer
+        candidatureId:
+          type: integer
+        dateHeure:
+          type: string
+          format: date-time
+        mode:
+          $ref: "#/components/schemas/ModeEntretien"
+        lien:
+          type: string
+          nullable: true
+        adresse:
+          type: string
+          nullable: true
+
+    EntretienAvecCandidature:
+      allOf:
+        - $ref: "#/components/schemas/Entretien"
+        - type: object
+          properties:
+            candidature:
+              type: object
+              properties:
+                entreprise:
+                  type: string
+                poste:
+                  type: string
+
+    EntretienCreation:
+      type: object
+      required: [candidatureId, dateHeure, mode]
+      properties:
+        candidatureId:
+          type: integer
+        dateHeure:
+          type: string
+          format: date-time
+        mode:
+          $ref: "#/components/schemas/ModeEntretien"
+        lien:
+          type: string
+        adresse:
+          type: string
+
+    EntretienModification:
+      type: object
+      properties:
+        dateHeure:
+          type: string
+          format: date-time
+        mode:
+          $ref: "#/components/schemas/ModeEntretien"
+        lien:
+          type: string
+        adresse:
+          type: string
+
+    TauxReponse:
+      type: object
+      properties:
+        periodeJours:
+          type: integer
+          enum: [7, 30, 90]
+        numerateur:
+          type: integer
+        denominateur:
+          type: integer
+        valeur:
+          type: number
+          nullable: true
+          description: numerateur/denominateur, ou null si denominateur = 0
+
+    CandidatureResume:
+      type: object
+      properties:
+        id:
+          type: integer
+        entreprise:
+          type: string
+        poste:
+          type: string
+
+    EntretienDuJour:
+      type: object
+      properties:
+        id:
+          type: integer
+        candidatureId:
+          type: integer
+        entreprise:
+          type: string
+        poste:
+          type: string
+        dateHeure:
+          type: string
+          format: date-time
+        mode:
+          type: string
+          enum: [VISIO, PRESENTIEL]
+
+    Aujourdhui:
+      type: object
+      properties:
+        candidaturesARelancer:
+          type: array
+          items:
+            $ref: "#/components/schemas/CandidatureResume"
+        entretiensDuJour:
+          type: array
+          items:
+            $ref: "#/components/schemas/EntretienDuJour"
+
+    TableauDeBord:
+      type: object
+      properties:
+        candidaturesActives:
+          type: integer
+        tauxReponse:
+          $ref: "#/components/schemas/TauxReponse"
+        entretiensCetteSemaine:
+          type: integer
+        aujourdhui:
+          $ref: "#/components/schemas/Aujourdhui"

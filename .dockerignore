@@ -1,0 +1,12 @@
+# tools-eval/ contains isolated sandbox Next.js/Node projects (their own
+# node_modules, .next) used for evaluating external tools — never part of
+# the JobTrack image itself. Without this, `COPY . .` in the Dockerfile
+# pulls their node_modules into the build context, which is both wasteful
+# and has caused `docker build` to fail with "no space left on device".
+tools-eval/
+
+node_modules
+.next
+.git
+.worktrees
+kitty-ops
