@@ -10,9 +10,11 @@
 > d'audit du dispositif lui-même, pas un document produit par ce dispositif.
 > **Mis à jour le 2026-08-07** — voir §7 pour l'état actuel : le plan de
 > correction immédiat (§4) est appliqué, le plan structurel (§5) ne l'est
-> toujours pas, et le risque diagnostiqué au §3.1 s'est confirmé une
-> deuxième fois entretemps. Les sections 1-6 sont laissées telles quelles
-> (constat exact au 2026-08-05), ne pas les lire comme l'état actuel.
+> toujours pas, le risque diagnostiqué au §3.1 s'est confirmé une deuxième
+> fois entretemps, et une nouvelle faille en amont de tout le reste a été
+> identifiée (§7.5 — rien ne relie un nouveau cas d'usage en conversation à
+> `PROMPTS-A-ENVOYER.md` et `PRD.md`). Les sections 1-6 sont laissées telles
+> quelles (constat exact au 2026-08-05), ne pas les lire comme l'état actuel.
 
 **Méthode** : relecture de l'historique de session (missions successives,
 demandes explicites de l'utilisateur, décisions prises) + vérification directe
@@ -316,3 +318,40 @@ préviendrait la récurrence plutôt que de la rattraper ; tant qu'il n'est pas
 fait, chaque future mission pilotée par `spec-kitty-implement-review` doit
 être considérée comme nécessitant un doc-check manuel explicite avant merge,
 pas comme couverte automatiquement.
+
+### 7.5 — Nouvelle faille identifiée : rien ne relie un nouveau cas d'usage (conversation) → `PROMPTS-A-ENVOYER.md` → `PRD.md`
+
+Repérée en marge de cet addendum, distincte des failles §3.1-3.4 (qui portent
+toutes sur la chaîne specify→plan→tasks→implement→review→merge une fois une
+mission déjà lancée) : rien dans le dispositif actuel ne couvre l'étape
+encore plus en amont, celle où l'utilisateur propose un nouveau cas d'usage
+en conversation, hors du cadre d'une mission déjà ouverte — exactement le
+cas de `gateway-multitenant-loadbalancing-01KZ91KN` elle-même, décidée en
+cours de projet plutôt que planifiée dès l'origine (voir
+`PROMPTS-A-ENVOYER.md`, section "Mission 7bis").
+
+Concrètement, quand l'utilisateur formule un nouveau besoin fonctionnel
+susceptible de devenir une mission, rien ne rappelle de :
+- **Ajouter une entrée correspondante à `PROMPTS-A-ENVOYER.md`** — la
+  mission gateway y a été ajoutée après coup (voir §7.1 de cette évaluation),
+  au moment de l'audit documentaire plutôt qu'au moment de la décision
+  fonctionnelle.
+- **Mettre à jour `PRD.md` en même temps.** Vérifié directement le
+  2026-08-07 (`git log -- PRD.md`) : ce fichier n'a reçu aucune modification
+  depuis le commit initial du 2026-07-23. Il reste un instantané figé du
+  besoin d'origine alors que le produit a grandi de 6 domaines fonctionnels
+  supplémentaires décidés en cours de route (dont un — la gateway — hors du
+  découpage initial). `PRD.md` risque de devenir silencieusement obsolète
+  comme "source du besoin" à mesure que de nouveaux cas d'usage apparaissent
+  en conversation plutôt que dans le document lui-même.
+
+**Recommandation** : quand un nouveau cas d'usage apparaît en conversation
+avec un potentiel de devenir une mission, la mise à jour de
+`PROMPTS-A-ENVOYER.md` (nouvelle entrée "Mission N") **et** de `PRD.md`
+(section correspondante enrichie) devrait se faire dans le même geste, avant
+ou au moment du `/spec-kitty.specify` — pas après coup comme ce fut le cas
+pour la mission gateway. Ce n'est pas couvert par le plan structurel du §5
+(qui porte sur la chaîne post-specify) : c'est une lacune supplémentaire, en
+amont de tout le reste, à traiter séparément si ce projet continue de
+recevoir des cas d'usage ajoutés de façon informelle plutôt que planifiés
+dès l'origine.
